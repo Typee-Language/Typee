@@ -1900,6 +1900,33 @@ namespace keywords_rules
 
 
     //=========================================================
+    TEST_F(KeywordsFixtureTest, TestVectorRule)
+    {
+        const std::vector<std::string> expected_keywords{ "vector" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(fe_parser.parse<Vector>(kw));
+
+            ASSERT_FALSE(fe_parser.parse<Array>(std::string(" ") + kw));
+            ASSERT_FALSE(fe_parser.parse<Array>(std::string("z") + kw));
+
+            for (char c1 : spaces)
+                ASSERT_TRUE(fe_parser.parse<Vector>(kw + c1));
+
+            for (char c1 : spaces)
+                for (char c2 : spaces)
+                    ASSERT_TRUE(fe_parser.parse<Vector>(kw + c1 + c2));
+
+            ASSERT_FALSE(fe_parser.parse<Vector>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'vector' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(fe_parser.parse<Vector>(""))
+            << "end-of-file character finally is understood as the 'vector' keyword?!?";
+    }
+
+
+    //=========================================================
     TEST_F(KeywordsFixtureTest, TestVolatileRule)
     {
         const std::vector<std::string> expected_keywords{ "volatile" };

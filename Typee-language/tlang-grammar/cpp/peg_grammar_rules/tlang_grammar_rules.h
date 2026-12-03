@@ -243,6 +243,9 @@ namespace tlang_rules
     struct Until_kw;
     struct Until;
 
+    struct Vector_kw;
+    struct Vector;
+
     struct Volatile_kw;
     struct Volatile;
 

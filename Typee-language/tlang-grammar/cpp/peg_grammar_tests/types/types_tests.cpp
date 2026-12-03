@@ -1,0 +1,89 @@
+/*
+MIT License
+
+Copyright (c) 2026 Philippe Schmouker, ph (dot) schmouker (at) gmail (dot) com
+
+This file is part the Typee framework - dedicated to Typee language.
+
+Permission is hereby granted,  free of charge,  to any person obtaining a copy
+of this software and associated documentation files (the "Software"),  to deal
+in the Software without restriction,  including without limitation the  rights
+to use,  copy,  modify,  merge,  publish,  distribute, sublicense, and/or sell
+copies of the Software,  and  to  permit  persons  to  whom  the  Software  is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS",  WITHOUT WARRANTY OF ANY  KIND,  EXPRESS  OR
+IMPLIED,  INCLUDING  BUT  NOT  LIMITED  TO  THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT  SHALL  THE
+AUTHORS  OR  COPYRIGHT  HOLDERS  BE  LIABLE  FOR  ANY CLAIM,  DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,  ARISING FROM,
+OUT  OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+
+//===========================================================================
+#pragma warning(disable:4099)   // Notice: to avoid this type of Linker warning with VS2026
+#include "gtest/gtest.h"
+
+#include <format>
+#include <string>
+#include <vector>
+
+#include "peg_grammar_rules/types/types.h"              // Notice: have a look to the included paths in the project definition
+#include "tlang_cpp/front_end/peg_parser/fe_parser.h"   // Notice: have a look to the included paths in the project definition
+
+using namespace tlang_rules;
+
+
+//===========================================================================
+namespace types_rules
+{
+
+    //=========================================================
+    // Types Rules GTest Fixture
+    class TypesFixtureTest : public testing::Test
+    {
+    protected:
+        TypesFixtureTest()
+            : testing::Test()
+        {}
+
+        virtual ~TypesFixtureTest()
+        {}
+
+        ty_fe::FEParser fe_parser{ "" };
+        std::string spaces{ " \n\r\t\v\f" };
+    };
+
+
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestStringTypeRule)
+    {
+        const std::vector<std::string> expected_keywords{ "str16", "str"};
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(fe_parser.parse<Abstract>(kw));
+
+            ASSERT_FALSE(fe_parser.parse<Abstract>(std::string(" ") + kw));
+            ASSERT_FALSE(fe_parser.parse<Abstract>(std::string("z") + kw));
+
+            for (char c1 : spaces)
+                ASSERT_TRUE(fe_parser.parse<StringType>(kw + c1));
+
+            for (char c1 : spaces)
+                for (char c2 : spaces)
+                    ASSERT_TRUE(fe_parser.parse<StringType>(kw + c1 + c2));
+
+            ASSERT_FALSE(fe_parser.parse<StringType>(kw + '0'))
+                << std::format("tested word '{}' finally checks a StringType keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(fe_parser.parse<StringType>(""))
+            << "end-of-file character finally is understood as the StringType keyword?!?";
+    }
+
+}

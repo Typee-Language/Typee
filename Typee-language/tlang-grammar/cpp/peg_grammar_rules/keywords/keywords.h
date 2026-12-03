@@ -244,6 +244,9 @@ namespace tlang_rules
     struct Until_kw : TAO_PEGTL_KEYWORD("until") {};
     struct Until : pegtl::seq<Until_kw, pegtl::not_at<NameNextChar>, Spacing0> {};
 
+    struct Vector_kw : TAO_PEGTL_KEYWORD("vector") {};
+    struct Vector : pegtl::seq<Vector_kw, pegtl::not_at<NameNextChar>, Spacing0> {};
+
     struct Volatile_kw : TAO_PEGTL_KEYWORD("volatile") {};
     struct Volatile : pegtl::seq<Volatile_kw, pegtl::not_at<NameNextChar>, Spacing1> {};
 

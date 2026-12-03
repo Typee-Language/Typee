@@ -137,6 +137,7 @@
     <ClCompile Include="keywords\keywords_tests.cpp" />
     <ClCompile Include="miscelaneous\miscelaneous_tests.cpp" />
     <ClCompile Include="peg_grammar_tests.cpp" />
+    <ClCompile Include="types\types_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

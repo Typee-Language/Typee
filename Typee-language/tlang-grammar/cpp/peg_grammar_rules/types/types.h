@@ -36,6 +36,7 @@ namespace pegtl = TAO_PEGTL_NAMESPACE;
 #include "tao/pegtl/rules.hpp"
 
 #include "../tlang_grammar_rules.h"
+#include "../keywords/keywords.h"
 
 
 namespace tlang_rules
@@ -117,7 +118,7 @@ namespace tlang_rules
                                    Spacing0,
                                    Type,
                                    Spacing0,
-                                   pegtl:one< ',' >,
+                                   pegtl::one< ',' >,
                                    Spacing0,
                                    Type,
                                    Spacing0,
@@ -131,45 +132,61 @@ namespace tlang_rules
     struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None> {};
 
 
-    struct ScalarType : pegtl::sor<
-                            pegtl::seq<TAO_PEGTL_KEYWORD("bigint")    , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("bool")      , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("char16")    , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("char")      , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("complex32") , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("complex64") , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("complex128"), pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("float32")   , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("float64")   , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("float128")  , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("int8")      , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("int16")     , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("int32")     , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("int64")     , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("int128")    , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("slice")     , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("uint8")     , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("uint16")    , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("uint32")    , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("uint64")    , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            pegtl::seq<TAO_PEGTL_KEYWORD("uint128")   , pegtl::not_at<NameNextChar>, pegtl::not_at<NameNextChar>, Spacing0> {};
-                            StringType
-                        > {};
+    struct ScalarType : pegtl::seq<
+                            pegtl::sor<
+                                TAO_PEGTL_KEYWORD("bigint")    ,
+                                TAO_PEGTL_KEYWORD("bool")      ,
+                                TAO_PEGTL_KEYWORD("char16")    ,
+                                TAO_PEGTL_KEYWORD("char")      ,
+                                TAO_PEGTL_KEYWORD("complex32") ,
+                                TAO_PEGTL_KEYWORD("complex64") ,
+                                TAO_PEGTL_KEYWORD("complex128"),
+                                TAO_PEGTL_KEYWORD("float32")   ,
+                                TAO_PEGTL_KEYWORD("float64")   ,
+                                TAO_PEGTL_KEYWORD("float128")  ,
+                                TAO_PEGTL_KEYWORD("int8")      ,
+                                TAO_PEGTL_KEYWORD("int16")     ,
+                                TAO_PEGTL_KEYWORD("int32")     ,
+                                TAO_PEGTL_KEYWORD("int64")     ,
+                                TAO_PEGTL_KEYWORD("int128")    ,
+                                TAO_PEGTL_KEYWORD("slice")     ,
+                                TAO_PEGTL_KEYWORD("uint8")     ,
+                                TAO_PEGTL_KEYWORD("uint16")    ,
+                                TAO_PEGTL_KEYWORD("uint32")    ,
+                                TAO_PEGTL_KEYWORD("uint64")    ,
+                                TAO_PEGTL_KEYWORD("uint128")   ,
+                                StringType
+                            >,
+                        pegtl::not_at<NameNextChar>,
+                        Spacing0
+                    > {};
 
 
     struct ScalarTypeOrIdentifier : pegtl::sor<ScalarType, Identifier> {};
 
 
-    struct SetType : pegtl::seq<Set, pegtl::opt<ContainedType>> {};
+    struct SetType :    pegtl::seq<
+                            Set,
+                            pegtl::opt<ContainedType>
+                        > {};
 
 
     struct SimpleType : pegtl::sor<
                             AutoType,
-                            pegtl::seq<pegtl::one<'('>, Spacing0, TypesList, pegtl::one<')'>, Spacing0>,
+                            pegtl::seq<
+                                pegtl::one< '(' >,
+                                Spacing0,
+                                TypesList,
+                                pegtl::one< ')' >,
+                                Spacing0
+                            >,
                             ContainerType,
                             Enum,
                             FileType,
-                            pegtl::seq<ScalarType, pegtl::opt<FixedDimensions>>
+                            pegtl::seq<
+                                ScalarType,
+                                pegtl::opt<FixedDimensions>
+                            >
                         > {};
 
 
@@ -193,7 +210,7 @@ namespace tlang_rules
 
 
     struct Type   : pegtl::sor<
-                        pegtm::seq<
+                        pegtl::seq<
                             pegtl::opt<Const>,
                             pegtl::sor<TemplatedType, SimpleType>
                         >,
@@ -210,12 +227,12 @@ namespace tlang_rules
 
 
     struct TypesAndExprsList  : pegtl::seq<
-                                    pegtl::sor<Epression, Type>,
+                                    pegtl::sor<Expression, Type>,
                                     Spacing0,
                                     pegtl::star<
                                         pegtl::one< ',' >,
                                         Spacing0,
-                                        pegtl::sor(Expression, Type),
+                                        pegtl::sor<Expression, Type>,
                                         Spacing0
                                     >
                                 > {};
