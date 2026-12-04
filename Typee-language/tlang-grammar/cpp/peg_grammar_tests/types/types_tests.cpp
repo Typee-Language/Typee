@@ -59,6 +59,7 @@ namespace types_rules
         std::string spaces{ " \n\r\t\v\f" };
     };
 
+
     //=========================================================
     TEST_F(TypesFixtureTest, TestScalarTypeRule)
     {
@@ -107,6 +108,59 @@ namespace types_rules
 
         ASSERT_FALSE(fe_parser.parse<ScalarType>(""))
             << "end-of-file character finally is understood as the ScalarType keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestScalarTypeOrIdentifierRule)
+    {
+        const std::vector<std::string> expected_keywords{
+            "bigint"     ,
+             "bool"      ,
+             "char16"    ,
+             "char"      ,
+             "complex32" ,
+             "complex64" ,
+             "complex128",
+             "float32"   ,
+             "float64"   ,
+             "float128"  ,
+             "int8"      ,
+             "int16"     ,
+             "int32"     ,
+             "int64"     ,
+             "int128"    ,
+             "slice"     ,
+             "uint8"     ,
+             "uint16"    ,
+             "uint32"    ,
+             "uint64"    ,
+             "uint128"   ,
+             "str"       ,
+             "str16"     ,
+             "some_ident",
+             "_some.dotted_.ident_012"
+        };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw));
+
+            ASSERT_FALSE(fe_parser.parse<ScalarTypeOrIdentifier>(std::string(" ") + kw));
+            ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(std::string("z") + kw));  // Notice: 'z' + any scalar type name is an acceptable identifier
+
+            for (char c1 : spaces)
+                ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw + c1));
+
+            for (char c1 : spaces)
+                for (char c2 : spaces)
+                    ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw + c1 + c2));
+
+            ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw + '0')) // Notice: any scalar type + cahrs or digits is an acceptable identifier
+                << std::format("tested word '{}' finally does not checks a ScalarTypeOrIdentifier keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(fe_parser.parse<ScalarTypeOrIdentifier>(""))
+            << "end-of-file character finally is understood as the ScalarTypeOrIdentifier keyword?!?";
     }
 
 

@@ -1,6 +1,7 @@
 #---  Typee specifics  ---
 archive
 default.cfg
+TestResults
 
 
 #---  Typee Grammar  ---
@@ -24,12 +25,12 @@ Scripts
 
 
 #---   Miscelaneous  ---
+*.epf
+*.prefs
 .gitignore
 .metadata
 .settings
 _config.yml
-UML*
-*.prefs
-tmp_data
 src/Utils/desktop.ini
-*.epf
+tmp_data
+UML*
