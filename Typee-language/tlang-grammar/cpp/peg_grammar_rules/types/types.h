@@ -95,7 +95,7 @@ namespace tlang_rules
 
     struct FixedDimensions : pegtl::plus<FixedDimension> {};
 
-
+    // OK
     struct GenericContainerType :   pegtl::seq<
                                         TAO_PEGTL_KEYWORD("_container_"),
                                         pegtl::not_at<NameNextChar>,
