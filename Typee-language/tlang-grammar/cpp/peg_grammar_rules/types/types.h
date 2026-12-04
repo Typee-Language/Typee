@@ -102,7 +102,7 @@ namespace tlang_rules
                                         Spacing0
                                     > {};
 
-
+    // OK
     struct GenericScalarType : pegtl::sor<
         pegtl::seq<TAO_PEGTL_KEYWORD("_int_")    , pegtl::not_at<NameNextChar>, Spacing0>,
         pegtl::seq<TAO_PEGTL_KEYWORD("_uint_")   , pegtl::not_at<NameNextChar>, Spacing0>,
@@ -135,7 +135,7 @@ namespace tlang_rules
 
     struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None_kw> {};
 
-
+    // OK
     struct ScalarType : pegtl::seq<
                             pegtl::sor<
                                 TAO_PEGTL_KEYWORD("bigint")    ,
@@ -165,7 +165,7 @@ namespace tlang_rules
                         Spacing0
                     > {};
 
-
+    // OK
     struct ScalarTypeOrIdentifier : pegtl::sor<ScalarType, Identifier> {};
 
 
@@ -193,7 +193,7 @@ namespace tlang_rules
                             >
                         > {};
 
-
+    // OK
     struct StringType : pegtl::sor<
                             TAO_PEGTL_KEYWORD("str16"),
                             TAO_PEGTL_KEYWORD("str")

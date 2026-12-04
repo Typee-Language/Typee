@@ -61,6 +61,41 @@ namespace types_rules
 
 
     //=========================================================
+    TEST_F(TypesFixtureTest, TestGenericScalarTypeRule)
+    {
+        const std::vector<std::string> expected_keywords{
+            "_int_"    ,
+            "_uint_"   ,
+            "_float_"  ,
+            "_numeric_",
+            "_str_"    ,
+            "_complex_",
+            "_scalar_"
+        };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(fe_parser.parse<GenericScalarType>(kw));
+
+            ASSERT_FALSE(fe_parser.parse<GenericScalarType>(std::string(" ") + kw));
+            ASSERT_FALSE(fe_parser.parse<GenericScalarType>(std::string("z") + kw));
+
+            for (char c1 : spaces)
+                ASSERT_TRUE(fe_parser.parse<GenericScalarType>(kw + c1));
+
+            for (char c1 : spaces)
+                for (char c2 : spaces)
+                    ASSERT_TRUE(fe_parser.parse<GenericScalarType>(kw + c1 + c2));
+
+            ASSERT_FALSE(fe_parser.parse<GenericScalarType>(kw + '0'))
+                << std::format("tested word '{}' finally checks a GenericScalarType keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(fe_parser.parse<GenericScalarType>(""))
+            << "end-of-file character finally is understood as the GenericScalarType keyword?!?";
+    }
+
+
+    //=========================================================
     TEST_F(TypesFixtureTest, TestScalarTypeRule)
     {
         const std::vector<std::string> expected_keywords{
