@@ -59,6 +59,56 @@ namespace types_rules
         std::string spaces{ " \n\r\t\v\f" };
     };
 
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestScalarTypeRule)
+    {
+        const std::vector<std::string> expected_keywords{
+            "bigint"     ,
+             "bool"      ,
+             "char16"    ,
+             "char"      ,
+             "complex32" ,
+             "complex64" ,
+             "complex128",
+             "float32"   ,
+             "float64"   ,
+             "float128"  ,
+             "int8"      ,
+             "int16"     ,
+             "int32"     ,
+             "int64"     ,
+             "int128"    ,
+             "slice"     ,
+             "uint8"     ,
+             "uint16"    ,
+             "uint32"    ,
+             "uint64"    ,
+             "uint128"   ,
+             "str"       ,
+             "str16"
+        };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(fe_parser.parse<ScalarType>(kw));
+
+            ASSERT_FALSE(fe_parser.parse<ScalarType>(std::string(" ") + kw));
+            ASSERT_FALSE(fe_parser.parse<ScalarType>(std::string("z") + kw));
+
+            for (char c1 : spaces)
+                ASSERT_TRUE(fe_parser.parse<ScalarType>(kw + c1));
+
+            for (char c1 : spaces)
+                for (char c2 : spaces)
+                    ASSERT_TRUE(fe_parser.parse<ScalarType>(kw + c1 + c2));
+
+            ASSERT_FALSE(fe_parser.parse<ScalarType>(kw + '0'))
+                << std::format("tested word '{}' finally checks a ScalarType keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(fe_parser.parse<ScalarType>(""))
+            << "end-of-file character finally is understood as the ScalarType keyword?!?";
+    }
+
 
     //=========================================================
     TEST_F(TypesFixtureTest, TestStringTypeRule)
