@@ -63,13 +63,13 @@ namespace types_rules
     //=========================================================
     TEST_F(TypesFixtureTest, TestStringTypeRule)
     {
-        const std::vector<std::string> expected_keywords{ "str16", "str"};
+        const std::vector<std::string> expected_keywords{ "str16", "str" };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(fe_parser.parse<Abstract>(kw));
+            ASSERT_TRUE(fe_parser.parse<StringType>(kw));
 
-            ASSERT_FALSE(fe_parser.parse<Abstract>(std::string(" ") + kw));
-            ASSERT_FALSE(fe_parser.parse<Abstract>(std::string("z") + kw));
+            ASSERT_FALSE(fe_parser.parse<StringType>(std::string(" ") + kw));
+            ASSERT_FALSE(fe_parser.parse<StringType>(std::string("z") + kw));
 
             for (char c1 : spaces)
                 ASSERT_TRUE(fe_parser.parse<StringType>(kw + c1));

@@ -42,14 +42,14 @@ namespace pegtl = TAO_PEGTL_NAMESPACE;
 namespace tlang_rules
 {
     //=======================================================================
-    struct ArrayType : pegtl::seq<Array, ContainedType> {};
+    struct ArrayType : pegtl::seq<Array_kw, ContainedType> {};
 
 
     struct AutoType : pegtl::seq<
-                          Auto,
+                          Auto_kw,
                           pegtl::opt<
                               pegtl::seq<
-                                  In,
+                                  In_kw,
                                   Spacing0,
                                   pegtl::one< '(' >,
                                   Spacing0,
@@ -80,7 +80,7 @@ namespace tlang_rules
                             > {};
 
 
-    struct FileType : pegtl::seq<File, ContainedType> {};
+    struct FileType : pegtl::seq<File_kw, ContainedType> {};
 
 
     struct FixedDimension : pegtl::seq<
@@ -96,7 +96,11 @@ namespace tlang_rules
     struct FixedDimensions : pegtl::plus<FixedDimension> {};
 
 
-    struct GenericContainerType : TAO_PEGTL_KEYWORD("_container_") {};
+    struct GenericContainerType :   pegtl::seq<
+                                        TAO_PEGTL_KEYWORD("_container_"),
+                                        pegtl::not_at<NameNextChar>,
+                                        Spacing0
+                                    > {};
 
 
     struct GenericScalarType : pegtl::sor<
@@ -110,7 +114,7 @@ namespace tlang_rules
     > {};
 
 
-    struct ListType : pegtl::seq<List, pegtl::opt<ContainedType>> {};
+    struct ListType : pegtl::seq<List_kw, pegtl::opt<ContainedType>> {};
 
 
     struct MapContainedTypes : pegtl::seq<
@@ -126,10 +130,10 @@ namespace tlang_rules
                                > {};
 
 
-    struct MapType : pegtl::seq<Map, MapContainedTypes> {};
+    struct MapType : pegtl::seq<Map_kw, MapContainedTypes> {};
 
 
-    struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None> {};
+    struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None_kw> {};
 
 
     struct ScalarType : pegtl::seq<
@@ -166,7 +170,7 @@ namespace tlang_rules
 
 
     struct SetType :    pegtl::seq<
-                            Set,
+                            Set_kw,
                             pegtl::opt<ContainedType>
                         > {};
 
@@ -181,7 +185,7 @@ namespace tlang_rules
                                 Spacing0
                             >,
                             ContainerType,
-                            Enum,
+                            Enum_kw,
                             FileType,
                             pegtl::seq<
                                 ScalarType,
@@ -211,10 +215,10 @@ namespace tlang_rules
 
     struct Type   : pegtl::sor<
                         pegtl::seq<
-                            pegtl::opt<Const>,
+                            pegtl::opt<Const_kw>,
                             pegtl::sor<TemplatedType, SimpleType>
                         >,
-                        None
+                        None_kw
                     > {};
 
 
@@ -252,7 +256,7 @@ namespace tlang_rules
 
 
     struct VectorType : pegtl::seq<
-                            Vector,
+                            Vector_kw,
                             pegtl::one< '<' >,
                             Spacing0,
                             Type,
