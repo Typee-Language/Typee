@@ -86,7 +86,7 @@ namespace tlang_rules
     struct FixedDimension : pegtl::seq<
                                 pegtl::one< '[' >,
                                 Spacing0,
-                                Expression,         // Notice: expression must get an integer value
+                                Expression,  // Notice: expression must be of an integer type, with a positive not null value
                                 Spacing0,
                                 pegtl::one< ']' >,
                                 Spacing0

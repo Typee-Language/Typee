@@ -29,6 +29,7 @@ SOFTWARE.
 #pragma warning(disable:4099)   // Notice: to avoid this type of Linker warning with VS2026
 #include "gtest/gtest.h"
 
+#include <cctype>
 #include <format>
 #include <string>
 #include <vector>
@@ -55,9 +56,156 @@ namespace types_rules
         virtual ~TypesFixtureTest()
         {}
 
-        ty_fe::FEParser fe_parser{ "" };
-        std::string spaces{ " \n\r\t\v\f" };
+        ty_fe::FEParser _fe_parser{ "" };
+        std::string _spaces{ " \n\r\t\v\f" };
+
+        inline const bool _is_ident_char(const int c) {
+            return std::isalnum(c) || c == '_';
+        }
+
     };
+
+
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestFixedDimensionRule)
+    {
+        const std::vector<std::string> exprs{ "some.ident", "10" };
+
+        for (int c{ 0 }; c < 128; ++c) {
+            if (c != static_cast<int>('['))
+                ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::string{ static_cast<char>(c) }));
+        }
+
+        for (int c{ 0 }; c < 128; ++c) {
+            ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}", static_cast<char>(c))));
+        }
+
+        for (int c{ 0 }; c < 128; ++c) {
+            ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}", static_cast<char>(c))));
+
+            for (const char space : _spaces)
+                ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}", space, static_cast<char>(c))));
+        }
+
+        for (int c{ 0 }; c < 128; ++c) {
+            for (const char sp2 : _spaces)
+                ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}", static_cast<char>(c), sp2)));
+
+            for (const char sp1 : _spaces) {
+                for (const char sp2 : _spaces)
+                    ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}", sp1, static_cast<char>(c), sp2)));
+            }
+        }
+
+        for (int c{ 0 }; c < 128; ++c) {
+            const char cc{ static_cast<char>(c) };
+
+            if (_is_ident_char(c)) {
+                ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}]", cc)));
+
+                for (const char sp2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}]", cc, sp2)));
+
+                for (const char sp1 : _spaces) {
+                    for (const char sp2 : _spaces) {
+                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, sp2, cc)));
+                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, cc, sp2)));
+                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", cc, sp1, sp2)));
+                    }
+                }
+            }
+            else {
+                ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}]", cc)));
+
+                for (const char sp2 : _spaces)
+                    ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}]", cc, sp2)));
+
+                for (const char sp1 : _spaces) {
+                    for (const char sp2 : _spaces) {
+                        ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, sp2, cc)));
+                        ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, cc, sp2)));
+                        ASSERT_FALSE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", cc, sp1, sp2)));
+                    }
+                }
+            }
+
+            /** /
+            for (const auto& index : exprs) {
+                ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}]", index)));
+
+                for (const char sp2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}]", index, sp2)));
+
+                for (const char sp1 : _spaces) {
+                    for (const char sp2 : _spaces) {
+                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, sp2, index)));
+                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, index, sp2)));
+                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", index, sp1, sp2)));
+                    }
+                }
+
+                const bool index_is_number{ std::isdigit(index[0]) };
+                for (int c{ 0 }; c < 128; ++c) {
+                    const char cc{ static_cast<char>(c) };
+
+                    if (index_is_number) {
+                        // so, index is an integer
+                        if (std::isdigit(c)) {
+                            ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}]", cc)));
+
+                            for (const char sp2 : _spaces)
+                                ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}]", cc, sp2)));
+
+                                for (const char sp1 : _spaces) {
+                                    for (const char sp2 : _spaces) {
+                                        ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", sp1, cc, sp2)));
+                                    }
+                                }
+                        }
+                        else if (std::isalpha(c) || c == '_') {
+                            ASSERT_EQ(
+                                _fe_parser.parse<FixedDimension>(std::format("[{}{}]", index, cc)),
+                                std::isalpha(index[0]) != 0
+                            );
+
+                            for (const char sp2 : _spaces)
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", index, cc, sp2)),
+                                    std::isalpha(index[0]) != 0
+                                );
+
+                            for (const char sp1 : _spaces) {
+                                for (const char sp2 : _spaces)
+                                    ASSERT_EQ(
+                                        _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, index, cc, sp2)),
+                                        std::isalpha(index[0]) != 0
+                                    );
+                            }
+                        }
+                        else {
+
+                        }
+                    }
+                    else {
+                        // index is an identifier
+                    }
+                }
+            }
+            /**/
+        }
+
+        /** /
+    struct FixedDimension : pegtl::seq<
+                                pegtl::one< '[' >,
+                                Spacing0,
+                                Expression,         // Notice: expression must get an integer value
+                                Spacing0,
+                                pegtl::one< ']' >,
+                                Spacing0
+                            > {};
+        /**/
+
+    }
 
 
     //=========================================================
@@ -66,23 +214,23 @@ namespace types_rules
         const std::vector<std::string> expected_keywords{ "_container_" };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(fe_parser.parse<GenericContainerType>(kw));
+            ASSERT_TRUE(_fe_parser.parse<GenericContainerType>(kw));
 
-            ASSERT_FALSE(fe_parser.parse<GenericContainerType>(std::string(" ") + kw));
-            ASSERT_FALSE(fe_parser.parse<GenericContainerType>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<GenericContainerType>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<GenericContainerType>(std::string("z") + kw));
 
-            for (char c1 : spaces)
-                ASSERT_TRUE(fe_parser.parse<GenericContainerType>(kw + c1));
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<GenericContainerType>(kw + c1));
 
-            for (char c1 : spaces)
-                for (char c2 : spaces)
-                    ASSERT_TRUE(fe_parser.parse<GenericContainerType>(kw + c1 + c2));
+            for (char c1 : _spaces)
+                for (char c2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<GenericContainerType>(kw + c1 + c2));
 
-            ASSERT_FALSE(fe_parser.parse<GenericContainerType>(kw + '0'))
+            ASSERT_FALSE(_fe_parser.parse<GenericContainerType>(kw + '0'))
                 << std::format("tested word '{}' finally checks a GenericContainerType keyword?!?", kw + '0');
         }
 
-        ASSERT_FALSE(fe_parser.parse<GenericContainerType>(""))
+        ASSERT_FALSE(_fe_parser.parse<GenericContainerType>(""))
             << "end-of-file character finally is understood as the GenericContainerType keyword?!?";
     }
 
@@ -101,23 +249,23 @@ namespace types_rules
         };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(fe_parser.parse<GenericScalarType>(kw));
+            ASSERT_TRUE(_fe_parser.parse<GenericScalarType>(kw));
 
-            ASSERT_FALSE(fe_parser.parse<GenericScalarType>(std::string(" ") + kw));
-            ASSERT_FALSE(fe_parser.parse<GenericScalarType>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<GenericScalarType>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<GenericScalarType>(std::string("z") + kw));
 
-            for (char c1 : spaces)
-                ASSERT_TRUE(fe_parser.parse<GenericScalarType>(kw + c1));
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<GenericScalarType>(kw + c1));
 
-            for (char c1 : spaces)
-                for (char c2 : spaces)
-                    ASSERT_TRUE(fe_parser.parse<GenericScalarType>(kw + c1 + c2));
+            for (char c1 : _spaces)
+                for (char c2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<GenericScalarType>(kw + c1 + c2));
 
-            ASSERT_FALSE(fe_parser.parse<GenericScalarType>(kw + '0'))
+            ASSERT_FALSE(_fe_parser.parse<GenericScalarType>(kw + '0'))
                 << std::format("tested word '{}' finally checks a GenericScalarType keyword?!?", kw + '0');
         }
 
-        ASSERT_FALSE(fe_parser.parse<GenericScalarType>(""))
+        ASSERT_FALSE(_fe_parser.parse<GenericScalarType>(""))
             << "end-of-file character finally is understood as the GenericScalarType keyword?!?";
     }
 
@@ -152,23 +300,23 @@ namespace types_rules
         };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(fe_parser.parse<ScalarType>(kw));
+            ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw));
 
-            ASSERT_FALSE(fe_parser.parse<ScalarType>(std::string(" ") + kw));
-            ASSERT_FALSE(fe_parser.parse<ScalarType>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string("z") + kw));
 
-            for (char c1 : spaces)
-                ASSERT_TRUE(fe_parser.parse<ScalarType>(kw + c1));
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1));
 
-            for (char c1 : spaces)
-                for (char c2 : spaces)
-                    ASSERT_TRUE(fe_parser.parse<ScalarType>(kw + c1 + c2));
+            for (char c1 : _spaces)
+                for (char c2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1 + c2));
 
-            ASSERT_FALSE(fe_parser.parse<ScalarType>(kw + '0'))
+            ASSERT_FALSE(_fe_parser.parse<ScalarType>(kw + '0'))
                 << std::format("tested word '{}' finally checks a ScalarType keyword?!?", kw + '0');
         }
 
-        ASSERT_FALSE(fe_parser.parse<ScalarType>(""))
+        ASSERT_FALSE(_fe_parser.parse<ScalarType>(""))
             << "end-of-file character finally is understood as the ScalarType keyword?!?";
     }
 
@@ -205,23 +353,23 @@ namespace types_rules
         };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw));
+            ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(kw));
 
-            ASSERT_FALSE(fe_parser.parse<ScalarTypeOrIdentifier>(std::string(" ") + kw));
-            ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(std::string("z") + kw));  // Notice: 'z' + any scalar type name is an acceptable identifier
+            ASSERT_FALSE(_fe_parser.parse<ScalarTypeOrIdentifier>(std::string(" ") + kw));
+            ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(std::string("z") + kw));  // Notice: 'z' + any scalar type name is an acceptable identifier
 
-            for (char c1 : spaces)
-                ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw + c1));
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(kw + c1));
 
-            for (char c1 : spaces)
-                for (char c2 : spaces)
-                    ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw + c1 + c2));
+            for (char c1 : _spaces)
+                for (char c2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(kw + c1 + c2));
 
-            ASSERT_TRUE(fe_parser.parse<ScalarTypeOrIdentifier>(kw + '0')) // Notice: any scalar type + cahrs or digits is an acceptable identifier
+            ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(kw + '0')) // Notice: any scalar type + cahrs or digits is an acceptable identifier
                 << std::format("tested word '{}' finally does not checks a ScalarTypeOrIdentifier keyword?!?", kw + '0');
         }
 
-        ASSERT_FALSE(fe_parser.parse<ScalarTypeOrIdentifier>(""))
+        ASSERT_FALSE(_fe_parser.parse<ScalarTypeOrIdentifier>(""))
             << "end-of-file character finally is understood as the ScalarTypeOrIdentifier keyword?!?";
     }
 
@@ -232,23 +380,23 @@ namespace types_rules
         const std::vector<std::string> expected_keywords{ "str16", "str" };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(fe_parser.parse<StringType>(kw));
+            ASSERT_TRUE(_fe_parser.parse<StringType>(kw));
 
-            ASSERT_FALSE(fe_parser.parse<StringType>(std::string(" ") + kw));
-            ASSERT_FALSE(fe_parser.parse<StringType>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<StringType>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<StringType>(std::string("z") + kw));
 
-            for (char c1 : spaces)
-                ASSERT_TRUE(fe_parser.parse<StringType>(kw + c1));
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<StringType>(kw + c1));
 
-            for (char c1 : spaces)
-                for (char c2 : spaces)
-                    ASSERT_TRUE(fe_parser.parse<StringType>(kw + c1 + c2));
+            for (char c1 : _spaces)
+                for (char c2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<StringType>(kw + c1 + c2));
 
-            ASSERT_FALSE(fe_parser.parse<StringType>(kw + '0'))
+            ASSERT_FALSE(_fe_parser.parse<StringType>(kw + '0'))
                 << std::format("tested word '{}' finally checks a StringType keyword?!?", kw + '0');
         }
 
-        ASSERT_FALSE(fe_parser.parse<StringType>(""))
+        ASSERT_FALSE(_fe_parser.parse<StringType>(""))
             << "end-of-file character finally is understood as the StringType keyword?!?";
     }
 

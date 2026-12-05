@@ -56,13 +56,13 @@ namespace miscelaneous_rules
         MiscelaneousFixtureTest()
             : testing::Test()
         {
-            std::ranges::copy(std::ranges::views::iota(1, MAX_CHAR_VALUE+1), ascii_chars);
+            std::ranges::copy(std::ranges::views::iota(1, MAX_CHAR_VALUE+1), _ascii_chars);
         }
 
         virtual ~MiscelaneousFixtureTest()
         {}
 
-        const bool is_identifier(const char c1, const char c2, const char c3) const noexcept
+        const bool _is_identifier(const char c1, const char c2, const char c3) const noexcept
         {
             return (std::isalnum(c2) || c2 == '_') &&
                 (std::isalnum(c3) || c3 == '_') &&
@@ -70,21 +70,21 @@ namespace miscelaneous_rules
         }
 
 
-        char ascii_chars[MAX_CHAR_VALUE];
-        ty_fe::FEParser fe_parser{ "" };
+        char _ascii_chars[MAX_CHAR_VALUE];
+        ty_fe::FEParser _fe_parser{ "" };
     };
 
 
     //=====   AlphaChar   =====================================
     TEST_F(MiscelaneousFixtureTest, TestAlphaCharRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<AlphaChar>(test_code), static_cast<bool>(std::isalpha(c)))
+            ASSERT_EQ(_fe_parser.parse<AlphaChar>(test_code), static_cast<bool>(std::isalpha(c)))
                 << std::format("tested code '{}' finally is not analpha char", c);
         }
 
-        ASSERT_FALSE(fe_parser.parse<AlphaChar>(""))
+        ASSERT_FALSE(_fe_parser.parse<AlphaChar>(""))
             << "end-of-file character finally is an alpha char?!?";
     }
 
@@ -92,13 +92,13 @@ namespace miscelaneous_rules
     //=====   AlphaNumChar   ==================================
     TEST_F(MiscelaneousFixtureTest, TestAlphaNumRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<AlphaNumChar>(test_code), static_cast<bool>(std::isalnum(c)))
+            ASSERT_EQ(_fe_parser.parse<AlphaNumChar>(test_code), static_cast<bool>(std::isalnum(c)))
                 << std::format("tested code '{}' finally is not an alphanum char", c);
         }
 
-        ASSERT_FALSE(fe_parser.parse<AlphaNumChar>(""))
+        ASSERT_FALSE(_fe_parser.parse<AlphaNumChar>(""))
             << "end-of-file character finally is an alphanum char?!?";
     }
 
@@ -106,13 +106,13 @@ namespace miscelaneous_rules
     //=====   Dot   ===========================================
     TEST_F(MiscelaneousFixtureTest, TestDotRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<Dot>(test_code), c == '.')
+            ASSERT_EQ(_fe_parser.parse<Dot>(test_code), c == '.')
                 << std::format("tested code '{}' finally is not a dot", c);
         }
 
-        ASSERT_FALSE(fe_parser.parse<Dot>(""))
+        ASSERT_FALSE(_fe_parser.parse<Dot>(""))
             << "end-of-file character finally is a dot?!?";
     }
 
@@ -120,18 +120,18 @@ namespace miscelaneous_rules
     //=====   DottedName   ====================================
     TEST_F(MiscelaneousFixtureTest, TestDottedNameRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
 
             if (std::isalpha(c) || c == '_') {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     if (c2 == '.') {
-                        for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                        for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                             std::string test_code3{ test_code + c2 + c3 };
                             if (std::isalpha(c3) || c3 == '_') {
-                                for (const char c4 : MiscelaneousFixtureTest::ascii_chars) {
+                                for (const char c4 : MiscelaneousFixtureTest::_ascii_chars) {
                                     test_code3 += c4;
-                                    ASSERT_TRUE(fe_parser.parse<DottedName>(test_code3))
+                                    ASSERT_TRUE(_fe_parser.parse<DottedName>(test_code3))
                                         << std::format(
                                                 "tested code '{}' (0x{:02x}{:02x}{:02x}{:02x}) should be recognized as a dotted name",
                                                 test_code3, c, c2, c3, c4
@@ -139,7 +139,7 @@ namespace miscelaneous_rules
                                 }
                             }
                             else {
-                                ASSERT_FALSE(fe_parser.parse<DottedName>(test_code3))
+                                ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code3))
                                     << std::format(
                                            "tested code '{}' (0x{:02x}{:02x}{:02x}) should not be recognized as a dotted name",
                                            test_code3, c, c2, c3
@@ -152,9 +152,9 @@ namespace miscelaneous_rules
                         // the PEG rule will always evalaute to true (maybe by stopping the evaluation 
                         // on c1 -> an error will be later raised then on the dot while parsing the 
                         // related module code.
-                        for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                        for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                             std::string test_code3{ test_code + c2 + c3 };
-                            ASSERT_FALSE(fe_parser.parse<DottedName>(test_code3))
+                            ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code3))
                                 << std::format(
                                        "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a dotted name",
                                        test_code3, c, c2, c3
@@ -164,7 +164,7 @@ namespace miscelaneous_rules
                 }
             }
             else {
-                ASSERT_FALSE(fe_parser.parse<DottedName>(test_code))
+                ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
                     << std::format(
                            "test code '{}' (0x{:02x}) finally is recognized as a dotted name while it should not",
                            test_code, c
@@ -172,7 +172,7 @@ namespace miscelaneous_rules
             }
         }
 
-        ASSERT_FALSE(fe_parser.parse<Identifier>(""))
+        ASSERT_FALSE(_fe_parser.parse<Identifier>(""))
             << "end-of-file character finally is an identifier?!?";
     }
 
@@ -181,11 +181,11 @@ namespace miscelaneous_rules
     TEST_F(MiscelaneousFixtureTest, TestEndOfLineRule)
     {
         const std::vector<std::string> end_of_lines{ "\n", "\r" };
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
             const bool is_ok{ std::ranges::find(end_of_lines, test_code) != end_of_lines.end() };
 
-            ASSERT_EQ(fe_parser.parse<EndOfLine>(test_code), is_ok)
+            ASSERT_EQ(_fe_parser.parse<EndOfLine>(test_code), is_ok)
                 << std::format(
                     "tested code '{}' (0x{:02x}) finally is not a valid end-of-line",
                     test_code, int(test_code[0])
@@ -194,11 +194,11 @@ namespace miscelaneous_rules
 
         std::string test_code{};
         const std::vector<std::string> end_of_lines_str{ "\n", "\r", "\r\n" };
-        for (const char c1 : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c1 : MiscelaneousFixtureTest::_ascii_chars) {
             switch (c1) {
             case '\n':
                 test_code = c1;
-                ASSERT_TRUE(fe_parser.parse<EndOfLine>(test_code))
+                ASSERT_TRUE(_fe_parser.parse<EndOfLine>(test_code))
                     << std::format(
                         "tested code '{}' (0x{:02x}) finally is not a valid end-of-line",
                         test_code, int(test_code[0])
@@ -206,7 +206,7 @@ namespace miscelaneous_rules
                 break;
 
             case '\r':
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     test_code = c1;
                     if (c2 == '\n')
                         test_code += c2;
@@ -218,7 +218,7 @@ namespace miscelaneous_rules
                             break;
                         }
                     }
-                    ASSERT_EQ(fe_parser.parse<EndOfLine>(test_code), is_ok)
+                    ASSERT_EQ(_fe_parser.parse<EndOfLine>(test_code), is_ok)
                         << std::format(
                             "tested code '{}' (0x{:02x},0x{:02x}) finally is not a valid end-of-line",
                             test_code, int(test_code[0]), int(test_code[1])
@@ -227,10 +227,10 @@ namespace miscelaneous_rules
                 break;
 
             default:
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     test_code = c1;
                     test_code += c2;
-                    ASSERT_FALSE(fe_parser.parse<EndOfLine>(test_code))
+                    ASSERT_FALSE(_fe_parser.parse<EndOfLine>(test_code))
                         << std::format(
                             "tested code '{}' (0x{:02x}) finally is not a valid end-of-line",
                             test_code, int(test_code[0])
@@ -240,7 +240,7 @@ namespace miscelaneous_rules
             }
         }
 
-        ASSERT_FALSE(fe_parser.parse<EndOfLine>(""))
+        ASSERT_FALSE(_fe_parser.parse<EndOfLine>(""))
             << "end-of-file character finally is a dot?!?";
     }
 
@@ -248,23 +248,23 @@ namespace miscelaneous_rules
     //=====   Identifier   ====================================
     TEST_F(MiscelaneousFixtureTest, TestIdentifierRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
 
             if (std::isalpha(c) || c == '_') {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
+                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Identifier rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        if (is_identifier(c, c2, c3)) {  // Notice: defined in the fixture
-                            ASSERT_TRUE(fe_parser.parse<Identifier>(test_code3))
+                        if (_is_identifier(c, c2, c3)) {  // Notice: defined in the fixture
+                            ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier",
                                     test_code3, c, c2, c3
                                 );
                         }
                         else {
-                            ASSERT_TRUE(fe_parser.parse<Identifier>(test_code3))
+                            ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier on first chars",
                                     test_code3, c, c2, c3
@@ -274,7 +274,7 @@ namespace miscelaneous_rules
                 }
             }
             else {
-                ASSERT_FALSE(fe_parser.parse<Identifier>(test_code))
+                ASSERT_FALSE(_fe_parser.parse<Identifier>(test_code))
                     << std::format(
                         "test code '{}' (0x{:02x}) finally is recognized as an identifer while it should not",
                         test_code, c
@@ -282,7 +282,7 @@ namespace miscelaneous_rules
             }
         }
 
-        ASSERT_FALSE(fe_parser.parse<Identifier>(""))
+        ASSERT_FALSE(_fe_parser.parse<Identifier>(""))
             << "end-of-file character finally is an identifier?!?";
     }
 
@@ -290,23 +290,23 @@ namespace miscelaneous_rules
     //=====   Name   ==========================================
     TEST_F(MiscelaneousFixtureTest, TestNameRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
 
             if (std::isalpha(c) || c == '_') {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
+                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Name rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        if (is_identifier(c, c2, c3)) {  // Notice: defined in the fixture
-                            ASSERT_TRUE(fe_parser.parse<Name>(test_code3))
+                        if (_is_identifier(c, c2, c3)) {  // Notice: defined in the fixture
+                            ASSERT_TRUE(_fe_parser.parse<Name>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a name",
                                     test_code3, c, c2, c3
                                    );
                         }
                         else {
-                            ASSERT_TRUE(fe_parser.parse<Name>(test_code3))
+                            ASSERT_TRUE(_fe_parser.parse<Name>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a name on first chars",
                                     test_code3, c, c2, c3
@@ -316,7 +316,7 @@ namespace miscelaneous_rules
                 }
             }
             else {
-                ASSERT_FALSE(fe_parser.parse<Name>(test_code))
+                ASSERT_FALSE(_fe_parser.parse<Name>(test_code))
                     << std::format(
                         "test code '{}' (0x{:02x}) finally is recognized as a name while it should not",
                         test_code, c
@@ -324,7 +324,7 @@ namespace miscelaneous_rules
             }
         }
 
-        ASSERT_FALSE(fe_parser.parse<Name>(""))
+        ASSERT_FALSE(_fe_parser.parse<Name>(""))
             << "end-of-file character finally is a name?!?";
     }
 
@@ -332,11 +332,11 @@ namespace miscelaneous_rules
     //=====   NameFirstChar   =================================
     TEST_F(MiscelaneousFixtureTest, TestNameFirstCharRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<NameFirstChar>(test_code), static_cast<bool>(std::isalpha(c)) || c == '_');
+            ASSERT_EQ(_fe_parser.parse<NameFirstChar>(test_code), static_cast<bool>(std::isalpha(c)) || c == '_');
 
-            ASSERT_FALSE(fe_parser.parse<NameFirstChar>(""))
+            ASSERT_FALSE(_fe_parser.parse<NameFirstChar>(""))
                 << "end-of-file character finally is a first identifier character?!?";
         }
     }
@@ -345,11 +345,11 @@ namespace miscelaneous_rules
     //=====   NameNextChar   ==================================
     TEST_F(MiscelaneousFixtureTest, TestNameNextCharRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<NameNextChar>(test_code), static_cast<bool>(std::isalnum(c)) || c == '_');
+            ASSERT_EQ(_fe_parser.parse<NameNextChar>(test_code), static_cast<bool>(std::isalnum(c)) || c == '_');
 
-            ASSERT_FALSE(fe_parser.parse<NameNextChar>(""))
+            ASSERT_FALSE(_fe_parser.parse<NameNextChar>(""))
                 << "end-of-file character finally is a first identifier character?!?";
         }
     }
@@ -358,17 +358,17 @@ namespace miscelaneous_rules
     //=====   SemiColon   =====================================
     TEST_F(MiscelaneousFixtureTest, TestSemiColon)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
             if (c == ';')
-                ASSERT_TRUE(fe_parser.parse<SemiColon>(test_code))
+                ASSERT_TRUE(_fe_parser.parse<SemiColon>(test_code))
                     << std::format("tested code '{}' should not be considered as a semicolon", c);
             else
-                ASSERT_FALSE(fe_parser.parse<SemiColon>(test_code))
+                ASSERT_FALSE(_fe_parser.parse<SemiColon>(test_code))
                     << std::format("tested code '{}' should be considered as a semicolon", c);
         }
 
-        ASSERT_FALSE(fe_parser.parse<SemiColon>(""))
+        ASSERT_FALSE(_fe_parser.parse<SemiColon>(""))
             << "end-of-file character finally is a semicolon?!?";
     }
 
@@ -376,13 +376,13 @@ namespace miscelaneous_rules
     //=====   Spacing   =======================================
     TEST_F(MiscelaneousFixtureTest, TestSpacingRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<Spacing>(test_code), static_cast<bool>(std::isspace(c)))
+            ASSERT_EQ(_fe_parser.parse<Spacing>(test_code), static_cast<bool>(std::isspace(c)))
                 << std::format("tested code '{}' finally is not a spacing char", c);
         }
 
-        ASSERT_FALSE(fe_parser.parse<Spacing>(""))
+        ASSERT_FALSE(_fe_parser.parse<Spacing>(""))
             << "end-of-file character finally is an alpha char?!?";
     }
 
@@ -390,19 +390,19 @@ namespace miscelaneous_rules
     //=====   Spacing0   ======================================
     TEST_F(MiscelaneousFixtureTest, TestSpacing0Rule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_TRUE(fe_parser.parse<Spacing0>(test_code))  // Notice: this is ALWAYS true
+            ASSERT_TRUE(_fe_parser.parse<Spacing0>(test_code))  // Notice: this is ALWAYS true
                 << std::format(
                     "tested code '{}' (0x{:02x}) finally is not an optional spacing char",
                     test_code, c
                    );
 
             if (std::isspace(c)) {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
+                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
-                        ASSERT_TRUE(fe_parser.parse<Spacing0>(test_code3))  // Notice: this is ALWAYS true
+                        ASSERT_TRUE(_fe_parser.parse<Spacing0>(test_code3))  // Notice: this is ALWAYS true
                             << std::format(
                                 "tested code '{}' finally is not an optional multiple spacing char",
                                 test_code3
@@ -411,10 +411,10 @@ namespace miscelaneous_rules
                 }
             }
             else {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
+                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
-                        ASSERT_TRUE(fe_parser.parse<Spacing0>(test_code3))  // Notice: this is ALWAYS true
+                        ASSERT_TRUE(_fe_parser.parse<Spacing0>(test_code3))  // Notice: this is ALWAYS true
                             << std::format(
                                 "tested code '{}' (0x{:02x}{:02x}{:02x}) finally is an optional multiple spacing char?!?",
                                 test_code3, c, c2, c3
@@ -424,7 +424,7 @@ namespace miscelaneous_rules
             }
         }
 
-        ASSERT_TRUE(fe_parser.parse<Spacing0>(""))  // Notice: this is ALWAYS true
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>(""))  // Notice: this is ALWAYS true
             << "end-of-file character finally is an optional spacing char";
     }
 
@@ -432,20 +432,20 @@ namespace miscelaneous_rules
     //=====   Spacing1   ======================================
     TEST_F(MiscelaneousFixtureTest, TestSpacing1Rule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<Spacing1>(test_code), static_cast<bool>(std::isspace(c)))
+            ASSERT_EQ(_fe_parser.parse<Spacing1>(test_code), static_cast<bool>(std::isspace(c)))
                 << std::format("tested code '{}' finally is not an optional spacing char", test_code);
         }
 
-        for (const char c1 : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c1 : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c1 };
 
             if (std::isspace(c1)) {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
+                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
-                        ASSERT_TRUE(fe_parser.parse<Spacing1>(test_code3))
+                        ASSERT_TRUE(_fe_parser.parse<Spacing1>(test_code3))
                             << std::format(
                                 "tested code '{}' (0x{:02x}{:02x}{:02x}) finally is not a multiple spacing char",
                                 test_code3, c1, c2, c3
@@ -454,10 +454,10 @@ namespace miscelaneous_rules
                 }
             }
             else {
-                for (const char c2 : MiscelaneousFixtureTest::ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::ascii_chars) {
+                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
+                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
-                        ASSERT_FALSE(fe_parser.parse<Spacing1>(test_code3))
+                        ASSERT_FALSE(_fe_parser.parse<Spacing1>(test_code3))
                             << std::format(
                                 "tested code '{}' (0x{:02x}{:02x}{:02x}) finally is a multiple spacing char",
                                 test_code3, c1, c2, c3
@@ -467,7 +467,7 @@ namespace miscelaneous_rules
             }
         }
 
-        ASSERT_FALSE(fe_parser.parse<Spacing1>(""))
+        ASSERT_FALSE(_fe_parser.parse<Spacing1>(""))
             << "end-of-file character finally is a spacing char?!?";
     }
 
@@ -475,9 +475,9 @@ namespace miscelaneous_rules
     //=====   Underscore   ====================================
     TEST_F(MiscelaneousFixtureTest, TestUnderscoreRule)
     {
-        for (const char c : MiscelaneousFixtureTest::ascii_chars) {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(fe_parser.parse<Underscore>(test_code), c == '_')
+            ASSERT_EQ(_fe_parser.parse<Underscore>(test_code), c == '_')
                 << std::format("tested code '{}' finally is not an underscore char '_'", test_code);
         }
     }

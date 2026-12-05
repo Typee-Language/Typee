@@ -45,6 +45,6 @@ namespace tlang_rules
 
 
     //===========================================================================
-    using Expression = Identifier;  // NOTICE: temporary definition.
+    struct Expression : pegtl::sor<Identifier, pegtl::plus<pegtl::ranges<'0', '9'>>> {};  // NOTICE: temporary definition.
 
 }

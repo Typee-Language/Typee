@@ -962,7 +962,7 @@ ContainerType               <- ArrayType
 FileType                    <-  FILE_KW  ContainedType
 
 
-FixedDimension              <- '['  Spacing*  Expression  Spacing*  ']'  Spacing*   ## NOTE expression must get integer value
+FixedDimension              <- '['  Spacing*  Expression  Spacing*  ']'  Spacing*   ## NOTE expression must be of an integer type, with a positive not null value
 
 FixedDimensions             <- FixedDimension+
 

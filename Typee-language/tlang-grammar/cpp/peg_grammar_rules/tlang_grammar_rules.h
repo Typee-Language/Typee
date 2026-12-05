@@ -161,4 +161,5 @@ namespace tlang_rules
 
 
 //=====   Mandatory includes    =============================================
+#include "expressions/expressions.h"
 #include "miscelaneous/miscelaneous.h"
