@@ -129,7 +129,6 @@ namespace types_rules
                 }
             }
 
-            /**/
             for (const auto& index : exprs) {
                 ASSERT_TRUE(_fe_parser.parse<FixedDimension>(std::format("[{}]", index)));
 
@@ -150,12 +149,14 @@ namespace types_rules
 
                     const bool is_digit{ std::isdigit(c) != 0 };
                     const bool is_space{ _spaces.find(c) != _spaces.npos };
-                    const bool is_valid_char{ is_digit || is_space || cc == ']' };
 
                     if (index_is_integer) {
+                        const bool is_valid_numchar{ is_digit || is_space || cc == ']' };
+                        const bool is_valid_identchar{ _is_ident_char(c) };
+
                         ASSERT_EQ(
                             _fe_parser.parse<FixedDimension>(std::format("[{}{}]", index, cc)),
-                            is_valid_char
+                            is_valid_numchar
                         ) << std::format("faulty char '{}' ({})", cc, c);
 
                         ASSERT_EQ(
@@ -166,12 +167,12 @@ namespace types_rules
                         for (const char sp2 : _spaces) {
                             ASSERT_EQ(
                                 _fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", index, cc, sp2)),
-                                is_valid_char
+                                is_valid_numchar
                             ) << std::format("faulty char '{}' ({})", cc, c);
 
                             ASSERT_EQ(
                                 _fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", cc, index, sp2)),
-                                _is_ident_char(c) || is_space
+                                is_valid_identchar || is_space
                             ) << std::format("faulty char '{}' ({})", cc, c);
                         }
 
@@ -179,68 +180,99 @@ namespace types_rules
                             for (const char sp2 : _spaces) {
                                 ASSERT_EQ(
                                     _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, sp2, index, cc)),
-                                    is_valid_char
+                                    is_valid_numchar
                                 ) << std::format("faulty char '{}' ({})", cc, c);
 
                                 ASSERT_EQ(
                                     _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, index, cc, sp2)),
-                                    is_valid_char
+                                    is_valid_numchar
                                 ) << std::format("faulty char '{}' ({})", cc, c);
 
                                 ASSERT_EQ(
                                     _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", index, cc, sp1, sp2)),
-                                    is_valid_char
+                                    is_valid_numchar
                                 ) << std::format("faulty char '{}' ({})", cc, c);
 
                                 ASSERT_EQ(
                                     _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, sp2, cc, index)),
-                                    _is_ident_char(c) || is_space
+                                    is_valid_identchar || is_space
                                 ) << std::format("faulty char '{}' ({})", cc, c);
 
                                 ASSERT_EQ(
                                     _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, cc, index, sp2)),
-                                    _is_ident_char(c) || is_space
+                                    is_valid_identchar || is_space
                                 ) << std::format("faulty char '{}' ({})", cc, c);
 
                                 ASSERT_EQ(
                                     _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", cc, index, sp1, sp2)),
-                                    _is_ident_char(c) || is_space
+                                    is_valid_identchar || is_space
                                 ) << std::format("faulty char '{}' ({})", cc, c);
                             }
                         }
-
-                        /** /
-                        else if (std::isalpha(c) || c == '_') {
-                            ASSERT_EQ(
-                                _fe_parser.parse<FixedDimension>(std::format("[{}{}]", index, cc)),
-                                std::isalpha(index[0]) != 0
-                            );
-
-                            for (const char sp2 : _spaces)
-                                ASSERT_EQ(
-                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", index, cc, sp2)),
-                                    std::isalpha(index[0]) != 0
-                                );
-
-                            for (const char sp1 : _spaces) {
-                                for (const char sp2 : _spaces)
-                                    ASSERT_EQ(
-                                        _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, index, cc, sp2)),
-                                        std::isalpha(index[0]) != 0
-                                    );
-                            }
-                        }
-                        else {
-
-                        }
-                        /**/
                     }
                     else {
                         // so, index is an identifier
+                        const bool is_valid_firstchar{ std::isalpha(c) || c == '_' || is_space };
+                        const bool is_valid_lastchar{ std::isalnum(c) || c == '_' || is_space || cc == ']' };
+
+                        ASSERT_EQ(
+                            _fe_parser.parse<FixedDimension>(std::format("[{}{}]", index, cc)),
+                            is_valid_lastchar  //_is_ident_char(c) || is_space
+                        ) << std::format("faulty char '{}' ({})", cc, c);
+
+                        ASSERT_EQ(
+                            _fe_parser.parse<FixedDimension>(std::format("[{}{}]", cc, index)),
+                            is_valid_firstchar
+                        ) << std::format("faulty char '{}' ({})", cc, c);
+
+                        for (const char sp2 : _spaces) {
+                            ASSERT_EQ(
+                                _fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", index, cc, sp2)),
+                                is_valid_lastchar  //_is_ident_char(c) || is_space
+                            ) << std::format("faulty char '{}' ({})", cc, c);
+
+                            ASSERT_EQ(
+                                _fe_parser.parse<FixedDimension>(std::format("[{}{}{}]", cc, index, sp2)),
+                                is_valid_firstchar
+                            ) << std::format("faulty char '{}' ({})", cc, c);
+                        }
+
+                        for (const char sp1 : _spaces) {
+                            for (const char sp2 : _spaces) {
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, sp2, index, cc)),
+                                    is_valid_lastchar  //_is_ident_char(c) || is_space
+                                ) << std::format("faulty char '{}' ({})", cc, c);
+
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, index, cc, sp2)),
+                                    is_valid_lastchar  //_is_ident_char(c) || is_space
+                                ) << std::format("faulty char '{}' ({})", cc, c);
+
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", index, cc, sp1, sp2)),
+                                    is_valid_lastchar  //_is_ident_char(c) || is_space
+                                ) << std::format("faulty char '{}' ({})", cc, c);
+
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, sp2, cc, index)),
+                                    is_valid_firstchar
+                                ) << std::format("faulty char '{}' ({})", cc, c);
+
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", sp1, cc, index, sp2)),
+                                    is_valid_firstchar
+                                ) << std::format("faulty char '{}' ({})", cc, c);
+
+                                ASSERT_EQ(
+                                    _fe_parser.parse<FixedDimension>(std::format("[{}{}{}{}]", cc, index, sp1, sp2)),
+                                    is_valid_firstchar
+                                ) << std::format("faulty char '{}' ({})", cc, c);
+                            }
+                        }
                     }
                 }
             }
-            /**/
         }
 
         /** /
