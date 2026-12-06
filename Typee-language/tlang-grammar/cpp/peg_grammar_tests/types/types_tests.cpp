@@ -59,6 +59,10 @@ namespace types_rules
         ty_fe::FEParser _fe_parser{ "" };
         std::string _spaces{ " \n\r\t\v\f" };
 
+        inline const bool _is_space(const int c) {
+            return _spaces.find(c) != _spaces.npos;
+        };
+
         inline const bool _is_ident_char(const int c) {
             return std::isalnum(c) || c == '_';
         }
@@ -148,7 +152,7 @@ namespace types_rules
                     const char cc{ static_cast<char>(c) };
 
                     const bool is_digit{ std::isdigit(c) != 0 };
-                    const bool is_space{ _spaces.find(c) != _spaces.npos };
+                    const bool is_space{ _is_space(c) };
 
                     if (index_is_integer) {
                         const bool is_valid_numchar{ is_digit || is_space || cc == ']' };
@@ -274,18 +278,38 @@ namespace types_rules
                 }
             }
         }
+    }
 
-        /** /
-    struct FixedDimension : pegtl::seq<
-                                pegtl::one< '[' >,
-                                Spacing0,
-                                Expression,         // Notice: expression must get an integer value
-                                Spacing0,
-                                pegtl::one< ']' >,
-                                Spacing0
-                            > {};
-        /**/
 
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestFixedDimensionsRule)  // notice the plural there
+    {
+        const std::vector<std::string> dimensions{ "[some.ident]", "[10]", "[3]" };
+
+        // Notice: we don't test erroneous dimensions here - they are tested in TestFixedDimensionRule
+
+        for (int c{ 0 }; c < 128; ++c) {
+            const char cc{ static_cast<char>(c) };
+            for (const auto& dim : dimensions) {
+                std::string tested_str{ std::format("{}{}", dim, cc) };
+                ASSERT_TRUE(_fe_parser.parse<FixedDimension>(tested_str));
+            }
+        }
+
+        std::string tested_dimensions{};
+        for (int i{ 0 }; i < 3; ++i) {
+            tested_dimensions += dimensions[i];
+            ASSERT_TRUE(_fe_parser.parse<FixedDimension>(tested_dimensions));
+        }
+
+        tested_dimensions.clear();
+        for (int i{ 0 }; i < 3; ++i) {
+            tested_dimensions += dimensions[i];
+            for (const char sp : _spaces) {
+                tested_dimensions += sp;
+                ASSERT_TRUE(_fe_parser.parse<FixedDimension>(tested_dimensions));
+            }
+        }
     }
 
 
