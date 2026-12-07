@@ -409,7 +409,7 @@ EndOfLine               <- "\r\n"
                          / '\r'                                         ## NOTE 0x0d
 
 
-DottedName              <- Name  ('.'  Spacing*  Name)+                 ## NOTE new definition
+DottedName              <- Name  Spacing*  ('.'  Spacing*  Name)+                 ## NOTE new definition
 
 
 Identifier              <- DottedName                                   ## NOTE new definition, former one is now named 'Name'
@@ -420,7 +420,7 @@ NameFirstChar           <- AlphaChar / '_'                              ## NOTE 
 
 NameThenChar            <- AlphaNumChar / '_'                           ## NOTE new
 
-Name                    <- NameFirstChar  NameThenChar*  Spacing*       ## NOTE new, renaming former 'Identifier'
+Name                    <- NameFirstChar  NameThenChar*                 ## NOTE new, renaming former 'Identifier'
 
 
 SemiColon               <- ';'
@@ -592,8 +592,8 @@ SimpleStatement         <- AccessProtectionStatement
                          / Comment
                          / DeclarationStatement      SimpleStatementEnd     ## NOTE may not be allowed everywhere
                          / DeleteStatement           SimpleStatementEnd
-                         / Identifier  FunctionCall  SimpleStatementEnd                     ## NOTE replaced 'DottedName' with new rule 'Identifier'
-                         / Identifier  TargetList  AssignmentClause  SimpleStatementEnd     ## NOTE replaced 'DottedName' with new rule 'Identifier'
+                         / Identifier  Spacing*  FunctionCall  SimpleStatementEnd                     ## NOTE replaced 'DottedName' with new rule 'Identifier'
+                         / Identifier  Spacing*  TargetList  AssignmentClause  SimpleStatementEnd     ## NOTE replaced 'DottedName' with new rule 'Identifier'
                          / EmptyStatement            SimpleStatementEnd*
                          / EnsureStatement           SimpleStatementEnd
                          / FileEndianness
@@ -660,11 +660,11 @@ ForwardDeclaration      <- VOLATILE_KW  VolatileItem  (','  VolatileItem)*
                          / MethodConstDeclaration
                          / FunctionDeclaration
                          / OperatorDeclaration
-                         / Type  Identifier  (',' Identifier)*
+                         / Type  Identifier  (Spacing*  ','  Spacing*  Identifier)*
                          / Type  OperatorDeclaration
 
 
-FunctionDeclaration     <- CONST_KW  Type  Identifier  FunctionParamsDeclaration
+FunctionDeclaration     <- CONST_KW  Type  Identifier  Spacing*  FunctionParamsDeclaration
 
 
 ConstDeclaration        <- Type  Spacing*  Identifier  Spacing*  '='  Spacing*  Expression  Spacing*
@@ -674,19 +674,19 @@ VariablesDeclaration    <- Type  VariablesDeclList
 
 VariablesDeclList       <- VariableDecl  (','  VariableDecl)*  SimpleStatementEnd
 
-VariableDecl            <- Identifier  ('=' Expression)?
+VariableDecl            <- Identifier  Spacing*  ('=' Expression)?
 
 
-VolatilesDeclaration    <- VOLATILE_KW  NotConstType  Identifier  (','  Identifier)*  SimpleStatementEnd
+VolatilesDeclaration    <- VOLATILE_KW  NotConstType  Identifier  (Spacing*  ','  Spacing*  Identifier)*  Spacing*  SimpleStatementEnd
 
 
-ClassDeclaration        <- CLASS_KW  Identifier  TemplateDef?  Inheritance?
+ClassDeclaration        <- CLASS_KW  Identifier  Spacing*  TemplateDef?  Inheritance?
 
 MethodConstDeclaration  <- FunctionDeclaration  CONST_KW          ## NOTE ending const qualifier is only authorized for class methods
 
-PropertyDeclaration     <- PROPERTY_KW  Type  Identifier
+PropertyDeclaration     <- PROPERTY_KW  Type  Identifier  Spacing*
 
-TypeDeclaration         <- TYPE_KW  Identifier
+TypeDeclaration         <- TYPE_KW  Identifier  Spacing*
 
 
 
@@ -704,14 +704,14 @@ Definition              <- ABSTRACT_KW  MethodDefinition
                          / PropertyDeclaration  '='  DefintionBlock    ## NOTE '=' may be suppressed from the rule spec
                          / TypeAlias  SimpleStatementEnd
                          / EnumDefinition
-                         / Type  Identifier  FunctionDefinition
+                         / Type  Identifier  Spacing*  FunctionDefinition
                          / Type  OperatorDefinition
                          / VolatileDefinition
 
 
 MethodDefinition        <- FunctionDeclaration  CONST_KW?  StatementsBlock      ## NOTE ending const qualifier is only authorized for class methods
 
-VolatilesDefinition     <- VOLATILE_KW  NotConstType  Identifier  MemoryAddress  (','  Identifier  MemoryAddress)*  SimpleStatementEnd
+VolatilesDefinition     <- VOLATILE_KW  NotConstType  Identifier  Spacing*  MemoryAddress  (Spacing*  ','  Spacing*  Identifier  Spacing*  MemoryAddress)*  Spacing*  SimpleStatementEnd
 
 MemoryAddress           <- '@'  IntegerNumber
 
@@ -747,7 +747,7 @@ FlowStatement           <- BREAK_KW
                          / ReturnStatement
 
 
-IdentifiersList         <- Identifier  (',' Identifier)*            ## NOTE replaced 'DottedName' with new rule 'Identifier'
+IdentifiersList         <- Identifier  (Spacing*  ',' Identifier  Spacing*)*  Spacing*  ## NOTE replaced 'DottedName' with new rule 'Identifier'
 
 
 ImportStatement         <- ImportName
@@ -757,16 +757,16 @@ ImportName              <- IMPORT_KW  ImportAsNames
 
 ImportAsNames           <- ImportAsName  (',' ImportAsName)*
 
-ImportAsName            <- Identifier  (AS_KW Identifier)?          ## NOTE replaced 'DottedName' with new rule 'Identifier'
+ImportAsName            <- Identifier  Spacing*  (AS_KW  Identifier  Spacing*)?          ## NOTE replaced 'DottedName' with new rule 'Identifier'
 
 ImportFrom              <- FROM_KW  ModulePath  IMPORT_KW  ImportFromList
 
 ImportFromList          <- ALL_KW  ImportBut
                          / ImportAsNames
 
-ImportBut               <- BUT_KW  Identifier  (','  Identifier)*   ## NOTE replaced 'DottedName' with new rule 'Identifier'
+ImportBut               <- BUT_KW  Spacing*  Identifier  Spacing*  (','  Spacing*  Identifier  Spacing*)*   ## NOTE replaced 'DottedName' with new rule 'Identifier'
 
-ModulePath              <- '.'*  Identifier                         ## NOTE a module path should not contain the ".ty" suffix of its related filepath
+ModulePath              <- '.'*  Identifier  Spacing*               ## NOTE a module path should not contain the ".ty" suffix of its related filepath
                                                                     ## NOTE replaced 'DottedName' with new rule 'Identifier'
 
 
@@ -863,9 +863,9 @@ WhileStatement          <- WHILE_KW  Spacing*  '('  Spacing*  Condition  Spacing
 WithStatement           <- WITH_KW  '('  WhenWithItem  (',' WhenWithItem)*  ')'  StatementsList
 
 
-TypedTarget             <- SimpleType     Target
-                         / TemplatedType  Target 
-                         / Identifier     Target                        ## NOTE Identifier is a type name
+TypedTarget             <- SimpleType            Target
+                         / TemplatedType         Target 
+                         / Identifier  Spacing*  Target                 ## NOTE Identifier is a type name
                          / Target
 
 Target                  <- Identifier  Spacing*  (SubscriptionOrSlicing+  Spacing*)?    ## NOTE replaced 'DottedName' with new rule 'Identifier'
@@ -873,10 +873,10 @@ Target                  <- Identifier  Spacing*  (SubscriptionOrSlicing+  Spacin
 TargetList              <- TypedTarget  (',' TypedTarget)*
 
 
-CastOp                  <- CAST_KW  Identifier                          ## NOTE use of CastOp is still to be specified...
+CastOp                  <- CAST_KW  Identifier  Spacing*                ## NOTE use of CastOp is still to be specified...
 
 
-EnumDeclaration         <- ENUM_KW  Spacing*  Identifier
+EnumDeclaration         <- ENUM_KW  Spacing*  Identifier  Spacing*
 
 EnumDefinition          <-  EnumDeclaration  Spacing*  '{'  Spacing*  EnumItem  Spacing*  (','  Spacing*  EnumItem)*  Spacing*  '}'  Spacing* 
 
@@ -922,8 +922,8 @@ TemplateArgs        <- '<'  ( Condition  (',' Condition)* )?  '>'
 
 TemplateDefs        <- '<'  TemplateSubDef  (',' TempalteSubDef)*  '>'
 
-TempalteSubDef      <- Identifier
-                     / CONST_KW  ScalarTypeOrIdentifier  Identifier  ('=' Expression)?
+TemplateSubDef      <- Identifier  Spacing*
+                     / CONST_KW  ScalarTypeOrIdentifier  Identifier  (Spacing*  '='  Spacing*  Expression)?  Spacing*
 
 
 
@@ -980,38 +980,45 @@ GenericScalarType           <- "_complex_"      KeyWordEnd  Spacing*
                              / "_uint_"         KeyWordEnd  Spacing*
 
 
-ScalarType                  <- "bigint"         KeyWordEnd  Spacing*
-                             / "bool"           KeyWordEnd  Spacing*
-                             / "char16"         KeyWordEnd  Spacing*
-                             / "char"           KeyWordEnd  Spacing*
-                             / "complex32"      KeyWordEnd  Spacing*
-                             / "complex64"      KeyWordEnd  Spacing*
-                             / "complex128"     KeyWordEnd  Spacing*
-                             / "float32"        KeyWordEnd  Spacing*
-                             / "float64"        KeyWordEnd  Spacing*
-                             / "float128"       KeyWordEnd  Spacing*
-                             / "int8"           KeyWordEnd  Spacing*
-                             / "int16"          KeyWordEnd  Spacing*
-                             / "int32"          KeyWordEnd  Spacing*
-                             / "int64"          KeyWordEnd  Spacing*
-                             / "int128"         KeyWordEnd  Spacing*
-                             / "slice"          KeyWordEnd  Spacing*
-                             / "uint8"          KeyWordEnd  Spacing*
-                             / "uint16"         KeyWordEnd  Spacing*
-                             / "uint32"         KeyWordEnd  Spacing*
-                             / "uint64"         KeyWordEnd  Spacing*
-                             / "uint128"        KeyWordEnd  Spacing*
+ScalarType                  <- ScalarType_KWs  KeyWordEnd  Spacing*
                              / StringType
+
+
+ScalarType_KWs              <- "bigint"    
+                             / "bool"      
+                             / "char16"    
+                             / "char"      
+                             / "complex32" 
+                             / "complex64" 
+                             / "complex128"
+                             / "float32"   
+                             / "float64"   
+                             / "float128"  
+                             / "int8"      
+                             / "int16"     
+                             / "int32"     
+                             / "int64"     
+                             / "int128"    
+                             / "slice"     
+                             / "uint8"     
+                             / "uint16"    
+                             / "uint32"    
+                             / "uint64"    
+                             / "uint128"
+
 
 ScalarTypeOrIdentifier      <- ScalarType                   ## NOTE added, was missing in previous version of grammar specs
                              / Identifier
 
 
-StringType                  <- "str16"          KeyWordEnd  Spacing*
-                             / "str"            KeyWordEnd  Spacing*
+StringType                  <- StringType_KWs  KeyWordEnd  Spacing*
 
 
-TypeCasting                 <- '('  (ScalarType / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar type
+StringType_KWs              <- "str16"
+                               "str"  
+
+
+TypeCasting                 <- '('  (ScalarType_KWs / StringType_KWs / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar type
                              
 
 TypesAndExprsList           <- (Expression / Type)  Spacing*  (',' Spacing* (Expression / Type) Spacing*)*

@@ -132,35 +132,40 @@ namespace tlang_rules
 
     struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None_kw> {};
 
-    // OK
-    struct ScalarType : pegtl::seq<
-                            pegtl::sor<
-                                TAO_PEGTL_KEYWORD("bigint")    ,
-                                TAO_PEGTL_KEYWORD("bool")      ,
-                                TAO_PEGTL_KEYWORD("char16")    ,
-                                TAO_PEGTL_KEYWORD("char")      ,
-                                TAO_PEGTL_KEYWORD("complex32") ,
-                                TAO_PEGTL_KEYWORD("complex64") ,
-                                TAO_PEGTL_KEYWORD("complex128"),
-                                TAO_PEGTL_KEYWORD("float32")   ,
-                                TAO_PEGTL_KEYWORD("float64")   ,
-                                TAO_PEGTL_KEYWORD("float128")  ,
-                                TAO_PEGTL_KEYWORD("int8")      ,
-                                TAO_PEGTL_KEYWORD("int16")     ,
-                                TAO_PEGTL_KEYWORD("int32")     ,
-                                TAO_PEGTL_KEYWORD("int64")     ,
-                                TAO_PEGTL_KEYWORD("int128")    ,
-                                TAO_PEGTL_KEYWORD("slice")     ,
-                                TAO_PEGTL_KEYWORD("uint8")     ,
-                                TAO_PEGTL_KEYWORD("uint16")    ,
-                                TAO_PEGTL_KEYWORD("uint32")    ,
-                                TAO_PEGTL_KEYWORD("uint64")    ,
-                                TAO_PEGTL_KEYWORD("uint128")   ,
-                                StringType
+
+    struct ScalarType : pegtl::sor<
+                            pegtl::seq<
+                                ScalarType_KWs,
+                                pegtl::not_at<NameNextChar>,
+                                Spacing0
                             >,
-                        pegtl::not_at<NameNextChar>,
-                        Spacing0
-                    > {};
+                            StringType
+                        > {};
+
+
+    struct ScalarType_KWs : pegtl::sor<
+                                TAO_PEGTL_KEYWORD("bigint"),
+                                TAO_PEGTL_KEYWORD("bool"),
+                                TAO_PEGTL_KEYWORD("char16"),
+                                TAO_PEGTL_KEYWORD("char"),
+                                TAO_PEGTL_KEYWORD("complex32"),
+                                TAO_PEGTL_KEYWORD("complex64"),
+                                TAO_PEGTL_KEYWORD("complex128"),
+                                TAO_PEGTL_KEYWORD("float32"),
+                                TAO_PEGTL_KEYWORD("float64"),
+                                TAO_PEGTL_KEYWORD("float128"),
+                                TAO_PEGTL_KEYWORD("int8"),
+                                TAO_PEGTL_KEYWORD("int16"),
+                                TAO_PEGTL_KEYWORD("int32"),
+                                TAO_PEGTL_KEYWORD("int64"),
+                                TAO_PEGTL_KEYWORD("int128"),
+                                TAO_PEGTL_KEYWORD("slice"),
+                                TAO_PEGTL_KEYWORD("uint8"),
+                                TAO_PEGTL_KEYWORD("uint16"),
+                                TAO_PEGTL_KEYWORD("uint32"),
+                                TAO_PEGTL_KEYWORD("uint64"),
+                                TAO_PEGTL_KEYWORD("uint128")
+                            > {};
 
     // OK
     struct ScalarTypeOrIdentifier : pegtl::sor<ScalarType, Identifier> {};
@@ -190,11 +195,18 @@ namespace tlang_rules
                             >
                         > {};
 
-    // OK
-    struct StringType : pegtl::sor<
-                            TAO_PEGTL_KEYWORD("str16"),
-                            TAO_PEGTL_KEYWORD("str")
+
+    struct StringType : pegtl::seq<
+                            StringType_KWs,
+                            pegtl::not_at<NameNextChar>,
+                            Spacing0
                         > {};
+
+
+    struct StringType_KWs : pegtl::sor<
+                                TAO_PEGTL_KEYWORD("str16"),
+                                TAO_PEGTL_KEYWORD("str")
+                            > {};
 
 
     struct TemplatedType  : pegtl::seq<

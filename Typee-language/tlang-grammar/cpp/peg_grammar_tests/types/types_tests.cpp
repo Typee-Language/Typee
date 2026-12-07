@@ -67,6 +67,32 @@ namespace types_rules
             return std::isalnum(c) || c == '_';
         }
 
+        static inline const std::vector<std::string> _static_types_names{
+             "bigint"     ,
+             "bool"      ,
+             "char16"    ,
+             "char"      ,
+             "complex32" ,
+             "complex64" ,
+             "complex128",
+             "float32"   ,
+             "float64"   ,
+             "float128"  ,
+             "int8"      ,
+             "int16"     ,
+             "int32"     ,
+             "int64"     ,
+             "int128"    ,
+             "slice"     ,
+             "uint8"     ,
+             "uint16"    ,
+             "uint32"    ,
+             "uint64"    ,
+             "uint128"   ,
+             "str"       ,
+             "str16"
+        };
+
     };
 
 
@@ -376,86 +402,11 @@ namespace types_rules
 
 
     //=========================================================
-    TEST_F(TypesFixtureTest, TestScalarTypeRule)
-    {
-        const std::vector<std::string> expected_keywords{
-            "bigint"     ,
-             "bool"      ,
-             "char16"    ,
-             "char"      ,
-             "complex32" ,
-             "complex64" ,
-             "complex128",
-             "float32"   ,
-             "float64"   ,
-             "float128"  ,
-             "int8"      ,
-             "int16"     ,
-             "int32"     ,
-             "int64"     ,
-             "int128"    ,
-             "slice"     ,
-             "uint8"     ,
-             "uint16"    ,
-             "uint32"    ,
-             "uint64"    ,
-             "uint128"   ,
-             "str"       ,
-             "str16"
-        };
-
-        for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw));
-
-            ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string(" ") + kw));
-            ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string("z") + kw));
-
-            for (char c1 : _spaces)
-                ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1));
-
-            for (char c1 : _spaces)
-                for (char c2 : _spaces)
-                    ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1 + c2));
-
-            ASSERT_FALSE(_fe_parser.parse<ScalarType>(kw + '0'))
-                << std::format("tested word '{}' finally checks a ScalarType keyword?!?", kw + '0');
-        }
-
-        ASSERT_FALSE(_fe_parser.parse<ScalarType>(""))
-            << "end-of-file character finally is understood as the ScalarType keyword?!?";
-    }
-
-
-    //=========================================================
     TEST_F(TypesFixtureTest, TestScalarTypeOrIdentifierRule)
     {
-        const std::vector<std::string> expected_keywords{
-            "bigint"     ,
-             "bool"      ,
-             "char16"    ,
-             "char"      ,
-             "complex32" ,
-             "complex64" ,
-             "complex128",
-             "float32"   ,
-             "float64"   ,
-             "float128"  ,
-             "int8"      ,
-             "int16"     ,
-             "int32"     ,
-             "int64"     ,
-             "int128"    ,
-             "slice"     ,
-             "uint8"     ,
-             "uint16"    ,
-             "uint32"    ,
-             "uint64"    ,
-             "uint128"   ,
-             "str"       ,
-             "str16"     ,
-             "some_ident",
-             "_some.dotted_.ident_012"
-        };
+        std::vector<std::string> expected_keywords{ TypesFixtureTest::_static_types_names };
+        expected_keywords.push_back("some_ident");
+        expected_keywords.push_back("_some.dotted_.ident_012");
 
         for (const auto& kw : expected_keywords) {
             ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(kw));
@@ -476,6 +427,31 @@ namespace types_rules
 
         ASSERT_FALSE(_fe_parser.parse<ScalarTypeOrIdentifier>(""))
             << "end-of-file character finally is understood as the ScalarTypeOrIdentifier keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestScalarTypeRule)
+    {
+        for (const auto& kw : _static_types_names) {
+            ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw));
+
+            ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string("z") + kw));
+
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1));
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces)
+                    ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1 + c2));
+
+            ASSERT_FALSE(_fe_parser.parse<ScalarType>(kw + '0'))
+                << std::format("tested word '{}' finally checks a ScalarType keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<ScalarType>(""))
+            << "end-of-file character finally is understood as the ScalarType keyword?!?";
     }
 
 
@@ -503,6 +479,58 @@ namespace types_rules
 
         ASSERT_FALSE(_fe_parser.parse<StringType>(""))
             << "end-of-file character finally is understood as the StringType keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestTypeCastingRule)
+    {
+        std::vector<std::string> expected_typenames{ TypesFixtureTest::_static_types_names };
+        expected_typenames.push_back("some_ident");
+        expected_typenames.push_back("_some.dotted_.ident012");
+
+        for (int c{ 0 }; c < 128; ++c)
+            if (c != '(')
+                ASSERT_FALSE(_fe_parser.parse<TypeCasting>(std::string{ static_cast<char>(c) }));
+
+        ASSERT_FALSE(_fe_parser.parse<TypeCasting>("("));
+        ASSERT_FALSE(_fe_parser.parse<TypeCasting>("()"));
+
+        for (int c{ 0 }; c < 128; ++c) {
+            const char cc{ static_cast<char>(c) };
+            ASSERT_FALSE(_fe_parser.parse<TypeCasting>(std::format("({}", cc)));
+            ASSERT_EQ(_fe_parser.parse<TypeCasting>(std::format("({})", cc)), ((std::isalpha(c) != 0) || cc == '_'))
+                << std::format("'({})' error detected on char '{}' ({})", cc, cc, c);
+        }
+
+        for (const auto& tn : expected_typenames) {
+            ASSERT_TRUE(_fe_parser.parse<TypeCasting>(std::format("({})", tn)));
+
+            for (int c{ 0 }; c < 128; ++c) {
+                const char cc{ static_cast<char>(c) };
+                const std::string tested_typename{ std::format("{}{}", tn, cc) };
+
+                ASSERT_EQ(
+                    _fe_parser.parse<TypeCasting>(std::format("({}{}", tested_typename, cc)),
+                    cc == ')'
+                ) << std::format("'({}' error detected on char '{}' ({})", tested_typename, cc, c);
+
+                ASSERT_EQ(
+                    _fe_parser.parse<TypeCasting>(std::format("({}{})", tested_typename, cc)),
+                    std::isalnum(c) != 0 || _is_space(cc) || cc == '_' || cc == ')'
+                ) << std::format("'({})' error detected on char '{}' ({})", tested_typename, cc, c);
+            }
+        }
+
+
+        /** /
+    struct TypeCasting : pegtl::seq<
+                             pegtl::one< '(' >,
+                             pegtl::sor<ScalarType, Identifier>,  // Notice: identifier must be an alias to a scalar type
+                             pegtl::one< ')' >,
+                             Spacing0
+                         > {};
+        /**/
     }
 
 }
