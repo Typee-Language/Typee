@@ -119,7 +119,7 @@ namespace tlang_rules
                                    Spacing0,
                                    Type,
                                    Spacing0,
-                                   pegtl::one< ',' >,
+                                   pegtl::one< ',', ':' >,
                                    Spacing0,
                                    Type,
                                    Spacing0,

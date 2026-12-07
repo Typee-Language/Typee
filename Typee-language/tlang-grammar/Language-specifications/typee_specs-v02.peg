@@ -260,7 +260,7 @@ AS_KW               <- "as"                 KeyWordEnd  Spacing+
 
 ASSERT_KW           <- "assert"             KeyWordEnd  Spacing+
 
-AUTO_KW             <- ("?"  /  "type")                 Spacing+
+AUTO_KW             <- ("?"  /  "type")                 Spacing+    ## NOTE '?' might be finally suppressed
 
 BREAK_KW            <- "break"              KeyWordEnd  Spacing*
 
@@ -957,7 +957,7 @@ ContainerType               <- ArrayType
                              / ListType
                              / MapType
                              / SetType
-                             / VectorType                       ## ADD to be defined!  ## NOTE may be suppressed, to be decided
+                             / VectorType                       ## NOTE may be suppressed, still to be decided
 
 
 FileType                    <-  FILE_KW  ContainedType
@@ -1034,7 +1034,7 @@ VectorType                  <- VECTOR_KW  '<'  Spacing*  Type  Spacing*  '>'  Sp
 ContainedType               <- '<'  Spacing*  Type  Spacing*  '>'  Spacing*
 
 
-MapContainedTypes           <- '<'  Spacing*  Type  Spacing*  ','  Spacing*  Type  Spacing*  '>'
+MapContainedTypes           <- '<'  Spacing*  Type  Spacing*  (',' / ':')  Spacing*  Type  Spacing*  '>'
 
 
 
