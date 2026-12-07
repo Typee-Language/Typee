@@ -51,7 +51,7 @@ namespace tlang_rules
 
     struct DottedName : pegtl::seq<
                             Name,
-                            pegtl::plus<pegtl::seq<Dot, Spacing0, Name>>
+                            pegtl::plus<pegtl::seq<Spacing0, Dot, Spacing0, Name>>
                         > {};
 
 

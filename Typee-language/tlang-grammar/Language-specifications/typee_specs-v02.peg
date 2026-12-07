@@ -409,7 +409,7 @@ EndOfLine               <- "\r\n"
                          / '\r'                                         ## NOTE 0x0d
 
 
-DottedName              <- Name  Spacing*  ('.'  Spacing*  Name)+                 ## NOTE new definition
+DottedName              <- Name  (Spacing*  '.'  Spacing*  Name)+       ## NOTE new definition
 
 
 Identifier              <- DottedName                                   ## NOTE new definition, former one is now named 'Name'

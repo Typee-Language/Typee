@@ -146,10 +146,12 @@ namespace tlang_rules
     struct MapType;
     struct NotConstType;
     struct ScalarType;
+    struct ScalarType_KWs;
     struct ScalarTypeOrIdentifier;
     struct SetType;
     struct SimpleType;
     struct StringType;
+    struct StringType_KWs;
     struct TemplatedType;
     struct Type;
     struct TypeCasting;
