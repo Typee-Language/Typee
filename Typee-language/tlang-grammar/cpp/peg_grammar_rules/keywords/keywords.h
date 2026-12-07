@@ -52,7 +52,10 @@ namespace tlang_rules
 
     struct Assert_kw : pegtl::seq<TAO_PEGTL_KEYWORD("assert"), pegtl::not_at<NameNextChar>, Spacing1> {};
 
-    struct Auto_kw : pegtl::seq<TAO_PEGTL_KEYWORD("?"), Spacing1> {};
+    struct Auto_kw : pegtl::seq<
+        pegtl::sor<TAO_PEGTL_KEYWORD("?"), TAO_PEGTL_KEYWORD("type")>,
+        Spacing1
+    > {};
 
     struct Break_kw : pegtl::seq<TAO_PEGTL_KEYWORD("break"), pegtl::not_at<NameNextChar>, Spacing0> {};
 

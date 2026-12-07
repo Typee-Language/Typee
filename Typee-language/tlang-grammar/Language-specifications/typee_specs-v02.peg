@@ -260,7 +260,7 @@ AS_KW               <- "as"                 KeyWordEnd  Spacing+
 
 ASSERT_KW           <- "assert"             KeyWordEnd  Spacing+
 
-AUTO_KW             <- "?"                              Spacing+
+AUTO_KW             <- ("?"  /  "type")                 Spacing+
 
 BREAK_KW            <- "break"              KeyWordEnd  Spacing*
 
@@ -946,10 +946,10 @@ NotConstType                <- TemplatedType
                              / NONE_KW
 
 
-TemplatedType               <- Identifier  ('<' Spacing* TypesAndExprsList Spacing* '>')?  FixedDimensions?
+TemplatedType               <- Identifier  '<'  Spacing*  TypesAndExprsList  Spacing*  '>'  FixedDimensions?
 
 
-Auto                        <- AUTO_KW  (IN_KW Spacing* '(' Spacing* TypesList ')')?
+AutoType                    <- AUTO_KW  (IN_KW Spacing* '(' Spacing* TypesList ')')?
 
 
 ContainerType               <- ArrayType

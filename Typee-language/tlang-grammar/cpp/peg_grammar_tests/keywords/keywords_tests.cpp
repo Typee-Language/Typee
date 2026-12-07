@@ -225,7 +225,7 @@ namespace keywords_rules
     //=========================================================
     TEST_F(KeywordsFixtureTest, TestAutoRule)
     {
-        const std::vector<std::string> expected_keywords{ "?" };
+        const std::vector<std::string> expected_keywords{ "?", "type" };
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Auto_kw>(kw));
