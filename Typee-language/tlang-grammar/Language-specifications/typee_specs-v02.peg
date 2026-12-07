@@ -929,8 +929,9 @@ TempalteSubDef      <- Identifier
 
 #####   TYPES   #################################################
 
-Type                        <- CONST_KW? (TemplatedType / SimpleType>  Spacing*
-                             / NONE_KW  Spacing*
+Type                        <- NONE_KW  Spacing*
+                             / CONST_KW?  (SimpleType / TemplatedType / Identifier)  Spacing*
+
 
 
 SimpleType                  <-  AutoType
@@ -949,7 +950,7 @@ NotConstType                <- TemplatedType
 TemplatedType               <- Identifier  '<'  Spacing*  TypesAndExprsList  Spacing*  '>'  FixedDimensions?
 
 
-AutoType                    <- AUTO_KW  (IN_KW Spacing* '(' Spacing* TypesList ')')?
+AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  ')'
 
 
 ContainerType               <- ArrayType

@@ -46,20 +46,16 @@ namespace tlang_rules
     struct ArrayType : pegtl::seq<Array_kw, ContainedType> {};
 
 
-    struct AutoType : pegtl::seq<
-                          Auto_kw,
-                          pegtl::opt<
-                              pegtl::seq<
-                                  In_kw,
-                                  Spacing0,
-                                  pegtl::one< '(' >,
-                                  Spacing0,
-                                  TypesList,
-                                  pegtl::one< ')' >,
-                                  Spacing0
-                              >
-                          >
-                      > {};
+    struct AutoType :   pegtl::seq<
+                            Auto_kw,
+                            In_kw,
+                            Spacing0,
+                            pegtl::one< '(' >,
+                            Spacing0,
+                            TypesList,
+                            pegtl::one< ')' >,
+                            Spacing0
+                        > {};
 
 
     struct ContainedType :  pegtl::seq<
@@ -214,12 +210,15 @@ namespace tlang_rules
                             > {};
 
 
-    struct Type   : pegtl::sor<
-                        pegtl::seq<
-                            pegtl::opt<Const_kw>,
-                            pegtl::sor<TemplatedType, SimpleType>
+    struct Type   : pegtl::seq<
+                        pegtl::sor<
+                            None_kw,
+                            pegtl::seq<
+                                pegtl::opt<Const_kw>,
+                                pegtl::sor<SimpleType, TemplatedType, Identifier>
+                            >
                         >,
-                        None_kw
+                        Spacing0
                     > {};
 
 
