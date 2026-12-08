@@ -175,7 +175,7 @@ namespace miscelaneous_rules
 
 
     //=====   DottedName   ====================================
-    // CAUTION: This test takes a while to run succesfully (about 1 minute)
+    // CAUTION: This test takes a while to run succesfully (about 1 minute on an Intel Core 7 150U, 10 cores, 1,8 MHz, Windows 11, 16 GB RAM)
     TEST_F(MiscelaneousFixtureTest, TestDottedNameRule)
     {
         for (const char c0 : _ascii_chars) {
