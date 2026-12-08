@@ -935,7 +935,7 @@ Type                        <- NONE_KW  Spacing*
 
 
 SimpleType                  <-  AutoType
-                             / '('  Spacing*  TypesList  ')'
+                             / '('  Spacing*  TypesList  Spacing*  ')'
                              / ContainerType
                              / ENUM_KW
                              / FileType
@@ -950,7 +950,7 @@ NotConstType                <- TemplatedType
 TemplatedType               <- Identifier  '<'  Spacing*  TypesAndExprsList  Spacing*  '>'  FixedDimensions?
 
 
-AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  ')'
+AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  Spacing*  ')'
 
 
 ContainerType               <- ArrayType
@@ -1024,7 +1024,7 @@ TypeCasting                 <- '('  (ScalarType_KWs / StringType_KWs / Identifie
 TypesAndExprsList           <- (Expression / Type)  Spacing*  (',' Spacing* (Expression / Type) Spacing*)*
 
 
-TypesList                   <- Type  Spacing*  (',' Spacing* Type Spacing*)*
+TypesList                   <- Type  (Spacing* ',' Spacing* Type)*
 
 
 ArrayType                   <- ARRAY_KW  ContainedType

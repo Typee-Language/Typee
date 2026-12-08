@@ -53,9 +53,12 @@ namespace tlang_rules
                             pegtl::one< '(' >,
                             Spacing0,
                             TypesList,
+                            Spacing0,
                             pegtl::one< ')' >,
                             Spacing0
                         > {};
+
+    //AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  ')'
 
 
     struct ContainedType :  pegtl::seq<
@@ -70,10 +73,10 @@ namespace tlang_rules
 
     struct ContainerType :  pegtl::sor<
                                 ArrayType,
-                                VectorType,
                                 ListType,
                                 MapType,
-                                SetType
+                                SetType,
+                                VectorType
                             > {};
 
 
@@ -183,8 +186,8 @@ namespace tlang_rules
                                 pegtl::one< '(' >,
                                 Spacing0,
                                 TypesList,
-                                pegtl::one< ')' >,
-                                Spacing0
+                                Spacing0,
+                                pegtl::one< ')' >
                             >,
                             ContainerType,
                             Enum_kw,
@@ -211,13 +214,11 @@ namespace tlang_rules
 
     struct TemplatedType  : pegtl::seq<
                                 Identifier,
-                                pegtl::opt<
-                                    pegtl::one< '<' >,
-                                    Spacing0,
-                                    TypesAndExprsList,
-                                    Spacing0,
-                                    pegtl::one< '>' >
-                                >,
+                                pegtl::one< '<' >,
+                                Spacing0,
+                                TypesAndExprsList,
+                                Spacing0,
+                                pegtl::one< '>' >
                                 pegtl::opt<FixedDimensions>
                             > {};
 
@@ -236,7 +237,7 @@ namespace tlang_rules
 
     struct TypeCasting : pegtl::seq<
                              pegtl::one< '(' >,
-                             pegtl::sor<ScalarType, Identifier>,  // Notice: identifier must be an alias to a scalar type
+                             pegtl::sor<ScalarType_KWs, StringType_KWs, Identifier>,  // Notice: identifier must be an alias to a scalar type
                              pegtl::one< ')' >,
                              Spacing0
                          > {};
@@ -252,17 +253,15 @@ namespace tlang_rules
                                         Spacing0
                                     >
                                 > {};
-            
 
 
     struct TypesList  : pegtl::seq<
                             Type,
-                            Spacing0,
                             pegtl::star<
+                                Spacing0,
                                 pegtl::one< ',' >,
                                 Spacing0,
-                                Type,
-                                Spacing0
+                                Type
                             >
                         > {};
 
