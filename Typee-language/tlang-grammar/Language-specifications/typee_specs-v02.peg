@@ -405,22 +405,22 @@ AlphaNumChar            <- [0-9A-Za-z]
 
 
 EndOfLine               <- "\r\n"
-                         / '\n'                                         ## NOTE 0x0a
-                         / '\r'                                         ## NOTE 0x0d
+                         / '\n'                               ## NOTE 0x0a
+                         / '\r'                               ## NOTE 0x0d
 
 
-DottedName              <- Name  (Spacing*  '.'  Spacing*  Name)+       ## NOTE new definition
+DottedName              <- Name  (Spacing*  '.'  Name)+       ## NOTE new definition
 
 
-Identifier              <- DottedName                                   ## NOTE new definition, former one is now named 'Name'
-                         / Name                                         ## NOTE another possible definition is <- Name ('.' Spacing* Name)*
+Identifier              <- DottedName                         ## NOTE new definition, former one is now named 'Name'
+                         / Name                               ## NOTE another possible definition is <- Name ('.' Spacing* Name)*
 
 
-NameFirstChar           <- AlphaChar / '_'                              ## NOTE new
+NameFirstChar           <- AlphaChar / '_'                    ## NOTE new
 
-NameThenChar            <- AlphaNumChar / '_'                           ## NOTE new
+NameThenChar            <- AlphaNumChar / '_'                 ## NOTE new
 
-Name                    <- NameFirstChar  NameThenChar*                 ## NOTE new, renaming former 'Identifier'
+Name                    <- NameFirstChar  NameThenChar*       ## NOTE new, renaming former 'Identifier'
 
 
 SemiColon               <- ';'
@@ -428,10 +428,10 @@ SemiColon               <- ';'
 
 Spacing                 <- ' '
                          / '\t'
-                         / '\n'                                         ## NOTE 0x0a
-                         / '\r'                                         ## NOTE 0x0d
-                         / '\v'                                         ## NOTE 0x0b
-                         / '\f'                                         ## NOTE 0x0c
+                         / '\n'                               ## NOTE 0x0a
+                         / '\r'                               ## NOTE 0x0d
+                         / '\v'                               ## NOTE 0x0b
+                         / '\f'                               ## NOTE 0x0c
 
 
 

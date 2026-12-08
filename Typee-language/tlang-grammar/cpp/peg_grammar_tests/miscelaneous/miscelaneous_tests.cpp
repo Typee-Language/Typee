@@ -34,6 +34,7 @@ SOFTWARE.
 #include <format>
 #include <ranges>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "peg_grammar_rules/miscelaneous/miscelaneous.h"  // Notice: have a look to the included paths in the project definition
@@ -53,6 +54,12 @@ namespace miscelaneous_rules
         static const int MAX_CHAR_VALUE{ 127 };  // We'll deal with sole ASCII characters, and not with char '\0'.
 
     protected:
+        ty_fe::FEParser _fe_parser{ "" };
+
+        std::string _spaces{ " \n\r\t\v\f" };
+        char _ascii_chars[MAX_CHAR_VALUE];
+
+
         MiscelaneousFixtureTest()
             : testing::Test()
         {
@@ -62,16 +69,66 @@ namespace miscelaneous_rules
         virtual ~MiscelaneousFixtureTest()
         {}
 
-        const bool _is_identifier(const char c1, const char c2, const char c3) const noexcept
+
+        const bool _is_dotted_name(std::string& str) const noexcept
         {
-            return (std::isalnum(c2) || c2 == '_') &&
-                (std::isalnum(c3) || c3 == '_') &&
-                (std::isalpha(c1) || c1 == '_');
+            if (str.empty())
+                return false;
+
+            // first, checks name presence
+            auto it{ str.begin() };
+            bool ok = static_cast<bool>(std::isalpha(*it)) || *it == '_';
+
+            if (ok) {
+                ++it;
+
+                // checks for the remainder of the name
+                while (it != str.end() && (static_cast<bool>(std::isalnum(*it)) || *it == '_'))
+                    ++it;
+
+                // Then, checks for maybe spaces and a succeeding dot (i.e. successive dot with n immediate first char of a name)
+                while (it != str.end() && _is_space(*it))
+                    ++it;
+                
+                if (it == str.end())
+                    ok = false;
+                else {
+                    if (it != str.end() - 1)
+                        ok = *it == '.';
+                    if (ok) {
+                        ++it;
+                        ok = it != str.end() && (static_cast<bool>(std::isalpha(*it)) || *it == '_');
+                    }
+                }
+            }
+
+            return ok;
         }
 
 
-        char _ascii_chars[MAX_CHAR_VALUE];
-        ty_fe::FEParser _fe_parser{ "" };
+        const bool _is_name(std::string& str) const noexcept
+        {
+            if (str.empty())
+                return false;
+
+            auto it{ str.begin() };
+            bool ok = std::isalpha(*it) != 0 || *it == '_';
+            ++it;
+
+            while (ok && it != str.end()) {
+                ok = std::isalnum(*it) != 0 || *it == '_';
+                ++it;
+            }
+
+            return ok;
+        }
+
+
+        const bool _is_space(const int c) const noexcept
+        {
+            return static_cast<bool>(std::isspace(c));
+        }
+
     };
 
 
@@ -118,57 +175,69 @@ namespace miscelaneous_rules
 
 
     //=====   DottedName   ====================================
+    // CAUTION: This test takes a while to run succesfully (about 1 minute)
     TEST_F(MiscelaneousFixtureTest, TestDottedNameRule)
     {
-        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
-            std::string test_code{ c };
+        for (const char c0 : _ascii_chars) {
+            std::string test_code(5, c0);
 
-            if (std::isalpha(c) || c == '_') {
-                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
-                    if (c2 == '.') {
-                        for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
-                            std::string test_code3{ test_code + c2 + c3 };
-                            if (std::isalpha(c3) || c3 == '_') {
-                                for (const char c4 : MiscelaneousFixtureTest::_ascii_chars) {
-                                    test_code3 += c4;
-                                    ASSERT_TRUE(_fe_parser.parse<DottedName>(test_code3))
-                                        << std::format(
-                                                "tested code '{}' (0x{:02x}{:02x}{:02x}{:02x}) should be recognized as a dotted name",
-                                                test_code3, c, c2, c3, c4
-                                           );
+            if (!(static_cast<bool>(std::isalpha(c0)) || c0 == '_')) {
+                // not a name, so not a dotted name either
+                ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
+                    << std::format(
+                            "test code '{}' (0x{:02x}) finally is recognized as a dotted name while it should not",
+                            c0, c0
+                        );
+            }
+            else {
+                for (const char c1 : _ascii_chars) {
+                    test_code[1] = c1;
+
+                    if (static_cast<bool>(std::isalnum(c1)) || c1 == '_' || c1 == '.') {
+                        for (const char c2 : _ascii_chars) {
+                            test_code[2] = c2;
+
+                            if (static_cast<bool>(std::isalnum(c2)) || c2 == '_' || c2 == '.') {
+                                for (const char c3 : _ascii_chars) {
+                                    test_code[3] = c3;
+
+                                    if (static_cast<bool>(std::isalnum(c2)) || c2 == '_' || c2 == '.') {
+                                        for (const char c4 : _ascii_chars) {
+                                            test_code[4] = c4;
+
+                                            ASSERT_EQ(
+                                                _fe_parser.parse<DottedName>(test_code),
+                                                _is_dotted_name(test_code)
+                                            ) << std::format("error detected on string code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x})",
+                                                             test_code, test_code[0], test_code[1], test_code[2], test_code[3], test_code[4]);
+                                        }
+                                    }
+                                    else {
+                                        ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
+                                            << std::format(
+                                                    "test code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x}) finally is recognized as a dotted name while it should not",
+                                                    test_code, c0, c1, c2, c3, test_code[4]
+                                                );
+                                    }
                                 }
                             }
                             else {
-                                ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code3))
-                                    << std::format(
-                                           "tested code '{}' (0x{:02x}{:02x}{:02x}) should not be recognized as a dotted name",
-                                           test_code3, c, c2, c3
-                                       );
+                            ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
+                                << std::format(
+                                        "test code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x}) finally is recognized as a dotted name while it should not",
+                                        test_code, c0, c1, c2, test_code[3], test_code[4]
+                                    );
                             }
                         }
                     }
                     else {
-                        // Notice: c1 is a valid char for an identifier, so whatever are chars c2 and c3
-                        // the PEG rule will always evalaute to true (maybe by stopping the evaluation 
-                        // on c1 -> an error will be later raised then on the dot while parsing the 
-                        // related module code.
-                        for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
-                            std::string test_code3{ test_code + c2 + c3 };
-                            ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code3))
-                                << std::format(
-                                       "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a dotted name",
-                                       test_code3, c, c2, c3
-                                   );
-                        }
+                        ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
+                            << std::format(
+                                    "test code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x}) finally is recognized as a dotted name while it should not",
+                                    test_code, c0, c1, test_code[2], test_code[3], test_code[4]
+                                );
                     }
                 }
-            }
-            else {
-                ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
-                    << std::format(
-                           "test code '{}' (0x{:02x}) finally is recognized as a dotted name while it should not",
-                           test_code, c
-                       );
             }
         }
 
@@ -252,11 +321,16 @@ namespace miscelaneous_rules
             std::string test_code{ c };
 
             if (std::isalpha(c) || c == '_') {
-                for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
-                    for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
+                for (const char c2 : _ascii_chars) {
+                    for (const char c3 : _ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Identifier rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        if (_is_identifier(c, c2, c3)) {  // Notice: defined in the fixture
+                        ASSERT_EQ(
+                            _fe_parser.parse<Identifier>(test_code3),
+                            _is_name(test_code3) || _is_dotted_name(test_code3)
+                        );
+                        /** /
+                        if (_is_name(c, c2, c3)) {  // Notice: defined in the fixture
                             ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier",
@@ -270,6 +344,7 @@ namespace miscelaneous_rules
                                     test_code3, c, c2, c3
                                 );
                         }
+                        /**/
                     }
                 }
             }
@@ -298,7 +373,7 @@ namespace miscelaneous_rules
                     for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Name rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        if (_is_identifier(c, c2, c3)) {  // Notice: defined in the fixture
+                        if (_is_name(test_code3)) {  // Notice: defined in the fixture
                             ASSERT_TRUE(_fe_parser.parse<Name>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a name",
@@ -378,7 +453,7 @@ namespace miscelaneous_rules
     {
         for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(_fe_parser.parse<Spacing>(test_code), static_cast<bool>(std::isspace(c)))
+            ASSERT_EQ(_fe_parser.parse<Spacing>(test_code), _is_space(c))
                 << std::format("tested code '{}' finally is not a spacing char", c);
         }
 
@@ -398,7 +473,7 @@ namespace miscelaneous_rules
                     test_code, c
                    );
 
-            if (std::isspace(c)) {
+            if (_is_space(c)) {
                 for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
@@ -434,14 +509,14 @@ namespace miscelaneous_rules
     {
         for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(_fe_parser.parse<Spacing1>(test_code), static_cast<bool>(std::isspace(c)))
+            ASSERT_EQ(_fe_parser.parse<Spacing1>(test_code), _is_space(c))
                 << std::format("tested code '{}' finally is not an optional spacing char", test_code);
         }
 
         for (const char c1 : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c1 };
 
-            if (std::isspace(c1)) {
+            if (_is_space(c1)) {
                 for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
