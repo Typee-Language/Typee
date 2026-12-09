@@ -37,9 +37,9 @@ SOFTWARE.
 #include <string_view>
 #include <vector>
 
-#include "peg_grammar_rules/miscelaneous/miscelaneous.h"  // Notice: have a look to the included paths in the project definition
 #include "tlang_cpp/front_end/peg_parser/fe_parser.h"     // Notice: have a look to the included paths in the project definition
 
+#include "peg_grammar_rules/tlang_grammar_rules.h"
 using namespace tlang_rules;
 
 
@@ -110,17 +110,21 @@ namespace miscelaneous_rules
         {
             if (str.empty())
                 return false;
-
+            
+            // well, only checks the first char of the tested string
+            const char start_char{ str.front() };
+            return static_cast<bool>(std::isalpha(start_char)) || start_char == '_';
+            /** /
             auto it{ str.begin() };
-            bool ok = std::isalpha(*it) != 0 || *it == '_';
+            bool ok = static_cast<bool>(std::isalpha(*it)) || *it == '_';
             ++it;
 
-            while (ok && it != str.end()) {
-                ok = std::isalnum(*it) != 0 || *it == '_';
+            // checks for the remainder of the name
+            while (it != str.end() && (static_cast<bool>(std::isalnum(*it)) || *it == '_'))
                 ++it;
-            }
 
             return ok;
+            /**/
         }
 
 
@@ -175,7 +179,10 @@ namespace miscelaneous_rules
 
 
     //=====   DottedName   ====================================
-    // CAUTION: This test takes a while to run succesfully (about 1 minute on an Intel Core 7 150U, 10 cores, 1,8 MHz, Windows 11, 16 GB RAM)
+    // CAUTION: This test takes a while to run succesfully
+    // (about 1 minute in Release mode compilation  on  an
+    //  Intel Core 7 150U,  10 cores, 1,8 MHz, Windows 11,
+    //  16 GB RAM)
     TEST_F(MiscelaneousFixtureTest, TestDottedNameRule)
     {
         for (const char c0 : _ascii_chars) {
@@ -328,7 +335,11 @@ namespace miscelaneous_rules
                         ASSERT_EQ(
                             _fe_parser.parse<Identifier>(test_code3),
                             _is_name(test_code3) || _is_dotted_name(test_code3)
-                        );
+                        )
+                            << std::format(
+                                "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier",
+                                test_code3, c, c2, c3
+                            );
                         /** /
                         if (_is_name(c, c2, c3)) {  // Notice: defined in the fixture
                             ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))

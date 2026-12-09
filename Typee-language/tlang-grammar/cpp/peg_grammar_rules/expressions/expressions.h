@@ -35,7 +35,8 @@ namespace pegtl = TAO_PEGTL_NAMESPACE;
 #include "tao/pegtl/pegtl_string.hpp"
 #include "tao/pegtl/rules.hpp"
 
-#include "../miscelaneous/miscelaneous.h"
+#include "../tlang_grammar_rules.h"
+using namespace tlang_rules;
 
 
 namespace tlang_rules
@@ -45,6 +46,16 @@ namespace tlang_rules
 
 
     //===========================================================================
-    struct Expression : pegtl::sor<Identifier, pegtl::plus<pegtl::ranges<'0', '9'>>> {};  // NOTICE: temporary definition.
+    struct Expression : pegtl::sor<  // NOTICE: TEMPORARY DEFINITION
+                            Identifier,
+                            pegtl::plus<pegtl::ranges<'0', '9'>>,
+                            pegtl::seq<
+                                Identifier,
+                                Spacing0,
+                                pegtl::one< '=' >,
+                                Spacing0,
+                                pegtl::plus<pegtl::ranges<'0', '9'>>
+                            >
+                        > {};
 
 }

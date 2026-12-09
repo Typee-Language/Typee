@@ -35,9 +35,8 @@ namespace pegtl = TAO_PEGTL_NAMESPACE;
 #include "tao/pegtl/pegtl_string.hpp"
 #include "tao/pegtl/rules.hpp"
 
-#include "../expressions/expressions.h"
-#include "../keywords/keywords.h"
-#include "../miscelaneous/miscelaneous.h"
+#include "../tlang_grammar_rules.h"
+using namespace tlang_rules;
 
 
 namespace tlang_rules
@@ -57,8 +56,6 @@ namespace tlang_rules
                             pegtl::one< ')' >,
                             Spacing0
                         > {};
-
-    //AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  ')'
 
 
     struct ContainedType :  pegtl::seq<
@@ -135,7 +132,7 @@ namespace tlang_rules
 
     struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None_kw> {};
 
-
+    // OK
     struct ScalarType : pegtl::sor<
                             pegtl::seq<
                                 ScalarType_KWs,
@@ -145,7 +142,7 @@ namespace tlang_rules
                             StringType
                         > {};
 
-
+    // OK
     struct ScalarType_KWs : pegtl::sor<
                                 TAO_PEGTL_KEYWORD("bigint"),
                                 TAO_PEGTL_KEYWORD("bool"),
@@ -198,14 +195,14 @@ namespace tlang_rules
                             >
                         > {};
 
-
+    // OK
     struct StringType : pegtl::seq<
                             StringType_KWs,
                             pegtl::not_at<NameNextChar>,
                             Spacing0
                         > {};
 
-
+    // OK
     struct StringType_KWs : pegtl::sor<
                                 TAO_PEGTL_KEYWORD("str16"),
                                 TAO_PEGTL_KEYWORD("str")
@@ -216,9 +213,9 @@ namespace tlang_rules
                                 Identifier,
                                 pegtl::one< '<' >,
                                 Spacing0,
-                                TypesAndExprsList,
+                                TypesAndConstsList,
                                 Spacing0,
-                                pegtl::one< '>' >
+                                pegtl::one< '>' >,
                                 pegtl::opt<FixedDimensions>
                             > {};
 
@@ -234,22 +231,22 @@ namespace tlang_rules
                         Spacing0
                     > {};
 
-
+    // OK
     struct TypeCasting : pegtl::seq<
                              pegtl::one< '(' >,
-                             pegtl::sor<ScalarType_KWs, StringType_KWs, Identifier>,  // Notice: identifier must be an alias to a scalar type
+                             pegtl::sor<ScalarType_KWs, StringType_KWs, Identifier>,  // Notice: identifier must be an alias to a scalar or string type
                              pegtl::one< ')' >,
                              Spacing0
                          > {};
 
 
-    struct TypesAndExprsList  : pegtl::seq<
-                                    pegtl::sor<Expression, Type>,
+    struct TypesAndConstsList  : pegtl::seq<
+                                    pegtl::sor<ConstDeclaration, Type>,
                                     Spacing0,
                                     pegtl::star<
                                         pegtl::one< ',' >,
                                         Spacing0,
-                                        pegtl::sor<Expression, Type>,
+                                        pegtl::sor<ConstDeclaration, Type>,
                                         Spacing0
                                     >
                                 > {};

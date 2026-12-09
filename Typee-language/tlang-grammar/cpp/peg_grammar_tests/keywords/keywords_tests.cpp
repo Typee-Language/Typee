@@ -33,10 +33,12 @@ SOFTWARE.
 #include <string>
 #include <vector>
 
-#include "peg_grammar_rules/keywords/keywords.h"  // Notice: have a look to the included paths in the project definition
 #include "tlang_cpp/front_end/peg_parser/fe_parser.h"     // Notice: have a look to the included paths in the project definition
 
+#include "peg_grammar_rules/tlang_grammar_rules.h"
 using namespace tlang_rules;
+
+
 
 
 //===========================================================================

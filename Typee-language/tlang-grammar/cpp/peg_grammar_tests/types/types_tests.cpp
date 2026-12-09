@@ -34,9 +34,9 @@ SOFTWARE.
 #include <string>
 #include <vector>
 
-#include "peg_grammar_rules/types/types.h"              // Notice: have a look to the included paths in the project definition
 #include "tlang_cpp/front_end/peg_parser/fe_parser.h"   // Notice: have a look to the included paths in the project definition
 
+#include "peg_grammar_rules/tlang_grammar_rules.h"
 using namespace tlang_rules;
 
 
@@ -173,11 +173,11 @@ namespace types_rules
                     }
                 }
 
-                const bool index_is_integer{ std::isdigit(index[0]) != 0 };
+                const bool index_is_integer{ static_cast<bool>(std::isdigit(index[0])) };
                 for (int c{ 0 }; c < 128; ++c) {
                     const char cc{ static_cast<char>(c) };
 
-                    const bool is_digit{ std::isdigit(c) != 0 };
+                    const bool is_digit{ static_cast<bool>(std::isdigit(c)) };
                     const bool is_space{ _is_space(c) };
 
                     if (index_is_integer) {
@@ -447,7 +447,7 @@ namespace types_rules
                     ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1 + c2));
 
             ASSERT_FALSE(_fe_parser.parse<ScalarType>(kw + '0'))
-                << std::format("tested word '{}' finally checks a ScalarType keyword?!?", kw + '0');
+                << std::format("tested word '{}' finally checks as a ScalarType keyword?!?", kw + '0');
         }
 
         ASSERT_FALSE(_fe_parser.parse<ScalarType>(""))
@@ -499,7 +499,7 @@ namespace types_rules
         for (int c{ 0 }; c < 128; ++c) {
             const char cc{ static_cast<char>(c) };
             ASSERT_FALSE(_fe_parser.parse<TypeCasting>(std::format("({}", cc)));
-            ASSERT_EQ(_fe_parser.parse<TypeCasting>(std::format("({})", cc)), ((std::isalpha(c) != 0) || cc == '_'))
+            ASSERT_EQ(_fe_parser.parse<TypeCasting>(std::format("({})", cc)), static_cast<bool>(std::isalpha(c)) || cc == '_')
                 << std::format("'({})' error detected on char '{}' ({})", cc, cc, c);
         }
 
@@ -517,20 +517,10 @@ namespace types_rules
 
                 ASSERT_EQ(
                     _fe_parser.parse<TypeCasting>(std::format("({}{})", tested_typename, cc)),
-                    std::isalnum(c) != 0 || _is_space(cc) || cc == '_' || cc == ')'
+                    static_cast<bool>(std::isalnum(c)) || cc == '_' || cc == ')'
                 ) << std::format("'({})' error detected on char '{}' ({})", tested_typename, cc, c);
             }
         }
-
-
-        /** /
-    struct TypeCasting : pegtl::seq<
-                             pegtl::one< '(' >,
-                             pegtl::sor<ScalarType, Identifier>,  // Notice: identifier must be an alias to a scalar type
-                             pegtl::one< ')' >,
-                             Spacing0
-                         > {};
-        /**/
     }
 
 }

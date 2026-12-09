@@ -664,17 +664,17 @@ ForwardDeclaration      <- VOLATILE_KW  VolatileItem  (','  VolatileItem)*
                          / Type  OperatorDeclaration
 
 
-FunctionDeclaration     <- CONST_KW  Type  Identifier  Spacing*  FunctionParamsDeclaration
+FunctionDeclaration     <- CONST_KW?  Type  Identifier  Spacing*  FunctionParamsDeclaration
 
 
-ConstDeclaration        <- Type  Spacing*  Identifier  Spacing*  '='  Spacing*  Expression  Spacing*
+ConstDeclaration        <- CONST_KW  Type  Spacing*  Identifier  Spacing*  '='  Spacing*  Expression  Spacing*
 
 
 VariablesDeclaration    <- Type  VariablesDeclList
 
 VariablesDeclList       <- VariableDecl  (','  VariableDecl)*  SimpleStatementEnd
 
-VariableDecl            <- Identifier  Spacing*  ('=' Expression)?
+VariableDecl            <- Identifier  (Spacing*  '=' Spacing* Expression)?  Spacing*
 
 
 VolatilesDeclaration    <- VOLATILE_KW  NotConstType  Identifier  (Spacing*  ','  Spacing*  Identifier)*  Spacing*  SimpleStatementEnd
@@ -1018,7 +1018,7 @@ StringType_KWs              <- "str16"
                                "str"  
 
 
-TypeCasting                 <- '('  (ScalarType_KWs / StringType_KWs / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar type
+TypeCasting                 <- '('  (ScalarType_KWs / StringType_KWs / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar or string type
                              
 
 TypesAndExprsList           <- (Expression / Type)  Spacing*  (',' Spacing* (Expression / Type) Spacing*)*

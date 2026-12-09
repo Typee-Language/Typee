@@ -27,6 +27,9 @@
     <ClInclude Include="tlang_grammar_rules.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="statements\statements.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="keywords\keywords.h">

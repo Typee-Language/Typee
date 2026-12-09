@@ -131,6 +131,10 @@ namespace tlang_rules
     struct Underscore;
 
 
+    //=====   Statements   ==================================================
+    struct ConstDeclaration;
+
+
     //=====   Types Rules   =================================================
     struct ArrayType;
     struct AutoType;
@@ -155,7 +159,7 @@ namespace tlang_rules
     struct TemplatedType;
     struct Type;
     struct TypeCasting;
-    struct TypesAndExprsList;
+    struct TypesAndConstsList;
     struct TypesList;
     struct VectorType;
 
@@ -164,4 +168,7 @@ namespace tlang_rules
 
 //=====   Mandatory includes    =============================================
 #include "expressions/expressions.h"
+#include "keywords/keywords.h"
 #include "miscelaneous/miscelaneous.h"
+#include "statements/statements.h"
+#include "types/types.h"

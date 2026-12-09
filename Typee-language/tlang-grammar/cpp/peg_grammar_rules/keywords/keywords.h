@@ -35,6 +35,7 @@ namespace pegtl = TAO_PEGTL_NAMESPACE;
 #include "tao/pegtl/rules.hpp"
 
 #include "../tlang_grammar_rules.h"
+using namespace tlang_rules;
 
 
 namespace tlang_rules

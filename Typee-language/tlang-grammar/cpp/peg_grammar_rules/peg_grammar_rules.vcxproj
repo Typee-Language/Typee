@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="expressions\expressions.h" />
+    <ClInclude Include="statements\statements.h" />
     <ClInclude Include="tlang_grammar_rules.h" />
     <ClInclude Include="miscelaneous\miscelaneous.h" />
     <ClInclude Include="types\types.h" />
