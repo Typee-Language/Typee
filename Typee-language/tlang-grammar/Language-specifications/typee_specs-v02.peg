@@ -914,16 +914,10 @@ StringLiteral       <- "'"  (!"'" .)* "'"
 SpacedTemplateArgs  <- Spacing+  TemplateArgs
 
 
-SpacedTemplateDef   <- Spacing+  TemplateDef
+#SpacedTemplateDef   <- Spacing+  TemplateDef                              ## NOTE finally removed (unused)
 
 
 TemplateArgs        <- '<'  ( Condition  (',' Condition)* )?  '>'
-
-
-TemplateDefs        <- '<'  TemplateSubDef  (',' TempalteSubDef)*  '>'
-
-TemplateSubDef      <- Identifier  Spacing*
-                     / CONST_KW  ScalarTypeOrIdentifier  Identifier  (Spacing*  '='  Spacing*  Expression)?  Spacing*
 
 
 
@@ -931,7 +925,6 @@ TemplateSubDef      <- Identifier  Spacing*
 
 Type                        <- NONE_KW  Spacing*
                              / CONST_KW?  (SimpleType / TemplatedType / Identifier)  Spacing*
-
 
 
 SimpleType                  <-  AutoType
@@ -947,7 +940,12 @@ NotConstType                <- TemplatedType
                              / NONE_KW
 
 
-TemplatedType               <- Identifier  '<'  Spacing*  TypesAndExprsList  Spacing*  '>'  FixedDimensions?
+TemplatedType               <- Identifier  TemplateDecl  FixedDimensions?        ## NOTE modified
+
+TemplateDecl                <- '<'  Spacing*  TemplateSubDecl  (Spacing*  ','  Spacing*  TemplateSubDecl)*  Spacing*  '>'
+
+TemplateSubDecl             <- Identifier  Spacing*
+                             / CONST_KW  ScalarTypeOrIdentifier  Identifier  (Spacing*  '='  Spacing*  Expression)?  Spacing*
 
 
 AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  Spacing*  ')'
@@ -1021,7 +1019,7 @@ StringType_KWs              <- "str16"
 TypeCasting                 <- '('  (ScalarType_KWs / StringType_KWs / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar or string type
                              
 
-TypesAndExprsList           <- (Expression / Type)  Spacing*  (',' Spacing* (Expression / Type) Spacing*)*
+TypesAndConstsList           <- (ConstDeclaration / Type)  Spacing*  (',' Spacing* (ConstDeclaration / Type) Spacing*)*
 
 
 TypesList                   <- Type  (Spacing* ',' Spacing* Type)*
