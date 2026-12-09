@@ -483,6 +483,31 @@ namespace types_rules
 
 
     //=========================================================
+    TEST_F(TypesFixtureTest, TestTemplateSubDeclRule)
+    {
+        /** /
+    struct TemplateSubDecl : pegtl::sor<
+                                pegtl::seq<
+                                    Const_kw,
+                                    ScalarTypeOrIdentifier,
+                                    Spacing1,
+                                    Name,
+                                    pegtl::opt<
+                                        pegtl::seq<
+                                            Spacing0,
+                                            pegtl::one< '=' >,
+                                            Spacing0,
+                                            Expression
+                                        >
+                                    >
+                                >,
+                                Identifier
+                            > {};
+        /**/
+    }
+
+
+    //=========================================================
     TEST_F(TypesFixtureTest, TestTypeCastingRule)
     {
         std::vector<std::string> expected_typenames{ TypesFixtureTest::_static_types_names };

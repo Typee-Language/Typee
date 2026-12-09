@@ -944,8 +944,8 @@ TemplatedType               <- Identifier  TemplateDecl  FixedDimensions?       
 
 TemplateDecl                <- '<'  Spacing*  TemplateSubDecl  (Spacing*  ','  Spacing*  TemplateSubDecl)*  Spacing*  '>'
 
-TemplateSubDecl             <- Identifier  Spacing*
-                             / CONST_KW  ScalarTypeOrIdentifier  Identifier  (Spacing*  '='  Spacing*  Expression)?  Spacing*
+TemplateSubDecl             <- CONST_KW  ScalarTypeOrIdentifier  Spacing+  Name  (Spacing*  '='  Spacing*  Expression)?
+                             / Identifier
 
 
 AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  Spacing*  ')'

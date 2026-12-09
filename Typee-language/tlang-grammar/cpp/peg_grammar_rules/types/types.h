@@ -209,14 +209,42 @@ namespace tlang_rules
                             > {};
 
 
+    struct TemplateDecl :   pegtl::seq<
+                                Spacing0,
+                                TemplateSubDecl,
+                                pegtl::star<
+                                    Spacing0,
+                                    pegtl::one< ',' >,
+                                    Spacing0,
+                                    TemplateSubDecl
+                                >,
+                                Spacing0
+                            > {};
+
+
     struct TemplatedType  : pegtl::seq<
                                 Identifier,
-                                pegtl::one< '<' >,
-                                Spacing0,
-                                TypesAndConstsList,
-                                Spacing0,
-                                pegtl::one< '>' >,
+                                TemplateDecl,
                                 pegtl::opt<FixedDimensions>
+                            > {};
+
+
+    struct TemplateSubDecl : pegtl::sor<
+                                pegtl::seq<
+                                    Const_kw,
+                                    ScalarTypeOrIdentifier,
+                                    Spacing1,
+                                    Name,
+                                    pegtl::opt<
+                                        pegtl::seq<
+                                            Spacing0,
+                                            pegtl::one< '=' >,
+                                            Spacing0,
+                                            Expression
+                                        >
+                                    >
+                                >,
+                                Identifier
                             > {};
 
 
@@ -238,18 +266,6 @@ namespace tlang_rules
                              pegtl::one< ')' >,
                              Spacing0
                          > {};
-
-
-    struct TypesAndConstsList  : pegtl::seq<
-                                    pegtl::sor<ConstDeclaration, Type>,
-                                    Spacing0,
-                                    pegtl::star<
-                                        pegtl::one< ',' >,
-                                        Spacing0,
-                                        pegtl::sor<ConstDeclaration, Type>,
-                                        Spacing0
-                                    >
-                                > {};
 
 
     struct TypesList  : pegtl::seq<
