@@ -34,7 +34,6 @@ SOFTWARE.
 #include <format>
 #include <ranges>
 #include <string>
-#include <string_view>
 #include <vector>
 
 #include "tlang_cpp/front_end/peg_parser/fe_parser.h"     // Notice: have a look to the included paths in the project definition
@@ -53,7 +52,10 @@ namespace miscelaneous_rules
     private:
         static const int MAX_CHAR_VALUE{ 127 };  // We'll deal with sole ASCII characters, and not with char '\0'.
 
+
     protected:
+        static std::vector<std::string> _SHORT_RESERVED_WORDS_2;
+        static std::vector<std::string> _SHORT_RESERVED_WORDS_3;
         ty_fe::FEParser _fe_parser{ "" };
 
         std::string _spaces{ " \n\r\t\v\f" };
@@ -111,6 +113,10 @@ namespace miscelaneous_rules
             if (str.empty())
                 return false;
             
+            // tests for reserved words (not allowed as names)
+            if (_is_reserved_word(str))
+                return false;
+
             // well, only checks the first char of the tested string
             const char start_char{ str.front() };
             return static_cast<bool>(std::isalpha(start_char)) || start_char == '_';
@@ -128,11 +134,40 @@ namespace miscelaneous_rules
         }
 
 
+        const bool _is_reserved_word(const std::string& str) const noexcept
+        {
+            if (!std::isalnum(str[2]) && str[2] != '_') {
+                if (str[0] == 'a' && str[1] == 's') {
+                    int DBG{ 0 };
+                }
+
+                for (const std::string rw : _SHORT_RESERVED_WORDS_2) {
+                    if (rw[0] == str[0] && rw[1] == str[1])
+                        return true;
+                }
+            }
+            else if (std::ranges::find(_SHORT_RESERVED_WORDS_3, str) != _SHORT_RESERVED_WORDS_3.end()) { 
+                return true;
+            }
+
+            return false;
+        }
+
+
         const bool _is_space(const int c) const noexcept
         {
             return static_cast<bool>(std::isspace(c));
         }
 
+    };
+
+    
+    std::vector<std::string> MiscelaneousFixtureTest::_SHORT_RESERVED_WORDS_2{
+        "as", "if", "in", "is", "me"
+    };
+
+    std::vector<std::string> MiscelaneousFixtureTest::_SHORT_RESERVED_WORDS_3{
+        "for", "map", "nop", "set", "..."
     };
 
 
@@ -376,26 +411,32 @@ namespace miscelaneous_rules
     //=====   Name   ==========================================
     TEST_F(MiscelaneousFixtureTest, TestNameRule)
     {
-        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
-            std::string test_code{ c };
+        for (const char c1 : MiscelaneousFixtureTest::_ascii_chars) {
+            std::string test_code{ c1 };
 
-            if (std::isalpha(c) || c == '_') {
+            if (std::isalpha(c1) || c1 == '_') {
                 for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Name rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        if (_is_name(test_code3)) {  // Notice: defined in the fixture
+                        if (_is_reserved_word(test_code3))
+                            ASSERT_FALSE(_fe_parser.parse<Name>(test_code3))
+                                << std::format(
+                                    "tested code '{}' (0x{:02x}{:02x}{:02x}) should not be recognized as a name",
+                                    test_code3, c1, c2, c3
+                                   );
+                        else if (_is_name(test_code3)) {  // Notice: defined in the fixture
                             ASSERT_TRUE(_fe_parser.parse<Name>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a name",
-                                    test_code3, c, c2, c3
+                                    test_code3, c1, c2, c3
                                    );
                         }
                         else {
                             ASSERT_TRUE(_fe_parser.parse<Name>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as a name on first chars",
-                                    test_code3, c, c2, c3
+                                    test_code3, c1, c2, c3
                                    );
                         }
                     }
@@ -405,7 +446,7 @@ namespace miscelaneous_rules
                 ASSERT_FALSE(_fe_parser.parse<Name>(test_code))
                     << std::format(
                         "test code '{}' (0x{:02x}) finally is recognized as a name while it should not",
-                        test_code, c
+                        test_code, c1
                        );
             }
         }

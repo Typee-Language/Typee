@@ -407,6 +407,7 @@ namespace types_rules
         std::vector<std::string> expected_keywords{ TypesFixtureTest::_static_types_names };
         expected_keywords.push_back("some_ident");
         expected_keywords.push_back("_some.dotted_.ident_012");
+        expected_keywords.push_back("float64_c.ident_012");
 
         for (const auto& kw : expected_keywords) {
             ASSERT_TRUE(_fe_parser.parse<ScalarTypeOrIdentifier>(kw));
@@ -485,6 +486,52 @@ namespace types_rules
     //=========================================================
     TEST_F(TypesFixtureTest, TestTemplateSubDeclRule)
     {
+        const std::vector<std::string> typenames{ "uint32", "int64c.type" };
+        const std::vector<std::string> exprs{ "10", "MAX_VAL" };
+        const std::vector<std::string> type_identifiers{ "T", "int128plus"};
+
+        std::string tested_code;
+
+        for (std::string type_name : type_identifiers) {
+            tested_code = type_name;
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+        }
+        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("0"));
+        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("."));
+
+        for (std::string type_name : typenames) {
+            tested_code = std::format("const {} TVal", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const . {} TVal", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is considered a name here
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const {}, TVal", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is fianlly considered a name here
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const{} TVal", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const{}TVal", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const {}TVal", type_name);  // Notice: 'const' is fianlly considered a name here
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const {}.TVal", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is fianlly considered a name here
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+            tested_code = std::format("const {} .TVal", type_name);
+            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' finally is validated as a const declaration of a template argument.", tested_code);
+        }
         /** /
     struct TemplateSubDecl : pegtl::sor<
                                 pegtl::seq<
@@ -501,7 +548,7 @@ namespace types_rules
                                         >
                                     >
                                 >,
-                                Identifier
+                                Name
                             > {};
         /**/
     }

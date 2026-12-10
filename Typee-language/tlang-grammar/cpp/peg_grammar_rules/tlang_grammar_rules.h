@@ -113,6 +113,8 @@ namespace tlang_rules
     struct While_kw;
     struct With_kw;
 
+    struct ReservedWord;
+
 
     //======   Miscelaneous Rules   =========================================
     struct AlphaChar;

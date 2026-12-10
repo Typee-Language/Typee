@@ -64,14 +64,19 @@ namespace tlang_rules
                         > {};
 
 
-    struct Name : pegtl::identifier {};  // Notice: PEGTL v.4.0 specifies identifiers exactly as TLang PEG actually does
-    /** /
     // Should PEGTL specification of 'identifier' accept more chars than
     // TLang PEGTL does, next definition for rule 'Name' should be used.
-    struct Name : pegtl::seq<
-                      pegtl::sor<AlphaChar, Underscore>,
-                      pegtl::star<pegtl::sor<AlphaNumChar, Underscore>>
-                  > {};
+    struct Name :   pegtl::seq<
+                        pegtl::not_at<ReservedWord>,
+                        pegtl::sor<AlphaChar, Underscore>,
+                        pegtl::star<pegtl::sor<AlphaNumChar, Underscore>>
+                    > {};
+    //This could be implemented also as: (since PEGTL v.4.0 specifies identifiers exactly as TLang PEG actually does)
+    /** /
+    struct Name :   pegtl::seq<
+                        pegtl::not_at<ReservedWord>,
+                        pegtl::identifier
+                    > {};
     /**/
 
 

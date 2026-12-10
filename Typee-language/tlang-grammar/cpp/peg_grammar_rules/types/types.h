@@ -244,7 +244,7 @@ namespace tlang_rules
                                         >
                                     >
                                 >,
-                                Identifier
+                                Name
                             > {};
 
 
