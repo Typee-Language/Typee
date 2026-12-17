@@ -246,169 +246,446 @@ UnnamedFunc                 <- Unnamed  Type?  FunctionParamsDeclaration  Statem
 
 #####   KEYWORDS   ###################################################
 
+Abstract_kw         <- ABSTRACT_KW      Spacing+                        ## NEW
+
+All_kw              <- ALL_KW           Spacing+                        ## NEW
+
+And_kw              <- AND_KW           Spacing+                        ## NEW
+
+Array_kw            <- ARRAY_KW         Spacing*                        ## NEW
+
+As_kw               <- AS_KW            Spacing+                        ## NEW
+
+Assert_kw           <- ASSERT_KW        Spacing+                        ## NEW
+
+Auto_kw             <- AUTO_KW          Spacing+                        ## NEW
+
+Bigint_kw           <- BIGINT_KW        Spacing+                        ## NEW
+
+Bool_kw             <- BOOL_KW          Spacing+                        ## NEW
+
+Break_kw            <- BREAK_KW         Spacing*                        ## NEW
+
+But_kw              <- BUT_KW           Spacing+                        ## NEW
+
+Case_kw             <- CASE_KW          Spacing+                        ## NEW
+
+Cast_kw             <- CAST_KW          Spacing+                        ## NEW
+
+Char_kw             <- CHAR_KW          Spacing+                        ## NEW
+
+Char16_kw           <- CHAR16_KW        Spacing+                        ## NEW
+
+Class_kw            <- CLASS_KW         Spacing+                        ## NEW
+
+Complexs_kw         <- COMPLEXS_KW      Spacing+                        ## NEW
+
+Complex128_kw       <- COMPLEX128_KW    Spacing+                        ## NEW
+
+Complex32_kw        <- COMPLEX32_KW     Spacing+                        ## NEW
+
+Complex64_kw        <- COMPLEX64_KW     Spacing+                        ## NEW
+
+Const_kw            <- CONST_KW         Spacing+                        ## NEW
+
+Continue_kw         <- CONTINUE_KW      Spacing*                        ## NEW
+
+Delete_kw           <- DELETE_KW        Spacing+                        ## NEW
+
+Ellipsis_kw         <- ELLIPSIS_KW      Spacing*                        ## NEW
+
+Else_kw             <- ELSE_KW          Spacing*                        ## NEW
+
+ElseIs_kw           <- ELSEIF_KW        Spacing*                        ## NEW
+
+Embed_kw            <- EMBED_KW         Spacing+                        ## NEW
+
+Ensure_kw           <- ENSURE_KW        Spacing+                        ## NEW
+
+Enum_kw             <- ENUM_KW          Spacing*                        ## NEW
+
+Except_kw           <- EXCEPT_KW        Spacing*                        ## NEW
+
+Exception_kw        <- EXCEPTION_KW     Spacing*                        ## NEW
+
+Exclude_kw          <- EXCLUDE_KW       Spacing+                        ## NEW
+   
+Exit_kw             <- EXIT_KW          Spacing*                        ## NEW
+
+False_kw            <- FALSE_KW         Spacing*                        ## NEW
+
+File_kw             <- FILE_KW          Spacing+                        ## NEW
+
+Final_kw            <- FINAL_KW         Spacing+                        ## NEW
+
+Finally_kw          <- FINALLY_KW       Spacing*                        ## NEW
+
+Float128_kw         <- FLOAT128_KW      Spacing+                        ## NEW
+
+Floar32_kw          <- FLOAT32_KW       Spacing+                        ## NEW
+
+Flaot64_kw          <- FLOAT64_KW       Spacing+                        ## NEW
+
+Flaots_kw           <- FLOATS_KW        Spacing+                        ## NEW
+
+For_kw              <- FOR_KW           Spacing*                        ## NEW
+
+Forever_kw          <- FOREVER_KW       Spacing*                        ## NEW
+
+Forward_kw          <- FORWARD_KW       Spacing+                        ## NEW   ## CHK do we keep this alternative?
+
+From_kw             <- FROM_KW          Spacing+                        ## NEW
+
+GenericContainer_kw <- GENERIC_CONTAINER_KW  Spacing+                   ## NEW
+
+Hidden_kw           <- HIDDEN_KW         Spacing*                       ## NEW   ## NOTE hidden could be removed and local retained in final specs
+
+Ik_kw               <- IF_KW             Spacing*                       ## NEW
+
+Implements_kw       <- IMPLEMENTS_KW     Spacing+                       ## NEW
+
+Import_kw           <- IMPORT_KW         Spacing+                       ## NEW
+
+In_kw               <- IN_KW             Spacing*                       ## NEW
+
+Int128_kw           <- INT128_KW         Spacing+                       ## NEW
+
+Int16_kw            <- INT16_KW          Spacing+                       ## NEW
+
+Int32_kw            <- INT32_KW          Spacing+                       ## NEW
+
+Int64_kw            <- INT64_KW          Spacing+                       ## NEW
+
+Int8_kw             <- INT8_KW           Spacing+                       ## NEW
+
+Ints_kw             <- INTS_KW           Spacing+                       ## NEW
+
+IS_kw               <- IS_KW             Spacing+                       ## NEW
+
+Lambda_kw           <- LAMBDA_KW         Spacing+                       ## NEW
+
+List_kw             <- LIST_KW           Spacing*                       ## NEW
+
+Local_kw            <- LOCAL_KW          Spacing*                       ## NEW   ## NOTE hidden could be removed and local retained in final specs
+
+Map_kw              <- MAP_KW            Spacing*                       ## NEW
+
+Me_kw               <- ME_KW             Spacing*                       ## NEW
+
+None_kw             <- NONE_KW           Spacing*                       ## NEW   ## NOTE should we keep 'NONE'? (to conform with TRUE_KW and FALSE_KW definitions)
+
+Nop_kw              <- NOP_KW            Spacing*                       ## NEW
+
+Not_kw              <- NOT_KW            Spacing*                       ## NEW
+
+Numerics_kw         <- NUMERICS_KW       Spacing+                       ## NEW
+
+Operator_kw         <- OPERATOR_KW       Spacing*                       ## NEW
+
+Or_kw               <- OR_KW             Spacing*                       ## NEW
+
+Otherwise_kw        <- OTHERWISE_KW      Spacing*                       ## NEW
+
+Print_kw            <- PRINT_KW          Spacing*                       ## NEW
+
+Private_kw          <- PRIVATE_KW        Spacing*                       ## NEW
+
+Property_kw         <- PROPERTY_KW       Spacing+                       ## NEW
+
+Protected_kw        <- PROTECTED_KW      Spacing*                       ## NEW
+
+Public_kw           <- PUBLIC_KW         Spacing*                       ## NEW
+
+Raise_kw            <- RAISE_KW          Spacing+                       ## NEW
+
+Repeat_kw           <- REPEAT_KW         Spacing*                       ## NEW
+
+Require_kw          <- REQUIRE_KW        Spacing+                       ## NEW
+
+Return_kw           <- RETURN_KW         Spacing*                       ## NEW   ## CHK do we keep this alternative?
+
+Scalars_kw          <- SCALARS_KW        Spacing+                       ## NEW
+
+Set_kw              <- SET_KW            Spacing*                       ## NEW
+
+Slice_kw            <- SLICE_KW          Spacing+                       ## NEW
+
+Static_kw           <- STATIC_KW         Spacing+                       ## NEW
+
+Str_kw              <- STR_KW            Spacing*                       ## NEW
+
+Str16_kw            <- STR16_KW          Spacing*                       ## NEW
+
+Strs_kw             <- STRS_KW           Spacing+                       ## NEW
+
+Switch_kw           <- SWITCH_KW         Spacing*                       ## NEW
+
+Todo_kw             <- TODO_KW           Spacing+                       ## NEW
+
+True_kw             <- TRUE_KW           Spacing*                       ## NEW
+
+Try_kw              <- TRY_KW            Spacing*                       ## NEW
+
+Type_kw             <- TYPE_KW           Spacing+                       ## NEW
+
+Uint128_kw          <- UINT128_KW        Spacing+                       ## NEW
+
+Uint16_kw           <- UINT16_KW         Spacing+                       ## NEW
+
+Uint32_kw           <- UINT32_KW         Spacing+                       ## NEW
+
+Uint64_kw           <- UINT64_KW         Spacing+                       ## NEW
+
+Uint8_kw            <- UINT8_KW          Spacing+                       ## NEW
+
+Uints_kw            <- UINTS_KW          Spacing+                       ## NEW
+
+Unnamed_kw          <- UNNAMED_KW        Spacing*                       ## NEW
+
+Until_kw            <- UNTIL_KW          Spacing*                       ## NEW
+
+Vector_kw           <- VECTOR_KW         Spacing*                       ## NEW
+
+Volatile_kw         <- VOLATILE_KW       Spacing+                       ## NEW
+
+When_kw             <- WHEN_KW           Spacing*                       ## NEW
+
+While_kw            <- WHILE_KW          Spacing*                       ## NEW
+
+With_kw             <- WITH_KW           Spacing*                       ## NEW
+
+
 KeyWordEnd          <- !NameThenChar                                ## NOTE new: after full keyword detection none of these specified chars should appear
 
-ABSTRACT_KW         <- "abstract"           KeyWordEnd  Spacing+
+ABSTRACT_KW         <- "abstract"           KeyWordEnd              ## MODIFIED
 
-ALL_KW              <- "all"                KeyWordEnd  Spacing+
+ALL_KW              <- "all"                KeyWordEnd              ## MODIFIED
 
-AND_KW              <- "and"                KeyWordEnd  Spacing+
+AND_KW              <- "and"                KeyWordEnd              ## MODIFIED
 
-ARRAY_KW            <- "array"              KeyWordEnd  Spacing*
+ARRAY_KW            <- "array"              KeyWordEnd              ## MODIFIED
 
-AS_KW               <- "as"                 KeyWordEnd  Spacing+
+AS_KW               <- "as"                 KeyWordEnd              ## MODIFIED
 
-ASSERT_KW           <- "assert"             KeyWordEnd  Spacing+
+ASSERT_KW           <- "assert"             KeyWordEnd              ## MODIFIED
 
-AUTO_KW             <- ("?"  /  "type")     KeyWordEnd  Spacing+    ## NOTE '?' might be finally suppressed
+AUTO_KW             <- ("?"  /  "type")     KeyWordEnd              ## MODIFIED   ## NOTE '?' might be finally suppressed
 
-BREAK_KW            <- "break"              KeyWordEnd  Spacing*
+BIGINT_KW           <- "bigint"             KeyWordEnd              ## MODIFIED
 
-BUT_KW              <- "but"                KeyWordEnd  Spacing+
+BOOL_KW             <- "bool"               KeyWordEnd              ## MODIFIED
 
-CASE_KW             <- "case"               KeyWordEnd  Spacing+
+BREAK_KW            <- "break"              KeyWordEnd              ## MODIFIED
 
-CAST_KW             <- "cast"               KeyWordEnd  Spacing+
+BUT_KW              <- "but"                KeyWordEnd              ## MODIFIED
 
-CLASS_KW            <- "class"              KeyWordEnd  Spacing+
+CASE_KW             <- "case"               KeyWordEnd              ## MODIFIED
 
-CONST_KW            <- "const"              KeyWordEnd  Spacing+
+CAST_KW             <- "cast"               KeyWordEnd              ## MODIFIED
 
-CONTINUE_KW         <- "continue"           KeyWordEnd  Spacing*
+CHAR_KW             <- "char"               KeyWordEnd              ## MODIFIED
 
-DELETE_KW           <- "del"                KeyWordEnd  Spacing+
+CHAR16_KW           <- "char16"             KeyWordEnd              ## MODIFIED
 
-ELLIPSIS_KW         <- "..."                KeyWordEnd  Spacing*
+CLASS_KW            <- "class"              KeyWordEnd              ## MODIFIED
 
-ELSE_KW             <- "else"               KeyWordEnd  Spacing*
+COMPLEX128_KW       <- "complex128"         KeyWordEnd              ## MODIFIED
 
-ELSEIF_KW           <- ("elseif" / "elsif" / "elif")  KeyWordEnd  Spacing*
+COMPLEX32_KW        <- "complex32"          KeyWordEnd              ## MODIFIED
 
-EMBED_KW            <- "embed"              KeyWordEnd  Spacing+
+COMPLEX64_KW        <- "complex64"          KeyWordEnd              ## MODIFIED
 
-ENSURE_KW           <- "ensure"             KeyWordEnd  Spacing+
+COMPLEXS_KW         <- "_complex_"          KeyWordEnd              ## MODIFIED
 
-ENUM_KW             <- "enum"               KeyWordEnd  Spacing*
+CONST_KW            <- "const"              KeyWordEnd              ## MODIFIED
 
-EXCEPT_KW           <- "except"             KeyWordEnd  Spacing*
+CONTINUE_KW         <- "continue"           KeyWordEnd              ## MODIFIED
 
-EXCEPTION_KW        <- "exception"          KeyWordEnd  Spacing*
+DELETE_KW           <- "del"                KeyWordEnd              ## MODIFIED
 
-EXCLUDE_KW          <- "exclude"            KeyWordEnd  Spacing+
+ELLIPSIS_KW         <- "..."                KeyWordEnd              ## MODIFIED
+
+ELSE_KW             <- "else"               KeyWordEnd              ## MODIFIED
+
+ELSEIF_KW           <- ("elseif" / "elsif" / "elif")  KeyWordEnd    ## MODIFIED
+
+EMBED_KW            <- "embed"              KeyWordEnd              ## MODIFIED
+
+ENSURE_KW           <- "ensure"             KeyWordEnd              ## MODIFIED
+
+ENUM_KW             <- "enum"               KeyWordEnd              ## MODIFIED
+
+EXCEPT_KW           <- "except"             KeyWordEnd              ## MODIFIED
+
+EXCEPTION_KW        <- "exception"          KeyWordEnd              ## MODIFIED
+
+EXCLUDE_KW          <- "exclude"            KeyWordEnd              ## MODIFIED
    
-EXIT_KW             <- "exit"               KeyWordEnd  Spacing*
+EXIT_KW             <- "exit"               KeyWordEnd              ## MODIFIED
 
-FALSE_KW            <- ("false" / "False")  KeyWordEnd  Spacing*
+FALSE_KW            <- ("false" / "False")  KeyWordEnd              ## MODIFIED
 
-FILE_KW             <- "file"               KeyWordEnd  Spacing+
+FILE_KW             <- "file"               KeyWordEnd              ## MODIFIED
 
-FINAL_KW            <- "final"              KeyWordEnd  Spacing+
+FINAL_KW            <- "final"              KeyWordEnd              ## MODIFIED
 
-FINALLY_KW          <- "finally"            KeyWordEnd  Spacing*
+FINALLY_KW          <- "finally"            KeyWordEnd              ## MODIFIED
 
-FOR_KW              <- "for"                KeyWordEnd  Spacing*
+FLOAT128_KW         <- "float128"           KeyWordEnd              ## MODIFIED
 
-FOREVER_KW          <- "forever"            KeyWordEnd  Spacing*
+FLOAT32_KW          <- "float32"            KeyWordEnd              ## MODIFIED
 
-FORWARD_KW          <- ("forward" / "fwd")  KeyWordEnd  Spacing+                    ## CHK do we keep this alternative?
+FLOAT64_KW          <- "float64"            KeyWordEnd              ## MODIFIED
 
-FROM_KW             <- "from"               KeyWordEnd  Spacing+
+FLOATS_KW           <- "_float_"            KeyWordEnd              ## MODIFIED
 
-HIDDEN_KW           <- "hidden"             KeyWordEnd  Spacing*                    ## NOTE hidden could be removed and local retained in final specs
+FOR_KW              <- "for"                KeyWordEnd              ## MODIFIED
 
-IF_KW               <- "if"                 KeyWordEnd  Spacing*
+FOREVER_KW          <- "forever"            KeyWordEnd              ## MODIFIED
 
-IMPLEMENTS_KW       <- "implements"         KeyWordEnd  Spacing+
+FORWARD_KW          <- ("forward" / "fwd")  KeyWordEnd              ## MODIFIED   ## CHK do we keep this alternative?
 
-IMPORT_KW           <- "import"             KeyWordEnd  Spacing+
+FROM_KW             <- "from"               KeyWordEnd              ## MODIFIED
 
-IN_KW               <- "in"                 KeyWordEnd  Spacing*
+GENERIC_CONTAINER_KW <- "_container_"       KeyWordEnd              ## MODIFIED   ## ADD
 
-IS_KW               <- "is"                 KeyWordEnd  Spacing+
+HIDDEN_KW           <- "hidden"             KeyWordEnd              ## MODIFIED   ## NOTE hidden could be removed and local retained in final specs
 
-LAMBDA_KW           <- "lambda"             KeyWordEnd  Spacing+
+IF_KW               <- "if"                 KeyWordEnd              ## MODIFIED
 
-LIST_KW             <- "list"               KeyWordEnd  Spacing*
+IMPLEMENTS_KW       <- "implements"         KeyWordEnd              ## MODIFIED
 
-LOCAL_KW            <- "local"              KeyWordEnd  Spacing*                    ## NOTE hidden could be removed and local retained in final specs
+IMPORT_KW           <- "import"             KeyWordEnd              ## MODIFIED
 
-MAP_KW              <- "map"                KeyWordEnd  Spacing*
+IN_KW               <- "in"                 KeyWordEnd              ## MODIFIED
 
-ME_KW               <- "me"                 KeyWordEnd  Spacing*
+INT128_KW           <- "int128"             KeyWordEnd              ## MODIFIED
 
-NONE_KW             <- ("none" / "None" / "NONE")   KeyWordEnd  Spacing*            ## NOTE should we keep 'NONE'? (to conform with TRUE_KW and FALSE_KW definitions)
+INT16_KW            <- "int16"              KeyWordEnd              ## MODIFIED
 
-NOP_KW              <- ("nop" / "pass")     KeyWordEnd  Spacing*
+INT32_KW            <- "int32"              KeyWordEnd              ## MODIFIED
 
-NOT_KW              <- "not"                KeyWordEnd  Spacing*
+INT64_KW            <- "int64"              KeyWordEnd              ## MODIFIED
 
-OPERATOR_KW         <- "operator"           KeyWordEnd  Spacing*
+INT8_KW             <- "int8"               KeyWordEnd              ## MODIFIED
 
-OR_KW               <- "or"                 KeyWordEnd  Spacing*
+INTS_KW             <- "_int_"              KeyWordEnd              ## MODIFIED
 
-OTHERWISE_KW        <- "otherwise"          KeyWordEnd  Spacing*
+IS_KW               <- "is"                 KeyWordEnd              ## MODIFIED
 
-PRINT_KW            <- "print"              KeyWordEnd  Spacing*
+LAMBDA_KW           <- "lambda"             KeyWordEnd              ## MODIFIED
 
-PRIVATE_KW          <- "private"            KeyWordEnd  Spacing*
+LIST_KW             <- "list"               KeyWordEnd              ## MODIFIED
 
-PROPERTY_KW         <- "property"           KeyWordEnd  Spacing+
+LOCAL_KW            <- "local"              KeyWordEnd              ## MODIFIED   ## NOTE hidden could be removed and local retained in final specs
 
-PROTECTED_KW        <- "protected"          KeyWordEnd  Spacing*
+MAP_KW              <- "map"                KeyWordEnd              ## MODIFIED
 
-PUBLIC_KW           <- "public"             KeyWordEnd  Spacing*
+ME_KW               <- "me"                 KeyWordEnd              ## MODIFIED
 
-RAISE_KW            <- "raise"              KeyWordEnd  Spacing+
+NONE_KW             <- ("none" / "None" / "NONE")   KeyWordEnd      ## MODIFIED   ## NOTE should we keep 'NONE'? (to conform with TRUE_KW and FALSE_KW definitions)
 
-REPEAT_KW           <- "repeat"             KeyWordEnd  Spacing*
+NOP_KW              <- ("nop" / "pass")     KeyWordEnd              ## MODIFIED
 
-REQUIRE_KW          <- "require"            KeyWordEnd  Spacing+
+NOT_KW              <- "not"                KeyWordEnd              ## MODIFIED
 
-RETURN_KW           <- ("return" / "ret")   KeyWordEnd  Spacing*                    ## CHK do we keep this alternative?
+NUMERICS_KW         <- "_numeric_"          KeyWordEnd              ## MODIFIED
 
-SET_KW              <- "set"                KeyWordEnd  Spacing*
+OPERATOR_KW         <- "operator"           KeyWordEnd              ## MODIFIED
 
-STATIC_KW           <- "static"             KeyWordEnd  Spacing+
+OR_KW               <- "or"                 KeyWordEnd              ## MODIFIED
 
-SWITCH_KW           <- "switch"             KeyWordEnd  Spacing*
+OTHERWISE_KW        <- "otherwise"          KeyWordEnd              ## MODIFIED
 
-TODO_KW             <- ("todo", "TODO")     KeyWordEnd  Spacing+
+PRINT_KW            <- "print"              KeyWordEnd              ## MODIFIED
 
-TRUE_KW             <- ("true" / "True")    KeyWordEnd  Spacing*
+PRIVATE_KW          <- "private"            KeyWordEnd              ## MODIFIED
 
-TRY_KW              <- "try"                KeyWordEnd  Spacing*
+PROPERTY_KW         <- "property"           KeyWordEnd              ## MODIFIED
 
-TYPE_KW             <- "type"               KeyWordEnd  Spacing+
+PROTECTED_KW        <- "protected"          KeyWordEnd              ## MODIFIED
 
-UNNAMED_KW          <- "unnamed"            KeyWordEnd  Spacing*
+PUBLIC_KW           <- "public"             KeyWordEnd              ## MODIFIED
 
-UNTIL_KW            <- "until"              KeyWordEnd  Spacing*
+RAISE_KW            <- "raise"              KeyWordEnd              ## MODIFIED
 
-VECTOR_KW           <- "vector"             KeyWordEnd  Spacing*
+REPEAT_KW           <- "repeat"             KeyWordEnd              ## MODIFIED
 
-VOLATILE_KW         <- "volatile"           KeyWordEnd  Spacing+
+REQUIRE_KW          <- "require"            KeyWordEnd              ## MODIFIED
 
-WHEN_KW             <- "when"               KeyWordEnd  Spacing*
+RETURN_KW           <- ("return" / "ret")   KeyWordEnd              ## MODIFIED   ## CHK do we keep this alternative?
 
-WHILE_KW            <- "while"              KeyWordEnd  Spacing*
+SCALARS_KW          <- "_scalar_"           KeyWordEnd              ## MODIFIED
 
-WITH_KW             <- "with"               KeyWordEnd  Spacing*
+SET_KW              <- "set"                KeyWordEnd              ## MODIFIED
+
+SLICE_KW            <- "slice"              KeyWordEnd              ## MODIFIED
+
+STATIC_KW           <- "static"             KeyWordEnd              ## MODIFIED
+
+STR_KW              <- "str"                KeyWordEnd              ## MODIFIED
+
+STR16_KW            <- "str16"              KeyWordEnd              ## MODIFIED
+
+STRS_KW             <- "_str_"              KeyWordEnd              ## MODIFIED
+
+SWITCH_KW           <- "switch"             KeyWordEnd              ## MODIFIED
+
+TODO_KW             <- ("todo", "TODO")     KeyWordEnd              ## MODIFIED
+
+TRUE_KW             <- ("true" / "True")    KeyWordEnd              ## MODIFIED
+
+TRY_KW              <- "try"                KeyWordEnd              ## MODIFIED
+
+TYPE_KW             <- "type"               KeyWordEnd              ## MODIFIED
+
+UINT128_KW          <- "uint128"            KeyWordEnd              ## MODIFIED
+
+UINT16_KW           <- "uint16"             KeyWordEnd              ## MODIFIED
+
+UINT32_KW           <- "uint32"             KeyWordEnd              ## MODIFIED
+
+UINT64_KW           <- "uint64"             KeyWordEnd              ## MODIFIED
+
+UINT8_KW            <- "uint8"              KeyWordEnd              ## MODIFIED
+
+UINTS_KW            <- "_uint_"             KeyWordEnd              ## MODIFIED
+
+UNNAMED_KW          <- "unnamed"            KeyWordEnd              ## MODIFIED
+
+UNTIL_KW            <- "until"              KeyWordEnd              ## MODIFIED
+
+VECTOR_KW           <- "vector"             KeyWordEnd              ## MODIFIED
+
+VOLATILE_KW         <- "volatile"           KeyWordEnd              ## MODIFIED
+
+WHEN_KW             <- "when"               KeyWordEnd              ## MODIFIED
+
+WHILE_KW            <- "while"              KeyWordEnd              ## MODIFIED
+
+WITH_KW             <- "with"               KeyWordEnd              ## MODIFIED
 
 
-ReservedWords       <- GenericScalarType                          ## NOTE new!
-                     / ScalarType
-                     / ABSTRACT_KW
+ReservedWords       <- ABSTRACT_KW
                      / ALL_KW
                      / AND_KW
                      / ARRAY_KW
                      / AS_KW
                      / ASSERT_KW
                      / AUTO_KW
+                     / BIGINT_KW    
+                     / BOOL_KW
                      / BREAK_KW
                      / BUT_KW
                      / CASE_KW
                      / CAST_KW
+                     / CHAR_KW
+                     / CHAR16_KW
                      / CLASS_KW
+                     / COMPLEX128_KW
+                     / COMPLEX32_KW
+                     / COMPLEX64_KW
+                     / COMPLEXS_KW
                      / CONST_KW
                      / CONTINUE_KW
                      / DELETE_KW
@@ -426,15 +703,26 @@ ReservedWords       <- GenericScalarType                          ## NOTE new!
                      / FILE_KW
                      / FINAL_KW
                      / FINALLY_KW
+                     / FLOAT128_KW
+                     / FLOAT32_KW
+                     / FLOAT64_KW
+                     / FLOATS_KW
                      / FOR_KW
                      / FOREVER_KW
                      / FORWARD_KW
                      / FROM_KW
+                     / GENERIC_CONTAINER_KW
                      / HIDDEN_KW
                      / IF_KW
                      / IMPLEMENTS_KW
                      / IMPORT_KW
                      / IN_KW
+                     / INT128_KW
+                     / INT16_KW
+                     / INT32_KW
+                     / INT64_KW
+                     / INT8_KW
+                     / INTS_KW
                      / IS_KW
                      / LAMBDA_KW
                      / LIST_KW
@@ -444,6 +732,7 @@ ReservedWords       <- GenericScalarType                          ## NOTE new!
                      / NONE_KW
                      / NOP_KW
                      / NOT_KW
+                     / NUMERICS_KW
                      / OPERATOR_KW
                      / OR_KW
                      / OTHERWISE_KW
@@ -456,13 +745,24 @@ ReservedWords       <- GenericScalarType                          ## NOTE new!
                      / REPEAT_KW
                      / REQUIRE_KW
                      / RETURN_KW
+                     / SCALARS_KW
                      / SET_KW
+                     / SLICE_KW
                      / STATIC_KW
+                     / STR_KW
+                     / STR16_KW
+                     / STRS8KW
                      / SWITCH_KW
                      / TODO_KW
                      / TRUE_KW
                      / TRY_KW
                      / TYPE_KW
+                     / UINT128_KW
+                     / UINT16_KW
+                     / UINT32_KW
+                     / UINT64_KW
+                     / UINT8_KW
+                     / UINTS_KW
                      / UNNAMED_KW
                      / UNTIL_KW
                      / VECTOR_KW
@@ -880,64 +1180,64 @@ FilePath                <- '.'*  Identifier                             ## NOTE 
 
 Languages               <- Language  (','  Language)*
 
-Language                <- "android"  LanguageVersion?                  ## NOTE should be replaced with kotlin
-                         / "cpp"  LanguageVersion?                      ## ADD other targeted languages (e.g. typescript rather than javascript, Kotlin, c, ...
-                         / "csharp"
-                         / "c"  LanguageVersion?                        ## ADD standard version (as optionnal)
-                         / "fortran"  LanguageVersion?
-                         / "java"
-                         / "kotlin"
-                         / "python"  LanguageVersion?
-                         / "py"  LanguageVersion?                       ## CHK maybe multiple naming for a same language should be avoided
-                         / "rust"
-                         / "typescript"
+Language                <- "android"     LanguageVersion?               ## NOTE should be replaced with kotlin
+                         / "cpp"         LanguageVersion?               ## ADD other targeted languages (e.g. typescript rather than javascript, Kotlin, c, ...
+                         / "csharp"      LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "c"           LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "fortran"     LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "java"        LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "kotlin"      LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "python"      LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "py"          LanguageVersion?               ## CHK maybe multiple naming for a same language should be avoided
+                         / "rust"        LanguageVersion?               ## ADD standard version (as optionnal)
+                         / "typescript"  LanguageVersion?               ## ADD standard version (as optionnal)
 
 LanguageVersion         <- Spacing+  IntegerNumber  ('.'  [0-9]+)*
 
 
-ForStatement            <- FOR_KW  '('  TargetList  IN_KW  ExprList  ')'  StatementsList  (OTHERWISE_KW  StatementsList)?
+ForStatement            <- FOR_KW  '('  TargetList  IN_KW  ExprList  ')'  Statement  (OTHERWISE_KW  Statement)?  ## FIX StatementsList -> Statement
 
 
-ForeverStatement        <- FOREVER_KW  '('  Spacing*  ')'  StatementsList
+ForeverStatement        <- FOREVER_KW  '('  Spacing*  ')'  Statement  ## FIX StatementsList -> Statement
 
 
-IfStatement             <- IF_KW  '('  Condition  ')'  StatementsList  (ELSEIF_KW  '('  Condition  ')'  StatementsList)*  ((ELSE_KW / OTHERWISE_KW)  StatementsList)?
+IfStatement             <- IF_KW  '('  Condition  ')'  Statement  (ELSEIF_KW  '('  Condition  ')'  Statement)*  ((ELSE_KW / OTHERWISE_KW)  Statement)?  ## FIX StatementsList -> Statement
 
 
-RepeatStatement         <- REPEAT_KW  StatementsList  UNTIL_KW  '('  Condition  ')'  SimpleStatementEnd  (OTHERWISE_KW  StatementsList)?
+RepeatStatement         <- REPEAT_KW  Statement  UNTIL_KW  '('  Condition  ')'  SimpleStatementEnd  (OTHERWISE_KW  Statement)?  ## FIX StatementsList -> Statement
 
 
-SwitchStatement         <- SWITCH_KW  '('  Expression  ')'  SwitchBlock  (OTHERWISE_KW  ':'  StatementsList)?
+SwitchStatement         <- SWITCH_KW  '('  Expression  ')'  SwitchBlock  (OTHERWISE_KW  ':'  Statement)?  ## FIX StatementsList -> Statement
 
 SwitchBlock             <- '{'  CaseStatement*  '}'
 
-CaseStatement           <- CASE_KW  ExprList  ':'  StatementsList*  (BREAK_KW SimpleStatementEnd)?
+CaseStatement           <- CASE_KW  ExprList  ':'  Statement  (BREAK_KW SimpleStatementEnd)?  ## FIX StatementsList -> Statement
 
 
-TryStatement            <- TRY_KW  '{'  StatementsList*  '}'  TryStatementExcept  TryStatementOtherwise?  TryStatementFinally?
-                         / TRY_KW  '{'  StatementsList*  '}'  TryStatementFinally
+TryStatement            <- TRY_KW  Statement  TryStatementExcept  TryStatementOtherwise?  TryStatementFinally?  ## FIX StatementsList -> Statement
+                         / TRY_KW  Statement  TryStatementFinally                                               ## FIX StatementsList -> Statement
 
-TryStatementExcept      <- TryExcept  '{'  StatementsList*  '}'
+TryStatementExcept      <- TryExcept  Statement  ## FIX StatementsList -> Statement
 
 TryExcept               <- EXCEPT_KW  Spacing*  '('  Expression  (AS_KW  Identifier)?  (',' Spacing* Expression (AS_KW Identifier)?)*  ')'
                          / EXCEPT_KW  Spacing+  ALL_KW  (AS_KW  Identifier)?
 
-TryStatementOtherwise   <- OTHERWISE_KW  ('(' EXCEPTION_KW AS_KW Identifier ')')*  '{'  StatementsList*  '}'
+TryStatementOtherwise   <- OTHERWISE_KW  ('(' EXCEPTION_KW AS_KW Identifier ')')*  Statement  ## FIX StatementsList -> Statement
 
-TryStatementFinally     <- FINALLY_KW  '{'  StatementsList*  '}'
+TryStatementFinally     <- FINALLY_KW  Statement  ## FIX StatementsList -> Statement
 
 
 WhenStatement           <- WHEN_KW  Spacing*  '('  Spacing*  WhenWithItem  (',' WhenWithItem)*  Spacing*  ')'  Spacing*  '{'  WhenClause+  (Spacing* OTHERWISE_KW  StatementsList)?  Spacing*  '}'     ## ADD
 
-WhenClause              <- Spacing*  Expression  Spacing*  ':'  Spacing*  StatementsList  Spacing*
+WhenClause              <- Spacing*  Expression  Spacing*  ':'  Spacing*  Statement  Spacing*  ## FIX StatementsList -> Statement
 
 WhenWithItem            <- Expression  (AS_KW TypedTarget)?
 
                              
-WhileStatement          <- WHILE_KW  Spacing*  '('  Spacing*  Condition  Spacing*  ')'  Spacing*  StatementsList  (  Spacing*OTHERWISE_KW  Spacing*  StatementsList)?  Spacing*
+WhileStatement          <- WHILE_KW  Spacing*  '('  Spacing*  Condition  Spacing*  ')'  Spacing*  Statement  (  Spacing*OTHERWISE_KW  Spacing*  Statement)?  Spacing*  ## FIX StatementsList -> Statement
 
 
-WithStatement           <- WITH_KW  '('  WhenWithItem  (',' WhenWithItem)*  ')'  StatementsList
+WithStatement           <- WITH_KW  '('  WhenWithItem  (',' WhenWithItem)*  ')'  Statement  ## FIX StatementsList -> Statement
 
 
 TypedTarget             <- SimpleType            Target
@@ -1032,7 +1332,7 @@ ContainerType               <- ArrayType
                              / ListType
                              / MapType
                              / SetType
-                             / VectorType                       ## NOTE may be suppressed, still to be decided
+                             / VectorType                      ## NOTE may be suppressed, still to be decided
 
 
 FileType                    <-  FILE_KW  ContainedType
@@ -1043,60 +1343,60 @@ FixedDimension              <- '['  Spacing*  Expression  Spacing*  ']'  Spacing
 FixedDimensions             <- FixedDimension+
 
 
-GenericContainerType        <- "_container_"    KeyWordEnd  Spacing*
+GenericContainerType        <- GENERIC_CONTAINER_KW  ContainedType  ## NOTE modified, formerly was: GenericContainerType <- "_container_"  ContainedType
 
 
-GenericScalarType           <- "_complex_"      KeyWordEnd  Spacing*
-                             / "_float_"        KeyWordEnd  Spacing*
-                             / "_int_"          KeyWordEnd  Spacing*
-                             / "_numeric_"      KeyWordEnd  Spacing*
-                             / "_scalar_"       KeyWordEnd  Spacing*
-                             / "_str_"          KeyWordEnd  Spacing*
-                             / "_uint_"         KeyWordEnd  Spacing*
+GenericScalar_KWs           <- COMPLEXS_KW                     ## NEW
+                             / FLOATS_KW
+                             / INTS_KW
+                             / NUMERICS_KW
+                             / SCALARS_KW
+                             / STRS_KW
+                             / UINTS_KW
+
+GenericScalarType           <- GenericScalar_KWs  Spacing*     ## MODIFIED, formerly was: GenericScalarType <- GenericScalar_KWs  KeyWordEnd  Spacing*
 
 
-ScalarType                  <- ScalarType_KWs  KeyWordEnd  Spacing*
-                             / StringType
+Scalar_KWs                  <- BIGINT_KW                       ## NEW
+                             / BOOL_KW
+                             / CHAR16_KW
+                             / CHAR_KW
+                             / COMPLEX32_KW
+                             / COMPLEX64_KW
+                             / COMPLEX128_KW
+                             / FLOAT32_KW
+                             / FLOAT64_KW
+                             / FLOAT128_KW
+                             / INT8_KW
+                             / INT16_KW
+                             / INT32_KW
+                             / INT64_KW
+                             / INT128_KW
+                             / SLICE_KW
+                             / UINT8_KW
+                             / UINT16_KW
+                             / UINT32_KW
+                             / UINT64_KW
+                             / UINT128_KW
+                             / StringType_KWs
+
+ScalarType                  <- Scalar_KWs  Spacing*            ## MODIFIED
 
 
-ScalarType_KWs              <- "bigint"    
-                             / "bool"      
-                             / "char16"    
-                             / "char"      
-                             / "complex32" 
-                             / "complex64" 
-                             / "complex128"
-                             / "float32"   
-                             / "float64"   
-                             / "float128"  
-                             / "int8"      
-                             / "int16"     
-                             / "int32"     
-                             / "int64"     
-                             / "int128"    
-                             / "slice"     
-                             / "uint8"     
-                             / "uint16"    
-                             / "uint32"    
-                             / "uint64"    
-                             / "uint128"
-
-
-ScalarTypeOrIdentifier      <- ScalarType                   ## NOTE added, was missing in previous version of grammar specs
+ScalarTypeOrIdentifier      <- ScalarType                      ## NOTE added, was missing in previous version of grammar specs
                              / Identifier
 
 
-StringType                  <- StringType_KWs  KeyWordEnd  Spacing*
+StringType                  <- StringType_KWs  Spacing*        ## MODIFIED, formerly was: StringType <- StringType_KWs  KeyWordEnd  Spacing*
+
+StringType_KWs              <- STR16_KW                        ## MODIFIED
+                             / STR_KW
 
 
-StringType_KWs              <- "str16"
-                               "str"  
-
-
-TypeCasting                 <- '('  (ScalarType_KWs / StringType_KWs / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar or string type
+TypeCasting                 <- '('  (ScalarType_KWs / Identifier)  ')'  Spacing*    ## NOTE identifier must be an alias to a scalar or string type
                              
 
-TypesAndConstsList           <- (ConstDeclaration / Type)  Spacing*  (',' Spacing* (ConstDeclaration / Type) Spacing*)*
+TypesAndConstsList          <- (ConstDeclaration / Type)  Spacing*  (',' Spacing* (ConstDeclaration / Type) Spacing*)*
 
 
 TypesList                   <- Type  (Spacing* ',' Spacing* Type)*
