@@ -35,9 +35,9 @@ SOFTWARE.
 
 #include "tlang_cpp/front_end/peg_parser/fe_parser.h"     // Notice: have a look to the included paths in the project definition
 
-#include "peg_grammar_rules/tlang_grammar_rules.h"
-using namespace tlang_rules;
-
+#include "peg_grammar_rules/keywords/keywords.h"
+//#include "peg_grammar_rules/tlang_grammar_rules.h"
+//using namespace tlang_rules;
 
 
 
@@ -68,7 +68,8 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "abstract" };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_TRUE(_fe_parser.parse<Abstract_kw>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(kw));
+            ASSERT_TRUE(_fe_parser.parse<Abstract_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(std::string("z") + kw));
@@ -96,6 +97,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<All_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<All_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<All_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<All_kw>(std::string("z") + kw));
@@ -123,6 +125,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<And_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<And_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<And_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<And_kw>(std::string("z") + kw));
@@ -177,6 +180,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<As_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<As_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<As_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<As_kw>(std::string("z") + kw));
@@ -204,6 +208,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Assert_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Assert_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Assert_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Assert_kw>(std::string("z") + kw));
@@ -287,6 +292,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<But_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<But_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<But_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<But_kw>(std::string("z") + kw));
@@ -314,6 +320,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Case_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(std::string("z") + kw));
@@ -341,6 +348,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Cast_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(std::string("z") + kw));
@@ -368,6 +376,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Class_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(std::string("z") + kw));
@@ -395,6 +404,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Const_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(std::string("z") + kw));
@@ -449,6 +459,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Delete_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Delete_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Delete_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Delete_kw>(std::string("z") + kw));
@@ -557,6 +568,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Embed_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Embed_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Embed_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Embed_kw>(std::string("z") + kw));
@@ -584,6 +596,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Ensure_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Ensure_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Ensure_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Ensure_kw>(std::string("z") + kw));
@@ -692,6 +705,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Exclude_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Exclude_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Exclude_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Exclude_kw>(std::string("z") + kw));
@@ -773,6 +787,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<File_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<File_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<File_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<File_kw>(std::string("z") + kw));
@@ -800,6 +815,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Final_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Final_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Final_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Final_kw>(std::string("z") + kw));
@@ -908,6 +924,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Forward_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Forward_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Forward_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Forward_kw>(std::string("z") + kw));
@@ -935,6 +952,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<From_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<From_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<From_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<From_kw>(std::string("z") + kw));
@@ -1016,6 +1034,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Implements_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Implements_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Implements_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Implements_kw>(std::string("z") + kw));
@@ -1043,6 +1062,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Import_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Import_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Import_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Import_kw>(std::string("z") + kw));
@@ -1097,6 +1117,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Is_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Is_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Is_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Is_kw>(std::string("z") + kw));
@@ -1124,6 +1145,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Lambda_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Lambda_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Lambda_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Lambda_kw>(std::string("z") + kw));
@@ -1476,6 +1498,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Property_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Property_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Property_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Property_kw>(std::string("z") + kw));
@@ -1557,6 +1580,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Raise_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Raise_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Raise_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Raise_kw>(std::string("z") + kw));
@@ -1611,6 +1635,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Require_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Require_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Require_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Require_kw>(std::string("z") + kw));
@@ -1692,6 +1717,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Static_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Static_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Static_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Static_kw>(std::string("z") + kw));
@@ -1745,7 +1771,8 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "todo", "TODO" };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_FALSE(_fe_parser.parse<Todo_kw>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Todo_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Todo_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Todo_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Todo_kw>(std::string("z") + kw));
@@ -1827,6 +1854,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Type_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Type_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Type_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Type_kw>(std::string("z") + kw));
@@ -1935,6 +1963,7 @@ namespace keywords_rules
 
         for (const auto& kw : expected_keywords) {
             ASSERT_FALSE(_fe_parser.parse<Volatile_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Volatile_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Volatile_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Volatile_kw>(std::string("z") + kw));

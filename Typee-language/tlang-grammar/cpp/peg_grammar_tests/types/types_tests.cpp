@@ -510,7 +510,7 @@ namespace types_rules
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
 
             tested_code = std::format("const {}, TVal", type_name);
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is fianlly considered a name here
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is finally considered a name here
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
 
             tested_code = std::format("const{} TVal", type_name);
@@ -521,12 +521,12 @@ namespace types_rules
             ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
 
-            tested_code = std::format("const {}TVal", type_name);  // Notice: 'const' is fianlly considered a name here
+            tested_code = std::format("const {}TVal", type_name);  // Notice: 'const' is finally considered a name here
             ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
 
             tested_code = std::format("const {}.TVal", type_name);
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is fianlly considered a name here
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is finally considered a name here
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
             tested_code = std::format("const {} .TVal", type_name);
             ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
