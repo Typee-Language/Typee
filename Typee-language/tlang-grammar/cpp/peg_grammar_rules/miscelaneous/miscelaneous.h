@@ -67,7 +67,7 @@ namespace tlang_rules
     // Should PEGTL specification of 'identifier' accept more chars than
     // TLang PEGTL does, next definition for rule 'Name' should be used.
     struct Name :   pegtl::seq<
-                        pegtl::not_at<ReservedWord>,
+                        pegtl::not_at<ReservedWords>,
                         pegtl::sor<AlphaChar, Underscore>,
                         pegtl::star<pegtl::sor<AlphaNumChar, Underscore>>
                     > {};

@@ -278,15 +278,17 @@ Char16_kw           <- CHAR16_KW        Spacing+                        ## NEW
 
 Class_kw            <- CLASS_KW         Spacing+                        ## NEW
 
-Complexs_kw         <- COMPLEXS_KW      Spacing+                        ## NEW
-
 Complex128_kw       <- COMPLEX128_KW    Spacing+                        ## NEW
 
 Complex32_kw        <- COMPLEX32_KW     Spacing+                        ## NEW
 
 Complex64_kw        <- COMPLEX64_KW     Spacing+                        ## NEW
 
+Complexs_kw         <- COMPLEXS_KW      Spacing+                        ## NEW
+
 Const_kw            <- CONST_KW         Spacing+                        ## NEW
+
+Containers_kw       <- CONTAINERS_KW    Spacing+                        ## NEW
 
 Continue_kw         <- CONTINUE_KW      Spacing*                        ## NEW
 
@@ -296,7 +298,7 @@ Ellipsis_kw         <- ELLIPSIS_KW      Spacing*                        ## NEW
 
 Else_kw             <- ELSE_KW          Spacing*                        ## NEW
 
-ElseIs_kw           <- ELSEIF_KW        Spacing*                        ## NEW
+ElseIf_kw           <- ELSEIF_KW        Spacing*                        ## NEW
 
 Embed_kw            <- EMBED_KW         Spacing+                        ## NEW
 
@@ -335,8 +337,6 @@ Forever_kw          <- FOREVER_KW       Spacing*                        ## NEW
 Forward_kw          <- FORWARD_KW       Spacing+                        ## NEW   ## CHK do we keep this alternative?
 
 From_kw             <- FROM_KW          Spacing+                        ## NEW
-
-GenericContainer_kw <- GENERIC_CONTAINER_KW  Spacing+                   ## NEW
 
 Hidden_kw           <- HIDDEN_KW         Spacing*                       ## NEW   ## NOTE hidden could be removed and local retained in final specs
 
@@ -499,6 +499,8 @@ COMPLEXS_KW         <- "_complex_"          KeyWordEnd              ## MODIFIED
 
 CONST_KW            <- "const"              KeyWordEnd              ## MODIFIED
 
+CONTAINERS_KW       <- "_container_"        KeyWordEnd              ## MODIFIED   ## ADD
+
 CONTINUE_KW         <- "continue"           KeyWordEnd              ## MODIFIED
 
 DELETE_KW           <- "del"                KeyWordEnd              ## MODIFIED
@@ -546,8 +548,6 @@ FOREVER_KW          <- "forever"            KeyWordEnd              ## MODIFIED
 FORWARD_KW          <- ("forward" / "fwd")  KeyWordEnd              ## MODIFIED   ## CHK do we keep this alternative?
 
 FROM_KW             <- "from"               KeyWordEnd              ## MODIFIED
-
-GENERIC_CONTAINER_KW <- "_container_"       KeyWordEnd              ## MODIFIED   ## ADD
 
 HIDDEN_KW           <- "hidden"             KeyWordEnd              ## MODIFIED   ## NOTE hidden could be removed and local retained in final specs
 
@@ -1072,10 +1072,8 @@ DefinitionStatement     <- AccessQualifier  STATIC_KW?  Definition
                          / STATIC_KW?  Definition
 
 
-Definition              <- ABSTRACT_KW  MethodDefinition
-                         / ABSTRACT_KW  OperatorDefinition
-                         / FINAL_KW  MethodDefinition
-                         / FINAL_KW  OperatorDefinition
+Definition              <- ABSTRACT_KW  (MethodDefinition / OperatorDefinition)
+                         / FINAL_KW  (MethodDefinition / OperatorDefinition)
                          / MethodDefinition
                          / OperatorDefinition
                          / PropertyDeclaration  '='  DefintionBlock    ## NOTE '=' may be suppressed from the rule spec

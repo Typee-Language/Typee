@@ -46,17 +46,26 @@ namespace tlang_rules
     struct As_kw;
     struct Assert_kw;
     struct Auto_kw;
+    struct Bigint_kw;
+    struct Bool_kw;
     struct Break_kw;
     struct But_kw;
     struct Case_kw;
     struct Cast_kw;
+    struct Char_kw;
+    struct Char16_kw;
     struct Class_kw;
+    struct Complex128_kw;
+    struct Complex32_kw;
+    struct Complex64_kw;
+    struct Complexs_kw;
     struct Const_kw;
+    struct Containers;
     struct Continue_kw;
     struct Delete_kw;
     struct Ellipsis_kw;
-    struct Elseif_kw;
     struct Else_kw;
+    struct Elseif_kw;
     struct Embed_kw;
     struct Ensure_kw;
     struct Enum_kw;
@@ -68,6 +77,10 @@ namespace tlang_rules
     struct File_kw;
     struct Final_kw;
     struct Finally_kw;
+    struct Float128_kw;
+    struct Float64_kw;
+    struct Float32_kw;
+    struct Floats_kw;
     struct For_kw;
     struct Forever_kw;
     struct Forward_kw;
@@ -77,6 +90,12 @@ namespace tlang_rules
     struct Implements_kw;
     struct Import_kw;
     struct In_kw;
+    struct Int128_kw;
+    struct Int16_kw;
+    struct Int32_kw;
+    struct Int64_kw;
+    struct Int8_kw;
+    struct Ints_kw;
     struct Is_kw;
     struct Lambda_kw;
     struct List_kw;
@@ -86,6 +105,7 @@ namespace tlang_rules
     struct None_kw;
     struct Nop_kw;
     struct Not_kw;
+    struct Numerics_kw;
     struct Operator_kw;
     struct Or_kw;
     struct Otherwise_kw;
@@ -98,13 +118,24 @@ namespace tlang_rules
     struct Repeat_kw;
     struct Require_kw;
     struct Return_kw;
+    struct Scalars_kw;
     struct Set_kw;
+    struct Slice_kw;
     struct Static_kw;
+    struct Str_kw;
+    struct Str16_kw;
+    struct Strs_kw;
     struct Switch_kw;
     struct Todo_kw;
     struct True_kw;
     struct Try_kw;
     struct Type_kw;
+    struct Uint128_kw;
+    struct Uint16_kw;
+    struct Uint32_kw;
+    struct Uint64_kw;
+    struct Uint8_kw;
+    struct Uints_kw;
     struct Unnamed_kw;
     struct Until_kw;
     struct Vector_kw;
@@ -113,7 +144,7 @@ namespace tlang_rules
     struct While_kw;
     struct With_kw;
 
-    struct ReservedWord;
+    struct ReservedWords;
 
 
     //======   Miscelaneous Rules   =========================================
