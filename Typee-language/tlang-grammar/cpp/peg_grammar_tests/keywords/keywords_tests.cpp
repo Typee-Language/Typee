@@ -63,30 +63,41 @@ namespace keywords_rules
 
 
     //=========================================================
-    TEST_F(KeywordsFixtureTest, TestAbstractRule)
+    TEST_F(KeywordsFixtureTest, TestAbstractRules)
     {
         const std::vector<std::string> expected_keywords{ "abstract" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<ABSTRACT_KW>(kw));
+            ASSERT_TRUE(_fe_parser.parse<ABSTRACT_KW>(kw + ' '));
+
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(kw));
             ASSERT_TRUE(_fe_parser.parse<Abstract_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<ABSTRACT_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<Abstract_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<ABSTRACT_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Abstract_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<ABSTRACT_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'abstract' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'abstract' keyword?!?", kw + '0');
         }
 
-        ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(""))
+        ASSERT_FALSE(_fe_parser.parse<ABSTRACT_KW>(""))
             << "end-of-file character finally is understood as the 'abstract' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(""))
+            << "end-of-file character finally is understood as the 'abstract' keyword rule?!?";
     }
 
 

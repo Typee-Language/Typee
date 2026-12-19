@@ -367,14 +367,28 @@ namespace miscelaneous_rules
                     for (const char c3 : _ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Identifier rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        ASSERT_EQ(
-                            _fe_parser.parse<Identifier>(test_code3),
-                            _is_name(test_code3) || _is_dotted_name(test_code3)
-                        )
-                            << std::format(
-                                "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier",
-                                test_code3, c, c2, c3
-                            );
+
+                        if (_is_name(test_code3)) {
+                            ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))
+                                << std::format(
+                                    "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier",
+                                    test_code3, c, c2, c3
+                                );
+                        }
+                        else if (_is_dotted_name(test_code3)) {
+                            ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))
+                                << std::format(
+                                    "tested code '{}' (0x{:02x}{:02x}{:02x}) should be recognized as an identifier",
+                                    test_code3, c, c2, c3
+                                );
+                        }
+                        else {
+                            ASSERT_FALSE(_fe_parser.parse<Identifier>(test_code3))
+                                << std::format(
+                                    "tested code '{}' (0x{:02x}{:02x}{:02x}) should NOT be recognized as an identifier",
+                                    test_code3, c, c2, c3
+                                );
+                        }
                         /** /
                         if (_is_name(c, c2, c3)) {  // Notice: defined in the fixture
                             ASSERT_TRUE(_fe_parser.parse<Identifier>(test_code3))
