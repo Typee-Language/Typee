@@ -91,7 +91,7 @@ namespace keywords_rules
             ASSERT_FALSE(_fe_parser.parse<ABSTRACT_KW>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'abstract' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Abstract_kw>(kw + '0'))
-                << std::format("tested word '{}' finally checks the 'abstract' keyword?!?", kw + '0');
+                << std::format("tested word '{}' finally checks the 'abstract' keyword rule?!?", kw + '0');
         }
 
         ASSERT_FALSE(_fe_parser.parse<ABSTRACT_KW>(""))
@@ -107,25 +107,36 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "all" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<ALL_KW>(kw));
+            ASSERT_TRUE(_fe_parser.parse<ALL_KW>(kw + ' '));
+
             ASSERT_FALSE(_fe_parser.parse<All_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
             ASSERT_TRUE(_fe_parser.parse<All_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<All_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<All_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<ALL_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<All_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<ALL_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<All_kw>(kw + c1 + c2));
+                }
 
-            ASSERT_FALSE(_fe_parser.parse<All_kw>(kw + '0'))
+            ASSERT_FALSE(_fe_parser.parse<ALL_KW>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'all' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<All_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'all' keyword rule?!?", kw + '0');
         }
 
-        ASSERT_FALSE(_fe_parser.parse<All_kw>(""))
+        ASSERT_FALSE(_fe_parser.parse<ALL_KW>(""))
             << "end-of-file character finally is understood as the 'all' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<All_kw>(""))
+            << "end-of-file character finally is understood as the 'all' keyword rule?!?";
     }
 
 
@@ -135,25 +146,35 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "and" };
 
         for (const auto& kw : expected_keywords) {
-            ASSERT_FALSE(_fe_parser.parse<And_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
-            ASSERT_TRUE(_fe_parser.parse<And_kw>(kw + ' '));
+            ASSERT_TRUE(_fe_parser.parse<AND_KW>(kw));
+
+            ASSERT_TRUE(_fe_parser.parse<And_kw>(kw));
+            ASSERT_TRUE(_fe_parser.parse<And_kw>(kw + '('));
 
             ASSERT_FALSE(_fe_parser.parse<And_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<And_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<AND_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<And_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<AND_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<And_kw>(kw + c1 + c2));
+                }
 
-            ASSERT_FALSE(_fe_parser.parse<And_kw>(kw + '0'))
+            ASSERT_FALSE(_fe_parser.parse<AND_KW>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'and' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<And_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'and' keyword rule?!?", kw + '0');
         }
 
-        ASSERT_FALSE(_fe_parser.parse<And_kw>(""))
+        ASSERT_FALSE(_fe_parser.parse<AND_KW>(""))
             << "end-of-file character finally is understood as the 'and' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<And_kw>(""))
+            << "end-of-file character finally is understood as the 'and' keyword rule?!?";
     }
 
 

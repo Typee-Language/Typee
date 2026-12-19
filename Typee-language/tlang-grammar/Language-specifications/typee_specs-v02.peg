@@ -250,7 +250,7 @@ Abstract_kw         <- ABSTRACT_KW      Spacing+                        ## NEW
 
 All_kw              <- ALL_KW           Spacing+                        ## NEW
 
-And_kw              <- AND_KW           Spacing+                        ## NEW
+And_kw              <- AND_KW           Spacing*                        ## NEW
 
 Array_kw            <- ARRAY_KW         Spacing*                        ## NEW
 
@@ -687,6 +687,7 @@ ReservedWords       <- ABSTRACT_KW
                      / COMPLEX64_KW
                      / COMPLEXS_KW
                      / CONST_KW
+                     / CONTAINERS_KW
                      / CONTINUE_KW
                      / DELETE_KW
                      / ELLIPSIS_KW
@@ -711,7 +712,6 @@ ReservedWords       <- ABSTRACT_KW
                      / FOREVER_KW
                      / FORWARD_KW
                      / FROM_KW
-                     / GENERIC_CONTAINER_KW
                      / HIDDEN_KW
                      / IF_KW
                      / IMPLEMENTS_KW
@@ -751,7 +751,7 @@ ReservedWords       <- ABSTRACT_KW
                      / STATIC_KW
                      / STR_KW
                      / STR16_KW
-                     / STRS8KW
+                     / STRS_KW
                      / SWITCH_KW
                      / TODO_KW
                      / TRUE_KW

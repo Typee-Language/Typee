@@ -392,7 +392,7 @@ namespace tlang_rules
 
     struct All_kw : pegtl::seq<ALL_KW, Spacing1> {};
 
-    struct And_kw : pegtl::seq<AND_KW, Spacing1> {};
+    struct And_kw : pegtl::seq<AND_KW, Spacing0> {};
 
     struct Array_kw : pegtl::seq<ARRAY_KW, Spacing0> {};
 
