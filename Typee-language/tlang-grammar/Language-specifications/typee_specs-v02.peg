@@ -324,7 +324,7 @@ Finally_kw          <- FINALLY_KW       Spacing*                        ## NEW
 
 Float128_kw         <- FLOAT128_KW      Spacing+                        ## NEW
 
-Floar32_kw          <- FLOAT32_KW       Spacing+                        ## NEW
+Float32_kw          <- FLOAT32_KW       Spacing+                        ## NEW
 
 Flaot64_kw          <- FLOAT64_KW       Spacing+                        ## NEW
 

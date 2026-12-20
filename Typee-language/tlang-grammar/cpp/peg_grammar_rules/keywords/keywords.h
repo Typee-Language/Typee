@@ -129,7 +129,7 @@ namespace tlang_rules
 
     struct FLOAT128_KW : pegtl::seq<TAO_PEGTL_KEYWORD("float128"), pegtl::not_at<NameNextChar>> {};
 
-    struct FLOAT32_KW : pegtl::seq<TAO_PEGTL_KEYWORD("float132"), pegtl::not_at<NameNextChar>> {};
+    struct FLOAT32_KW : pegtl::seq<TAO_PEGTL_KEYWORD("float32"), pegtl::not_at<NameNextChar>> {};
 
     struct FLOAT64_KW : pegtl::seq<TAO_PEGTL_KEYWORD("float64"), pegtl::not_at<NameNextChar>> {};
 
