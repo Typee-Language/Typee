@@ -160,7 +160,7 @@ namespace tlang_rules
 
     struct INT16_KW : pegtl::seq<TAO_PEGTL_KEYWORD("int16"), pegtl::not_at<NameNextChar>> {};
 
-    struct INT32_KW : pegtl::seq<TAO_PEGTL_KEYWORD("int128"), pegtl::not_at<NameNextChar>> {};
+    struct INT32_KW : pegtl::seq<TAO_PEGTL_KEYWORD("int32"), pegtl::not_at<NameNextChar>> {};
 
     struct INT64_KW : pegtl::seq<TAO_PEGTL_KEYWORD("int64"), pegtl::not_at<NameNextChar>> {};
 

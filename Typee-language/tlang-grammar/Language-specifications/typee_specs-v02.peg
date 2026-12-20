@@ -326,9 +326,9 @@ Float128_kw         <- FLOAT128_KW      Spacing+                        ## NEW
 
 Float32_kw          <- FLOAT32_KW       Spacing+                        ## NEW
 
-Flaot64_kw          <- FLOAT64_KW       Spacing+                        ## NEW
+Float64_kw          <- FLOAT64_KW       Spacing+                        ## NEW
 
-Flaots_kw           <- FLOATS_KW        Spacing+                        ## NEW
+Floats_kw           <- FLOATS_KW        Spacing+                        ## NEW
 
 For_kw              <- FOR_KW           Spacing*                        ## NEW
 
@@ -360,7 +360,7 @@ Int8_kw             <- INT8_KW           Spacing+                       ## NEW
 
 Ints_kw             <- INTS_KW           Spacing+                       ## NEW
 
-IS_kw               <- IS_KW             Spacing+                       ## NEW
+Is_kw               <- IS_KW             Spacing+                       ## NEW
 
 Lambda_kw           <- LAMBDA_KW         Spacing+                       ## NEW
 
