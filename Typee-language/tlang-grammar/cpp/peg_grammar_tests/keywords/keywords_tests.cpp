@@ -290,7 +290,7 @@ namespace keywords_rules
         ASSERT_FALSE(_fe_parser.parse<Assert_kw>(""))
             << "end-of-file character finally is understood as the 'assert' keyword rule?!?";
     }
-
+    
 
     //=========================================================
     TEST_F(KeywordsFixtureTest, TestAutoRule)
@@ -320,15 +320,95 @@ namespace keywords_rules
                 }
 
             ASSERT_FALSE(_fe_parser.parse<AUTO_KW>(kw + '0'))
-                << std::format("tested word '{}' finally checks the 'break' keyword?!?", kw + '0');
+                << std::format("tested word '{}' finally checks the 'auto' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Auto_kw>(kw + '0'))
-                << std::format("tested word '{}' finally checks the 'break' keyword rule?!?", kw + '0');
+                << std::format("tested word '{}' finally checks the 'auto' keyword rule?!?", kw + '0');
         }
 
         ASSERT_FALSE(_fe_parser.parse<AUTO_KW>(""))
-            << "end-of-file character finally is understood as the 'break' keyword?!?";
+            << "end-of-file character finally is understood as the 'auto' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Auto_kw>(""))
-            << "end-of-file character finally is understood as the 'break' keyword rule?!?";
+            << "end-of-file character finally is understood as the 'auto' keyword rule?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestBigintRule)
+    {
+        const std::vector<std::string> expected_keywords{ "bigint" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<BIGINT_KW>(kw));
+            ASSERT_TRUE(_fe_parser.parse<Bigint_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(kw));
+            ASSERT_TRUE(_fe_parser.parse<Bigint_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(std::string(" ") + kw + " "));
+            ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(std::string("z") + kw + " "));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<BIGINT_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Bigint_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<BIGINT_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Bigint_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<BIGINT_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'Bigint' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'Bigint' keyword rule?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<BIGINT_KW>(""))
+            << "end-of-file character finally is understood as the 'Bigint' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(""))
+            << "end-of-file character finally is understood as the 'Bigint' keyword rule?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestBoolRule)
+    {
+        const std::vector<std::string> expected_keywords{ "bool" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<BOOL_KW>(kw));
+            ASSERT_TRUE(_fe_parser.parse<Bool_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<Bigint_kw>(kw));
+            ASSERT_TRUE(_fe_parser.parse<Bool_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<Bool_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Bool_kw>(std::string(" ") + kw + " "));
+            ASSERT_FALSE(_fe_parser.parse<Bool_kw>(std::string("z") + kw + " "));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<BOOL_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Bool_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<BOOL_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Bool_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<BOOL_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'bool' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Bool_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'bool' keyword rule?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<BOOL_KW>(""))
+            << "end-of-file character finally is understood as the 'bool' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Bool_kw>(""))
+            << "end-of-file character finally is understood as the 'bool' keyword rule?!?";
     }
 
 
@@ -338,22 +418,32 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "break" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<BREAK_KW>(kw));
             ASSERT_TRUE(_fe_parser.parse<Break_kw>(kw));
 
             ASSERT_FALSE(_fe_parser.parse<Break_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Break_kw>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Break_kw>(std::string("z") + kw + " "));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<BREAK_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<Break_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<BREAK_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Break_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<BREAK_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'break' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Break_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'break' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<BREAK_KW>(""))
+            << "end-of-file character finally is understood as the 'break' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Break_kw>(""))
             << "end-of-file character finally is understood as the 'break' keyword?!?";
     }
@@ -365,23 +455,33 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "but" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<BUT_KW>(kw));
             ASSERT_FALSE(_fe_parser.parse<But_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
             ASSERT_TRUE(_fe_parser.parse<But_kw>(kw + ' '));
 
             ASSERT_FALSE(_fe_parser.parse<But_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<But_kw>(std::string(" ") + kw + " "));
             ASSERT_FALSE(_fe_parser.parse<But_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<BUT_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<But_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<BUT_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<But_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<BUT_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'but' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<But_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'but' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<BUT_KW>(""))
+            << "end-of-file character finally is understood as the 'but' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<But_kw>(""))
             << "end-of-file character finally is understood as the 'but' keyword?!?";
     }
