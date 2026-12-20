@@ -493,23 +493,34 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "case" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CASE_KW>(kw));
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
             ASSERT_TRUE(_fe_parser.parse<Case_kw>(kw + ' '));
 
+            ASSERT_FALSE(_fe_parser.parse<CASE_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CASE_KW>(std::string("z") + kw));
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<CASE_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<Case_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CASE_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Case_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<CASE_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'case' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Case_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'case' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<CASE_KW>(""))
+            << "end-of-file character finally is understood as the 'case' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Case_kw>(""))
             << "end-of-file character finally is understood as the 'case' keyword?!?";
     }
@@ -521,9 +532,12 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "cast" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CAST_KW>(kw));
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
             ASSERT_TRUE(_fe_parser.parse<Cast_kw>(kw + ' '));
 
+            ASSERT_FALSE(_fe_parser.parse<CAST_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CAST_KW>(std::string("z") + kw));
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(std::string("z") + kw));
 
@@ -531,15 +545,95 @@ namespace keywords_rules
                 ASSERT_TRUE(_fe_parser.parse<Cast_kw>(kw + c1));
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CAST_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Cast_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<CAST_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'cast' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Cast_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'cast' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<CAST_KW>(""))
+            << "end-of-file character finally is understood as the 'cast' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Cast_kw>(""))
             << "end-of-file character finally is understood as the 'cast' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestCharRule)
+    {
+        const std::vector<std::string> expected_keywords{ "char" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CHAR_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Char_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Char_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<CHAR_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CHAR_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Char_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Char_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<Char_kw>(kw + c1));
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CHAR_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Char_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<CHAR_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'char' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Char_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'char' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<CHAR_KW>(""))
+            << "end-of-file character finally is understood as the 'char' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Char_kw>(""))
+            << "end-of-file character finally is understood as the 'char' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestChar16Rule)
+    {
+        const std::vector<std::string> expected_keywords{ "char16" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CHAR16_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Char16_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Char16_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<CHAR16_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CHAR16_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Char16_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Char16_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces)
+                ASSERT_TRUE(_fe_parser.parse<Char16_kw>(kw + c1));
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CHAR16_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Char16_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<CHAR16_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'char16' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Char16_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'char16' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<CHAR16_KW>(""))
+            << "end-of-file character finally is understood as the 'char16' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Char16_kw>(""))
+            << "end-of-file character finally is understood as the 'char16' keyword?!?";
     }
 
 
@@ -549,25 +643,192 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "class" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CLASS_KW>(kw));
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
             ASSERT_TRUE(_fe_parser.parse<Class_kw>(kw + ' '));
 
+            ASSERT_FALSE(_fe_parser.parse<CLASS_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CLASS_KW>(std::string("z") + kw));
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<CLASS_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<Class_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CLASS_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Class_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<CLASS_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'class' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Class_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'class' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<CLASS_KW>(""))
+            << "end-of-file character finally is understood as the 'class' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Class_kw>(""))
             << "end-of-file character finally is understood as the 'class' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestComplex128Rule)
+    {
+        const std::vector<std::string> expected_keywords{ "complex128" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<COMPLEX128_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex128_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Complex128_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX128_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX128_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex128_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex128_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<COMPLEX128_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Complex128_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<COMPLEX128_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Complex128_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX128_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'complex128' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Complex128_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'complex128' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<COMPLEX128_KW>(""))
+            << "end-of-file character finally is understood as the 'complex128' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Complex128_kw>(""))
+            << "end-of-file character finally is understood as the 'complex128' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestComplex32Rule)
+    {
+        const std::vector<std::string> expected_keywords{ "complex32" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<COMPLEX32_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex32_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Complex32_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX32_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX32_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex32_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex32_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<COMPLEX32_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Complex32_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<COMPLEX32_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Complex32_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX32_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'complex32' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Complex32_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'complex32' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<COMPLEX32_KW>(""))
+            << "end-of-file character finally is understood as the 'complex32' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Complex32_kw>(""))
+            << "end-of-file character finally is understood as the 'complex32' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestComplex64Rule)
+    {
+        const std::vector<std::string> expected_keywords{ "complex64" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<COMPLEX64_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex64_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Complex64_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX64_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX64_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex64_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complex64_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<COMPLEX64_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Complex64_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<COMPLEX64_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Complex64_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEX64_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'complex64' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Complex64_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'complex64' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<COMPLEX64_KW>(""))
+            << "end-of-file character finally is understood as the 'complex64' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Complex64_kw>(""))
+            << "end-of-file character finally is understood as the 'complex64' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestComplexsRule)
+    {
+        const std::vector<std::string> expected_keywords{ "_complex_" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<COMPLEXS_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Complexs_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Complexs_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEXS_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<COMPLEXS_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complexs_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Complexs_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<COMPLEXS_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Complexs_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<COMPLEXS_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Complexs_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<COMPLEXS_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the '_complex_' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Complexs_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the '_complex_' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<COMPLEXS_KW>(""))
+            << "end-of-file character finally is understood as the '_complex_' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Complexs_kw>(""))
+            << "end-of-file character finally is understood as the '_complex_' keyword?!?";
     }
 
 
@@ -577,25 +838,75 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "const" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CONST_KW>(kw));
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
             ASSERT_TRUE(_fe_parser.parse<Const_kw>(kw + ' '));
 
+            ASSERT_FALSE(_fe_parser.parse<CONST_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CONST_KW>(std::string("z") + kw));
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<CONST_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<Const_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CONST_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Const_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<CONST_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'const' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Const_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'const' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<CONST_KW>(""))
+            << "end-of-file character finally is understood as the 'const' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Const_kw>(""))
             << "end-of-file character finally is understood as the 'const' keyword?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(KeywordsFixtureTest, TestContainersRule)
+    {
+        const std::vector<std::string> expected_keywords{ "_container_" };
+
+        for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CONTAINERS_KW>(kw));
+            ASSERT_FALSE(_fe_parser.parse<Containers_kw>(kw));  // Notice: at least one space char is mandatory after this keyword
+            ASSERT_TRUE(_fe_parser.parse<Containers_kw>(kw + ' '));
+
+            ASSERT_FALSE(_fe_parser.parse<CONTAINERS_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CONTAINERS_KW>(std::string("z") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Containers_kw>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<Containers_kw>(std::string("z") + kw));
+
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<CONTAINERS_KW>(kw + c1));
+                ASSERT_TRUE(_fe_parser.parse<Containers_kw>(kw + c1));
+            }
+
+            for (char c1 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CONTAINERS_KW>(kw + c1 + c2));
+                    ASSERT_TRUE(_fe_parser.parse<Containers_kw>(kw + c1 + c2));
+                }
+
+            ASSERT_FALSE(_fe_parser.parse<CONTAINERS_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the '_container_' keyword?!?", kw + '0');
+            ASSERT_FALSE(_fe_parser.parse<Containers_kw>(kw + '0'))
+                << std::format("tested word '{}' finally checks the '_container_' keyword?!?", kw + '0');
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<CONTAINERS_KW>(""))
+            << "end-of-file character finally is understood as the '_container_' keyword?!?";
+        ASSERT_FALSE(_fe_parser.parse<Containers_kw>(""))
+            << "end-of-file character finally is understood as the '_container_' keyword?!?";
     }
 
 
@@ -605,22 +916,33 @@ namespace keywords_rules
         const std::vector<std::string> expected_keywords{ "continue" };
 
         for (const auto& kw : expected_keywords) {
+            ASSERT_TRUE(_fe_parser.parse<CONTINUE_KW>(kw));
             ASSERT_TRUE(_fe_parser.parse<Continue_kw>(kw));
 
+            ASSERT_FALSE(_fe_parser.parse<CONTINUE_KW>(std::string(" ") + kw));
+            ASSERT_FALSE(_fe_parser.parse<CONTINUE_KW>(std::string("z") + kw));
             ASSERT_FALSE(_fe_parser.parse<Continue_kw>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<Continue_kw>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
+            for (char c1 : _spaces) {
+                ASSERT_TRUE(_fe_parser.parse<CONTINUE_KW>(kw + c1));
                 ASSERT_TRUE(_fe_parser.parse<Continue_kw>(kw + c1));
+            }
 
             for (char c1 : _spaces)
-                for (char c2 : _spaces)
+                for (char c2 : _spaces) {
+                    ASSERT_TRUE(_fe_parser.parse<CONTINUE_KW>(kw + c1 + c2));
                     ASSERT_TRUE(_fe_parser.parse<Continue_kw>(kw + c1 + c2));
+                }
 
+            ASSERT_FALSE(_fe_parser.parse<CONTINUE_KW>(kw + '0'))
+                << std::format("tested word '{}' finally checks the 'continue' keyword?!?", kw + '0');
             ASSERT_FALSE(_fe_parser.parse<Continue_kw>(kw + '0'))
                 << std::format("tested word '{}' finally checks the 'continue' keyword?!?", kw + '0');
         }
 
+        ASSERT_FALSE(_fe_parser.parse<CONTINUE_KW>(""))
+            << "end-of-file character finally is understood as the 'continue' keyword?!?";
         ASSERT_FALSE(_fe_parser.parse<Continue_kw>(""))
             << "end-of-file character finally is understood as the 'continue' keyword?!?";
     }
