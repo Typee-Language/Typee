@@ -562,7 +562,7 @@ namespace tlang_rules
 
     struct Switch_kw : pegtl::seq<SWITCH_KW, Spacing0> {};
 
-    struct Todo_kw : pegtl::seq<TODO_KW, Spacing1> {};
+    struct Todo_kw : pegtl::seq<TODO_KW, Spacing0> {};
 
     struct True_kw : pegtl::seq<TRUE_KW, Spacing0> {};
 
