@@ -1011,8 +1011,10 @@ Comment                 <- "//"  (!EndOfLine .)*  Spacing*
 MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
 
 
-TodoComment             <- TODO_KW  '{'  (!(EndMarker / '}'))*  '}'             # ADD
+TodoComment             <- TODO_KW  TodoBlock                                   # ADD
                          / TODO_KW  (!EndOfLine .)*
+
+TodoBlock               <- "{"  (TodoBlock  /  !"{"  .)*  "}"                   # ADD
 
 
 ##DeclarationStatement    <- FORWARD_KW  AccessQualifier  STATIC_KW  ForwardDeclaration  Spacing*
