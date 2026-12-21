@@ -631,7 +631,7 @@ STRS_KW             <- "_str_"              KeyWordEnd              ## MODIFIED
 
 SWITCH_KW           <- "switch"             KeyWordEnd              ## MODIFIED
 
-TODO_KW             <- ("todo", "TODO")     KeyWordEnd              ## MODIFIED
+TODO_KW             <- ("todo" / "TODO")    KeyWordEnd              ## MODIFIED
 
 TRUE_KW             <- ("true" / "True")    KeyWordEnd              ## MODIFIED
 

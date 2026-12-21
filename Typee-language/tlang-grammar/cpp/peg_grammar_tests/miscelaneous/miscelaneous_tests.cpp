@@ -32,6 +32,7 @@ SOFTWARE.
 #include <algorithm>
 #include <cctype>
 #include <format>
+#include <iostream>
 #include <ranges>
 #include <string>
 #include <vector>
@@ -56,6 +57,7 @@ namespace miscelaneous_rules
     protected:
         static std::vector<std::string> _SHORT_RESERVED_WORDS_2;
         static std::vector<std::string> _SHORT_RESERVED_WORDS_3;
+        static std::vector<std::string> _RESERVED_WORDS;
         ty_fe::FEParser _fe_parser{ "" };
 
         std::string _spaces{ " \n\r\t\v\f" };
@@ -72,7 +74,7 @@ namespace miscelaneous_rules
         {}
 
 
-        const bool _is_dotted_name(std::string& str) const noexcept
+        const bool _is_dotted_name(const std::string& str) const noexcept
         {
             if (str.empty())
                 return false;
@@ -99,7 +101,9 @@ namespace miscelaneous_rules
                         ok = *it == '.';
                     if (ok) {
                         ++it;
-                        ok = it != str.end() && (static_cast<bool>(std::isalpha(*it)) || *it == '_');
+                        //ok = it != str.end() && (static_cast<bool>(std::isalpha(*it)) || *it == '_');
+                        const std::string str_{ it, str.end() };
+                        ok = _is_name(str_);
                     }
                 }
             }
@@ -108,13 +112,13 @@ namespace miscelaneous_rules
         }
 
 
-        const bool _is_name(std::string& str) const noexcept
+        const bool _is_name(const std::string& str) const noexcept
         {
             if (str.empty())
                 return false;
             
             // tests for reserved words (not allowed as names)
-            if (_is_reserved_word(str))
+            if (_is_short_reserved_word(str))
                 return false;
 
             // well, only checks the first char of the tested string
@@ -134,13 +138,9 @@ namespace miscelaneous_rules
         }
 
 
-        const bool _is_reserved_word(const std::string& str) const noexcept
+        const bool _is_short_reserved_word(const std::string& str) const noexcept
         {
             if (!std::isalnum(str[2]) && str[2] != '_') {
-                if (str[0] == 'a' && str[1] == 's') {
-                    int DBG{ 0 };
-                }
-
                 for (const std::string rw : _SHORT_RESERVED_WORDS_2) {
                     if (rw[0] == str[0] && rw[1] == str[1])
                         return true;
@@ -154,6 +154,12 @@ namespace miscelaneous_rules
         }
 
 
+        const bool _is_reserved_word(const std::string& str) const noexcept
+        {
+            return std::ranges::find(_RESERVED_WORDS, str) != _RESERVED_WORDS.end();
+        }
+
+
         const bool _is_space(const int c) const noexcept
         {
             return static_cast<bool>(std::isspace(c));
@@ -163,14 +169,130 @@ namespace miscelaneous_rules
 
     
     std::vector<std::string> MiscelaneousFixtureTest::_SHORT_RESERVED_WORDS_2{
-        "as", "if", "in", "is", "me"
+        "as", "if", "in", "is", "me", "or"
     };
 
     std::vector<std::string> MiscelaneousFixtureTest::_SHORT_RESERVED_WORDS_3{
-        "for", "map", "nop", "set", "..."
+        "all", "and", "but", "del", "for", "fwd", "map", "nop", "not", "ret", "set", "str", "try", "..."
     };
 
+    std::vector<std::string> MiscelaneousFixtureTest::_RESERVED_WORDS{
+        "abstract",
+        "all",
+        "and",
+        "array",
+        "as",
+        "assert",
+        "type",
+        "bigint",
+        "bool",
+        "break",
+        "but",
+        "case",
+        "cast",
+        "char",
+        "char16",
+        "class",
+        "complex128",
+        "complex32",
+        "complex64",
+        "_complex_",
+        "const",
+        "_container_",
+        "continue",
+        "del",
+        "else",
+        "elseif",
+        "elsif",
+        "elif",
+        "embed",
+        "ensure",
+        "enum",
+        "except",
+        "exception",
+        "exclude",
+        "exit",
+        "false",
+        "False",
+        "file",
+        "final",
+        "finally",
+        "float128",
+        "float32",
+        "float64",
+        "_float_",
+        "for",
+        "forever",
+        "forward",
+        "fwd",
+        "from",
+        "hidden",
+        "if",
+        "implements",
+        "import",
+        "in",
+        "int128",
+        "int16",
+        "int32",
+        "int64",
+        "int8",
+        "_int_",
+        "is",
+        "lambda",
+        "list",
+        "local",
+        "map",
+        "me",
+        "none",
+        "None",
+        "NONE",
+        "nop",
+        "pass",
+        "not",
+        "_numeric_",
+        "operator",
+        "or",
+        "otherwise",
+        "print",
+        "private",
+        "property",
+        "protected",
+        "public",
+        "raise",
+        "repeat",
+        "require",
+        "return",
+        "ret",
+        "_scalar_",
+        "set",
+        "slice",
+        "static",
+        "str",
+        "str16",
+        "_str_",
+        "switch",
+        "todo",
+        "TODO",
+        "true",
+        "True",
+        "try",
+        "type",
+        "uint128",
+        "uint16",
+        "uint32",
+        "uint64",
+        "uint8",
+        "_uint_",
+        "unnamed",
+        "until",
+        "vector",
+        "volatile",
+        "when",
+        "while",
+        "with"
+    };
 
+    
     //=====   AlphaChar   =====================================
     TEST_F(MiscelaneousFixtureTest, TestAlphaCharRule)
     {
@@ -214,76 +336,48 @@ namespace miscelaneous_rules
 
 
     //=====   DottedName   ====================================
-    // CAUTION: This test takes a while to run succesfully
-    // (about 1 minute in Release mode compilation  on  an
-    //  Intel Core 7 150U,  10 cores, 1,8 MHz, Windows 11,
-    //  16 GB RAM)
     TEST_F(MiscelaneousFixtureTest, TestDottedNameRule)
     {
-        for (const char c0 : _ascii_chars) {
-            std::string test_code(5, c0);
+        const std::string name{ "ident" };
 
-            if (!(static_cast<bool>(std::isalpha(c0)) || c0 == '_')) {
-                // not a name, so not a dotted name either
-                ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
-                    << std::format(
-                            "test code '{}' (0x{:02x}) finally is recognized as a dotted name while it should not",
-                            c0, c0
-                        );
-            }
-            else {
-                for (const char c1 : _ascii_chars) {
-                    test_code[1] = c1;
+        ASSERT_FALSE(_fe_parser.parse<DottedName>(name));
 
-                    if (static_cast<bool>(std::isalnum(c1)) || c1 == '_' || c1 == '.') {
-                        for (const char c2 : _ascii_chars) {
-                            test_code[2] = c2;
+        for (const char c : _ascii_chars) {
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(std::string{ c } + name));
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(std::string{ c } + name + '.'));
+            ASSERT_EQ(_fe_parser.parse<DottedName>(std::string{ c } + name + '.' + name), std::isalpha(c) || c == '_');
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(name + c));
+            ASSERT_EQ(_fe_parser.parse<DottedName>(name + c + '.' + name), std::isalnum(c) || _is_space(c) || c == '_');
+            ASSERT_TRUE(_fe_parser.parse<DottedName>(name + '.' + name + c));
+            ASSERT_EQ(_fe_parser.parse<DottedName>(name + c + name), c == '.');
+        }
 
-                            if (static_cast<bool>(std::isalnum(c2)) || c2 == '_' || c2 == '.') {
-                                for (const char c3 : _ascii_chars) {
-                                    test_code[3] = c3;
+        ASSERT_FALSE(_fe_parser.parse<DottedName>(name));
+        ASSERT_FALSE(_fe_parser.parse<DottedName>(name + '.'));
+        ASSERT_TRUE(_fe_parser.parse<DottedName>(name + '.' + name));
 
-                                    if (static_cast<bool>(std::isalnum(c2)) || c2 == '_' || c2 == '.') {
-                                        for (const char c4 : _ascii_chars) {
-                                            test_code[4] = c4;
+        for (const std::string& reserved : _RESERVED_WORDS) {
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(reserved));
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(reserved + '.'));
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(reserved + '.' + name));
+            ASSERT_FALSE(_fe_parser.parse<DottedName>(name + '.' + reserved));
 
-                                            ASSERT_EQ(
-                                                _fe_parser.parse<DottedName>(test_code),
-                                                _is_dotted_name(test_code)
-                                            ) << std::format("error detected on string code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x})",
-                                                             test_code, test_code[0], test_code[1], test_code[2], test_code[3], test_code[4]);
-                                        }
-                                    }
-                                    else {
-                                        ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
-                                            << std::format(
-                                                    "test code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x}) finally is recognized as a dotted name while it should not",
-                                                    test_code, c0, c1, c2, c3, test_code[4]
-                                                );
-                                    }
-                                }
-                            }
-                            else {
-                            ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
-                                << std::format(
-                                        "test code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x}) finally is recognized as a dotted name while it should not",
-                                        test_code, c0, c1, c2, test_code[3], test_code[4]
-                                    );
-                            }
-                        }
-                    }
-                    else {
-                        ASSERT_FALSE(_fe_parser.parse<DottedName>(test_code))
-                            << std::format(
-                                    "test code '{}' (0x{:02x}{:02x}{:02x}{:02x}{:02x}) finally is recognized as a dotted name while it should not",
-                                    test_code, c0, c1, test_code[2], test_code[3], test_code[4]
-                                );
-                    }
-                }
+            const bool is_int{ reserved.starts_with("int") };
+            for (const char c : _ascii_chars) {
+                const bool is_c_reserved{ _is_reserved_word(c + reserved) };
+
+                ASSERT_EQ(_fe_parser.parse<DottedName>(reserved + c + '.' + name), std::isalnum(c) || c == '_')
+                    << std::format("--> '{}{}'", reserved, c);
+                ASSERT_EQ(_fe_parser.parse<DottedName>(c + reserved + '.' + name), (std::isalpha(c) || c == '_') && !is_c_reserved)
+                    << std::format("--> '{}{}'", c, reserved);
+                ASSERT_EQ(_fe_parser.parse<DottedName>(name + '.' + reserved + c), std::isalnum(c) || c == '_')
+                    << std::format("--> '{}{}'", reserved, c);
+                ASSERT_EQ(_fe_parser.parse<DottedName>(name + '.' + c + reserved), (std::isalpha(c) || c == '_') && !is_c_reserved)
+                    << std::format("--> '{}{}'", c, reserved);
             }
         }
 
-        ASSERT_FALSE(_fe_parser.parse<Identifier>(""))
+        ASSERT_FALSE(_fe_parser.parse<DottedName>(""))
             << "end-of-file character finally is an identifier?!?";
     }
 
@@ -433,7 +527,7 @@ namespace miscelaneous_rules
                     for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         // Notice: when c2 and/or c3 are spaces, the end of the Name rule is automatically tested (i.e. Spacing rule)
                         std::string test_code3{ test_code + c2 + c3 };
-                        if (_is_reserved_word(test_code3))
+                        if (_is_short_reserved_word(test_code3))
                             ASSERT_FALSE(_fe_parser.parse<Name>(test_code3))
                                 << std::format(
                                     "tested code '{}' (0x{:02x}{:02x}{:02x}) should not be recognized as a name",
