@@ -420,7 +420,7 @@ Strs_kw             <- STRS_KW           Spacing+                       ## NEW
 
 Switch_kw           <- SWITCH_KW         Spacing*                       ## NEW
 
-Todo_kw             <- TODO_KW           Spacing+                       ## NEW
+Todo_kw             <- TODO_KW           Spacing*                       ## NEW   ## MODIFIED
 
 True_kw             <- TRUE_KW           Spacing*                       ## NEW
 
@@ -1005,9 +1005,14 @@ AssignmentClause        <- AssignOp  ExprList
 
 
 Comment                 <- "//"  (!EndOfLine .)*  Spacing*
-                         / MultiLinesComment  Spacing*
+                         / MultiLinesComment      Spacing*
+                         / TodoComment            Spacing*                      # ADD
 
 MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
+
+
+TodoComment             <- TODO_KW  '{'  (!(EndMarker / '}'))*  '}'             # ADD
+                         / TODO_KW  (!EndOfLine .)*
 
 
 ##DeclarationStatement    <- FORWARD_KW  AccessQualifier  STATIC_KW  ForwardDeclaration  Spacing*
