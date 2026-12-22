@@ -60,7 +60,7 @@ namespace tlang_rules
 
     struct Identifier : pegtl::seq<  // Notice: the used rule definition here is the most effective one - see grammar specs doc
                             Name,
-                            pegtl::star<pegtl::seq<Spacing0, Dot, Spacing0, Name>>
+                            pegtl::star<pegtl::seq<Spacing0, Dot, Name>>
                         > {};
 
 

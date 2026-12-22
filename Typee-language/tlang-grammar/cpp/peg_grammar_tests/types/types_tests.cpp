@@ -486,31 +486,21 @@ namespace types_rules
     //=========================================================
     TEST_F(TypesFixtureTest, TestTemplateSubDeclRule)
     {
-        const std::vector<std::string> typenames{ "uint32", "int64c.type" };
+        const std::vector<std::string> typenames{ "uint32", "int64c.type_t" };
         const std::vector<std::string> exprs{ "10", "MAX_VAL" };
         const std::vector<std::string> type_identifiers{ "T", "int128plus"};
 
         std::string tested_code;
 
-        /** /
         for (std::string type_name : type_identifiers) {
             tested_code = type_name;
             ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
                 << std::format("'{}' is not validated as a declaration of a template argument.", tested_code);
         }
-        /**/
         ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("0"));
         ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("."));
 
         for (std::string type_name : typenames) {
-            /**/
-            ASSERT_TRUE(_fe_parser.parse<Const_kw>("const "));
-            ASSERT_TRUE(_fe_parser.parse<ScalarType>(type_name) || _fe_parser.parse<Identifier>(type_name))
-                << std::format("'{}' is not validated as a type name (neither scalar nor identifier)?!?", type_name);
-            ASSERT_TRUE(_fe_parser.parse<Spacing1>(" "));
-            ASSERT_TRUE(_fe_parser.parse<Name>("Val"));
-            /**/
-
             tested_code = std::format("const {} Val", type_name);
             ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
