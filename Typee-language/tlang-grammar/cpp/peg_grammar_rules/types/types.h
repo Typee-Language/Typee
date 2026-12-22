@@ -164,11 +164,12 @@ namespace tlang_rules
                                 TAO_PEGTL_KEYWORD("uint16"),
                                 TAO_PEGTL_KEYWORD("uint32"),
                                 TAO_PEGTL_KEYWORD("uint64"),
-                                TAO_PEGTL_KEYWORD("uint128")
+                                TAO_PEGTL_KEYWORD("uint128"),
+                                StringType_KWs
                             > {};
 
     // OK
-    struct ScalarTypeOrIdentifier : pegtl::sor<ScalarType, Identifier> {};
+    struct ScalarTypeOrIdentifier : pegtl::sor<ScalarType_KWs, Identifier> {};
 
 
     struct SetType :    pegtl::seq<

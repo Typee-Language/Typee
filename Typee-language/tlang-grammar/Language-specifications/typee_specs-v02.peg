@@ -1362,10 +1362,10 @@ GenericScalar_KWs           <- COMPLEXS_KW                     ## NEW
 GenericScalarType           <- GenericScalar_KWs  Spacing*     ## MODIFIED, formerly was: GenericScalarType <- GenericScalar_KWs  KeyWordEnd  Spacing*
 
 
-Scalar_KWs                  <- BIGINT_KW                       ## NEW
+ScalarType_KWs              <- BIGINT_KW                       ## NEW
                              / BOOL_KW
-                             / CHAR16_KW
                              / CHAR_KW
+                             / CHAR16_KW
                              / COMPLEX32_KW
                              / COMPLEX64_KW
                              / COMPLEX128_KW
@@ -1385,10 +1385,10 @@ Scalar_KWs                  <- BIGINT_KW                       ## NEW
                              / UINT128_KW
                              / StringType_KWs
 
-ScalarType                  <- Scalar_KWs  Spacing*            ## MODIFIED
+ScalarType                  <- ScalarType_KWs  Spacing*        ## MODIFIED
 
 
-ScalarTypeOrIdentifier      <- ScalarType                      ## NOTE added, was missing in previous version of grammar specs
+ScalarTypeOrIdentifier      <- ScalarType_KWs                  ## NOTE added, was missing in previous version of grammar specs
                              / Identifier
 
 
