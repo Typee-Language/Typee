@@ -46,7 +46,7 @@ namespace tlang_rules
 
 
     //===========================================================================
-    struct Expression : pegtl::sor<  // NOTICE: TEMPORARY DEFINITION
+    struct Expression : pegtl::sor<  // CAUTION: TEMPORARY (FAULTY) DEFINITION
                             Identifier,
                             pegtl::plus<pegtl::ranges<'0', '9'>>,
                             pegtl::seq<

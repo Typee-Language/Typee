@@ -531,26 +531,25 @@ namespace types_rules
             tested_code = std::format("const {} .Val", type_name);
             ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
                 << std::format("'{}' finally is validated as a const declaration of a template argument?!?", tested_code);
+
+            for (const auto& expr : exprs) {
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val = {}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val= {}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val ={}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val={}", type_name, expr)));
+
+                // Notice: next code text is faulty but has not to be detected as such with this grammar rule
+                //         --> it will be on the next checked rule during syntax checking
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val {} ", type_name, expr)));
+            }
+
+            // Notice: next code texts are faulty but have not to be detected as such with this grammar rule
+            //         --> they will be on the next checked rule during syntax checking
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val = ", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val= ", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val =", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val=", type_name)));
         }
-        /** /
-    struct TemplateSubDecl : pegtl::sor<
-                                pegtl::seq<
-                                    Const_kw,
-                                    ScalarTypeOrIdentifier,
-                                    Spacing1,
-                                    Name,
-                                    pegtl::opt<
-                                        pegtl::seq<
-                                            Spacing0,
-                                            pegtl::one< '=' >,
-                                            Spacing0,
-                                            Expression
-                                        >
-                                    >
-                                >,
-                                Name
-                            > {};
-        /**/
     }
 
 
