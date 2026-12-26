@@ -809,7 +809,19 @@ Spacing                 <- ' '
                          / '\r'                               ## NOTE 0x0d
                          / '\v'                               ## NOTE 0x0b
                          / '\f'                               ## NOTE 0x0c
+                         / Comment                            ## ADD
 
+
+Comment                 <- "//"  (!EndOfLine .)*  Spacing*
+                         / MultiLinesComment      Spacing*
+                         / TodoComment            Spacing*                      # ADD
+
+MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
+
+TodoComment             <- TODO_KW  TodoBlock                                   # ADD
+                         / TODO_KW  (!EndOfLine .)*
+
+TodoBlock               <- "{"  (TodoBlock  /  !"{"  .)*  "}"                   # ADD
 
 
 #####   OPERATORS   ##################################################
@@ -966,7 +978,6 @@ StatementsList          <- (Spacing*  Statement*)*
 
 SimpleStatement         <- AccessProtectionStatement
                          / AssertStatement           SimpleStatementEnd
-                         / Comment
                          / DeclarationStatement      SimpleStatementEnd     ## NOTE may not be allowed everywhere
                          / DeleteStatement           SimpleStatementEnd
                          / Identifier  Spacing*  FunctionCall  SimpleStatementEnd                     ## NOTE replaced 'DottedName' with new rule 'Identifier'
@@ -1002,19 +1013,6 @@ AssertStatement         <- ASSERT_KW  Condition  (',' String)?  Spacing*
 
 
 AssignmentClause        <- AssignOp  ExprList
-
-
-Comment                 <- "//"  (!EndOfLine .)*  Spacing*
-                         / MultiLinesComment      Spacing*
-                         / TodoComment            Spacing*                      # ADD
-
-MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
-
-
-TodoComment             <- TODO_KW  TodoBlock                                   # ADD
-                         / TODO_KW  (!EndOfLine .)*
-
-TodoBlock               <- "{"  (TodoBlock  /  !"{"  .)*  "}"                   # ADD
 
 
 ##DeclarationStatement    <- FORWARD_KW  AccessQualifier  STATIC_KW  ForwardDeclaration  Spacing*
