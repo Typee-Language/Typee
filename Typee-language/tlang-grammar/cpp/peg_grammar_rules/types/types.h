@@ -210,6 +210,21 @@ namespace tlang_rules
                             > {};
 
 
+    struct TemplateConstValSubDecl : pegtl::seq<
+                                        Const_kw,
+                                        ScalarTypeOrIdentifier,
+                                        Spacing1,
+                                        Name,
+                                        pegtl::opt<
+                                            pegtl::seq<
+                                                Spacing0,
+                                                pegtl::one< '=' >,
+                                                Spacing0,
+                                                Expression
+                                            >
+                                        >
+                                    > {};
+
     struct TemplateDecl :   pegtl::seq<
                                 Spacing0,
                                 TemplateSubDecl,
@@ -231,22 +246,26 @@ namespace tlang_rules
 
 
     struct TemplateSubDecl : pegtl::sor<
-                                pegtl::seq<
-                                    Const_kw,
-                                    ScalarTypeOrIdentifier,
-                                    Spacing1,
-                                    Name,
-                                    pegtl::opt<
-                                        pegtl::seq<
-                                            Spacing0,
-                                            pegtl::one< '=' >,
-                                            Spacing0,
-                                            Expression
+                                 TemplateConstValSubDecl,
+                                 TemplateTypenameSubDecl
+                             > {};
+    
+
+    struct TemplateTypenameSubDecl : pegtl::seq<
+                                        Name,
+                                        pegtl::opt<
+                                            pegtl::seq<
+                                                Spacing0,
+                                                pegtl::one< '=' >,
+                                                Spacing0,
+                                                pegtl::sor<
+                                                    SimpleType,
+                                                    TemplatedType,
+                                                    Identifier
+                                                >
+                                            >
                                         >
-                                    >
-                                >,
-                                Name
-                            > {};
+                                     > {};
 
 
     struct Type   : pegtl::seq<

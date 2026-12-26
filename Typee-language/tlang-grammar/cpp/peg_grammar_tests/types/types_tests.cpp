@@ -484,7 +484,7 @@ namespace types_rules
 
 
     //=========================================================
-    TEST_F(TypesFixtureTest, TestTemplateSubDeclRule)
+    TEST_F(TypesFixtureTest, TestTemplateConstValSubDeclRule)
     {
         const std::vector<std::string> typenames{ "uint32", "int64c.type_t" };
         const std::vector<std::string> exprs{ "10", "MAX_VAL" };
@@ -492,51 +492,50 @@ namespace types_rules
 
         std::string tested_code;
 
-        for (std::string type_name : type_identifiers) {
-            tested_code = type_name;
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
-                << std::format("'{}' is not validated as a declaration of a template argument.", tested_code);
+        for (std::string type_ident : type_identifiers) {
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(type_ident))
+                << std::format("'{}' is finally validated as a const declaration of a template argument?!?", type_ident);
         }
-        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("0"));
-        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("."));
+        ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>("0"));
+        ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>("."));
 
         for (std::string type_name : typenames) {
             tested_code = std::format("const {} Val", type_name);
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+            ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))
                 << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
 
             tested_code = std::format("const . {} Val", type_name);
-            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is considered a name here
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))  // Notice: 'const' is considered a name here
                 << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
 
             tested_code = std::format("const {}, Val", type_name);
-            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is finally considered a name here
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))  // Notice: 'const' is finally considered a name here
                 << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
 
             tested_code = std::format("const{} Val", type_name);
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
-                << std::format("'{}' is not validated as a typename declaration of a template argument?!?", tested_code);
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))
+                << std::format("'{}' is finally validated as a const typename declaration of a template argument?!?", tested_code);
 
             tested_code = std::format("const{}Val", type_name);
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
-                << std::format("'{}' is not validated as a const declaration of a template argument?!?", tested_code);
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))
+                << std::format("'{}' is finally as a const declaration of a template argument?!?", tested_code);
 
             tested_code = std::format("const {}Val", type_name);  // Notice: 'const' is finally considered a name here
-            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))
                 << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
 
             tested_code = std::format("const {}.Val", type_name);
-            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))  // Notice: 'const' is finally considered a name here
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))  // Notice: 'const' is finally considered a name here
                 << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
             tested_code = std::format("const {} .Val", type_name);
-            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+            ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(tested_code))
                 << std::format("'{}' finally is validated as a const declaration of a template argument?!?", tested_code);
 
             for (const auto& expr : exprs) {
-                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val = {}", type_name, expr)));
-                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val= {}", type_name, expr)));
-                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val ={}", type_name, expr)));
-                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val={}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val = {}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val= {}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val ={}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val={}", type_name, expr)));
 
                 // Notice: next code text is faulty but has not to be detected as such with this grammar rule
                 //         --> it will be on the next checked rule during syntax checking
@@ -545,10 +544,10 @@ namespace types_rules
 
             // Notice: next code texts are faulty but have not to be detected as such with this grammar rule
             //         --> they will be on the next checked rule during syntax checking
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val = ", type_name)));
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val= ", type_name)));
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val =", type_name)));
-            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val=", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val = ", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val= ", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val =", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateConstValSubDecl>(std::format("const {} Val=", type_name)));
         }
     }
 

@@ -189,9 +189,11 @@ namespace tlang_rules
     struct SimpleType;
     struct StringType;
     struct StringType_KWs;
+    struct TemplateConstValSubDecl;
     struct TemplateDecl;
     struct TemplatedType;
     struct TemplateSubDecl;
+    struct TemplateTypenameSubDecl;
     struct Type;
     struct TypeCasting;
     struct TypesAndConstsList;

@@ -1312,7 +1312,7 @@ Type                        <- NONE_KW  Spacing*
 SimpleType                  <-  AutoType
                              / '('  Spacing*  TypesList  Spacing*  ')'
                              / ContainerType
-                             / ENUM_KW
+                             / ENUM_KW                                          ## NOTE is this ok? Shouldn't we require an enum identifier after the ENUM_KW keyword, or even remove this line?
                              / FileType
                              / ScalarType  FixedDimensions?
                            
@@ -1322,12 +1322,16 @@ NotConstType                <- TemplatedType
                              / NONE_KW
 
 
-TemplatedType               <- Identifier  TemplateDecl  FixedDimensions?        ## NOTE modified
+TemplatedType               <- Identifier  TemplateDecl  FixedDimensions?       ## MOD
 
 TemplateDecl                <- '<'  Spacing*  TemplateSubDecl  (Spacing*  ','  Spacing*  TemplateSubDecl)*  Spacing*  '>'
 
-TemplateSubDecl             <- CONST_KW  ScalarTypeOrIdentifier  Spacing+  Name  (Spacing*  '='  Spacing*  Expression)?
-                             / Name
+TemplateSubDecl             <- TemplateConstValSubDecl                          ## MOD
+                             / TemplateTypenameSubDecl
+
+TemplateConstValSubDecl     <- CONST_KW  ScalarTypeOrIdentifier  Spacing+  Name  (Spacing*  '='  Spacing*  Expression)?
+
+TemplateTypenameSubDecl     <- Name  (Spacing*  '='  Spacing*  (SimpleType / TemplatedType / Identifier))?  ## MOD
 
 
 AutoType                    <- AUTO_KW  IN_KW  Spacing*  '('  Spacing*  TypesList  Spacing*  ')'
@@ -1337,7 +1341,7 @@ ContainerType               <- ArrayType
                              / ListType
                              / MapType
                              / SetType
-                             / VectorType                      ## NOTE may be suppressed, still to be decided
+                             / VectorType                                       ## NOTE may be suppressed, still to be decided
 
 
 FileType                    <-  FILE_KW  ContainedType
