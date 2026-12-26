@@ -782,20 +782,20 @@ AlphaNumChar            <- [0-9A-Za-z]
 
 
 EndOfLine               <- "\r\n"
-                         / '\n'                               ## NOTE 0x0a
-                         / '\r'                               ## NOTE 0x0d
+                         / '\n'                                 ## NOTE 0x0a
+                         / '\r'                                 ## NOTE 0x0d
 
 
-DottedName              <- Name  (Spacing*  '.'  Name)+       ## NOTE new definition
+DottedName              <- Name  (Spacing*  '.'  Name)+         ## NOTE new definition
 
 
-Identifier              <- DottedName                         ## NOTE new definition, former one is now named 'Name'
-                         / Name                               ## NOTE another possible definition is <- Name ('.' Spacing* Name)*
+Identifier              <- DottedName                           ## NOTE new definition, former one is now named 'Name'
+                         / Name                                 ## NOTE another possible definition is <- Name ('.' Spacing* Name)*
 
 
-NameFirstChar           <- AlphaChar / '_'                    ## NOTE new
+NameFirstChar           <- AlphaChar / '_'                      ## NOTE new
 
-NameThenChar            <- AlphaNumChar / '_'                 ## NOTE new
+NameThenChar            <- AlphaNumChar / '_'                   ## NOTE new
 
 Name                    <- !ReservedWord  NameFirstChar  NameThenChar*  ## NOTE new, renaming former 'Identifier' - NOTICE: names MUST BE different from keywords and builtin types
 
@@ -805,23 +805,25 @@ SemiColon               <- ';'
 
 Spacing                 <- ' '
                          / '\t'
-                         / '\n'                               ## NOTE 0x0a
-                         / '\r'                               ## NOTE 0x0d
-                         / '\v'                               ## NOTE 0x0b
-                         / '\f'                               ## NOTE 0x0c
-                         / Comment                            ## ADD
+                         / '\n'                                 ## NOTE 0x0a
+                         / '\r'                                 ## NOTE 0x0d
+                         / '\v'                                 ## NOTE 0x0b
+                         / '\f'                                 ## NOTE 0x0c
+                         / Comment                              ## ADD
 
 
-Comment                 <- "//"  (!EndOfLine .)*  Spacing*
-                         / MultiLinesComment      Spacing*
-                         / TodoComment            Spacing*                      # ADD
+Comment                 <- EndOfLineComment   Spacing*          ## MOD
+                         / MultiLinesComment  Spacing*
+                         / TodoComment        Spacing*          ## ADD
+
+EndOfLineComment        <- "//"  (!EndOfLine .)*
 
 MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
 
-TodoComment             <- TODO_KW  TodoBlock                                   # ADD
-                         / TODO_KW  (!EndOfLine .)*
+TodoComment             <- Todo_kw  TodoBlock                   ## ADD
+                         / Todo_kw  (!EndOfLine .)*
 
-TodoBlock               <- "{"  (TodoBlock  /  !"{"  .)*  "}"                   # ADD
+TodoBlock               <- "{"  (TodoBlock  /  !"{"  .)*  "}"   ## ADD
 
 
 #####   OPERATORS   ##################################################

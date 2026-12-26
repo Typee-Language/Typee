@@ -150,10 +150,13 @@ namespace tlang_rules
     //======   Miscelaneous Rules   =========================================
     struct AlphaChar;
     struct AlphaNumChar;
+    struct Comment;
     struct Dot;
     struct DottedName;
     struct EndOfLine;
+    struct EndOfLineComment;
     struct Identifier;
+    struct MultiLinesComment;
     struct Name;
     struct NameFirstChar;
     struct NameNextChar;
@@ -161,6 +164,8 @@ namespace tlang_rules
     struct Spacing;
     struct Spacing0;
     struct Spacing1;
+    struct TodoBlock;
+    struct TodoComment;
     struct Underscore;
 
 

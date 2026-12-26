@@ -46,6 +46,13 @@ namespace tlang_rules
     struct AlphaNumChar : pegtl::ranges<'a', 'z', '0', '9', 'A', 'Z'> {};
 
 
+    struct Comment : pegtl::sor<
+                        EndOfLineComment,
+                        MultiLinesComment,
+                        TodoComment
+                    > {};
+
+
     struct Dot : pegtl::one<'.'> {};
 
 
@@ -56,6 +63,17 @@ namespace tlang_rules
 
 
     struct EndOfLine : pegtl::cr_lf_crlf {};
+
+
+    struct EndOfLineComment :   pegtl::seq<
+                                    TAO_PEGTL_STRING("//"),
+                                    pegtl::star<
+                                        pegtl::seq<
+                                            pegtl::not_at<EndOfLine>,
+                                            pegtl::any
+                                        >
+                                    >
+                                > {};
 
 
     struct Identifier : pegtl::seq<  // Notice: the used rule definition here is the most effective one - see grammar specs doc
@@ -80,6 +98,21 @@ namespace tlang_rules
     /**/
 
 
+    struct MultiLinesComment :  pegtl::seq<
+                                    TAO_PEGTL_STRING("/*"),
+                                    pegtl::star<
+                                        pegtl::sor<
+                                            MultiLinesComment,
+                                            pegtl::seq<
+                                                pegtl::not_at<TAO_PEGTL_STRING("*/")>,
+                                                pegtl::any
+                                            >
+                                        >
+                                    >,
+                                    TAO_PEGTL_STRING("*/")
+                                > {};
+
+
     struct NameFirstChar : pegtl::sor<AlphaChar, pegtl::one<'_'>> {};
 
 
@@ -89,13 +122,43 @@ namespace tlang_rules
     struct SemiColon : pegtl::one<';'> {};
 
 
-    struct Spacing : pegtl::space {};
+    struct Spacing : pegtl::sor<
+                        pegtl::space,
+                        Comment
+                     > {};
 
 
     struct Spacing0 : pegtl::star<Spacing> {};
 
 
     struct Spacing1 : pegtl::plus<Spacing> {};
+
+
+    struct TodoBlock :  pegtl::seq<
+                            pegtl::one< '{' >,
+                            pegtl::star<
+                                pegtl::sor<
+                                    TodoBlock,
+                                    pegtl::seq<
+                                        pegtl::not_at<pegtl::one< '{' >>,
+                                        pegtl::any
+                                    >
+                                >
+                            >,
+                            pegtl::one< '}' >
+                        > {};
+
+
+    struct TodoComment : pegtl::seq<
+                            Todo_kw,
+                            pegtl::sor<
+                                TodoBlock,
+                                pegtl::seq<
+                                    pegtl::not_at<EndOfLine>,
+                                    pegtl::any
+                                >
+                            >
+                        > {};
 
 
     struct Underscore : pegtl::one<'_'> {};
