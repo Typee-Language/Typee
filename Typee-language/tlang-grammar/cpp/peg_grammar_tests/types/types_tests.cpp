@@ -486,9 +486,9 @@ namespace types_rules
     //=========================================================
     TEST_F(TypesFixtureTest, TestTemplateConstValSubDeclRule)
     {
-        const std::vector<std::string> typenames{ "uint32", "int64c.type_t" };
-        const std::vector<std::string> exprs{ "10", "MAX_VAL" };
-        const std::vector<std::string> type_identifiers{ "T", "int128plus"};
+        const std::vector<std::string> exprs           { "10"    , "MAX_VAL"       };
+        const std::vector<std::string> type_identifiers{ "T"     , "int128plus"    };
+        const std::vector<std::string> typenames       { "uint32", "int64c.type_t" };
 
         std::string tested_code;
 
@@ -552,6 +552,138 @@ namespace types_rules
 
         ASSERT_FALSE(_fe_parser.parse<TemplateConstValSubDecl>(""))
             << "end-of-file character finally is understood as the declaration of a const value template argument?!?";
+    }
+
+
+    //=========================================================
+    TEST_F(TypesFixtureTest, TestTemplateSubDeclRule)
+    {
+        const std::vector<std::string> exprs            { "10"           , "MAX_VAL"              };
+        const std::vector<std::string> simple_types     { "complex64"    , "bigint"               };
+        const std::vector<std::string> templated_types  { "array<uint16>", "map<K=uint32, V=str>" };
+        const std::vector<std::string> type_identifiers { "T"            , "int128plus"           };
+        const std::vector<std::string> typenames        { "uint32"       , "int64c.type_t"        };
+
+        std::string tested_code;
+
+        for (std::string type_ident : type_identifiers) {
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(type_ident))
+                << std::format("'{}' is not validated as a template argument?!?", type_ident);
+        }
+        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("0"));
+        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>("."));
+
+        for (std::string type_name : typenames) {
+            tested_code = std::format("const {} Val", type_name);
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is not validated as a const declaration of a template argument.", tested_code);
+
+            tested_code = std::format("const . {} Val", type_name);
+            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
+
+            tested_code = std::format("const {}, Val", type_name);
+            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
+
+            tested_code = std::format("const{} Val", type_name);  // Notice: will later fail on "Val"
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is finally validated as a const typename declaration of a template argument?!?", tested_code);
+
+            tested_code = std::format("const{}Val", type_name);  // Notice: considered as a valid template typename, might later fail during parsing
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is finally as a const declaration of a template argument?!?", tested_code);
+
+            tested_code = std::format("const {}Val", type_name);
+            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
+
+            tested_code = std::format("const {}.Val", type_name);
+            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' is finally validated as a const declaration of a template argument?!?", tested_code);
+            tested_code = std::format("const {} .Val", type_name);
+            ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(tested_code))
+                << std::format("'{}' finally is validated as a const declaration of a template argument?!?", tested_code);
+
+            for (const auto& expr : exprs) {
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val = {}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val= {}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val ={}", type_name, expr)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val={}", type_name, expr)));
+
+                // Notice: next code text is faulty but has not to be detected as such with this grammar rule
+                //         --> it will be on the next checked rule during syntax checking
+                ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val {} ", type_name, expr)));
+            }
+
+            // Notice: next code texts are faulty but have not to be detected as such with this grammar rule
+            //         --> they will be on the next checked rule during syntax checking
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val = ", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val= ", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val =", type_name)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateSubDecl>(std::format("const {} Val=", type_name)));
+        }
+
+        for (const std::string& type_ident : type_identifiers) {
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident))
+                << std::format("'{}' is not validated as a typename declaration of a template argument?!?", type_ident);
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<TemplateTypenameSubDecl>("0"));
+        ASSERT_FALSE(_fe_parser.parse<TemplateTypenameSubDecl>("."));
+        ASSERT_FALSE(_fe_parser.parse<TemplateTypenameSubDecl>("const"));
+
+        for (const std::string& type_name : typenames) {
+            ASSERT_EQ(
+                _fe_parser.parse<TemplateTypenameSubDecl>(type_name),
+                type_name == "int64c.type_t"  // Notice: this is a faulty text, but the error will be later detected on the unconsumed dot
+            )
+                << std::format("'{}' is finally validated as a typename declaration of a template argument?!?", type_name);
+        }
+
+        for (const std::string& type_ident : type_identifiers) {
+            ASSERT_FALSE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("\n{}", type_ident)));
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident));
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident) + '.');    // Notice: faulty on the dot, later detected
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident) + ' ');
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident) + " =");   // Notice: faulty on '=', later detected
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident) + "=");    // Notice: faulty on the dot, later detected
+            ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(type_ident) + "=\t");  // Notice: faulty on the dot, later detected
+
+            for (const std::string& simple_typename : simple_types) {
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{} = {}", type_ident, simple_typename)))
+                    << std::format("'{} = {}' is not validated as a normal typename template argument", type_ident, simple_typename);
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}= {}", type_ident, simple_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{} ={}", type_ident, simple_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}={}", type_ident, simple_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}=//\n{}", type_ident, simple_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}=/{}", type_ident, simple_typename))); // Notice: will be later detected faulty on the slash
+            }
+
+            for (const std::string& templ_typename : templated_types) {
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{} = {}", type_ident, templ_typename)))
+                    << std::format("'{} = {}' is not validated as a normal typename template argument", type_ident, templ_typename);
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}= {}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{} ={}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}=//\n{}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}=;{}", type_ident, templ_typename))); // Notice: will be later detected faulty on the 'slash';'
+            }
+
+            for (const std::string& templ_typename : typenames) {
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{} = {}", type_ident, templ_typename)))
+                    << std::format("'{} = {}' is not validated as a normal typename template argument", type_ident, templ_typename);
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}= {}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{} ={}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}={}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}=/*\n*/{}", type_ident, templ_typename)));
+                ASSERT_TRUE(_fe_parser.parse<TemplateTypenameSubDecl>(std::format("{}=.{}", type_ident, templ_typename))); // Notice: will be later detected faulty on the 'slash'.'
+            }
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<TemplateTypenameSubDecl>(""))
+            << "end-of-file character finally is understood as the declaration of a typename template argument?!?";
+        ASSERT_FALSE(_fe_parser.parse<TemplateSubDecl>(""))
+            << "end-of-file character finally is understood as the declaration of a template argument?!?";
     }
 
 
@@ -624,25 +756,6 @@ namespace types_rules
 
         ASSERT_FALSE(_fe_parser.parse<TemplateTypenameSubDecl>(""))
             << "end-of-file character finally is understood as the declaration of a typename template argument?!?";
-
-        /** /
-    //TemplateTypenameSubDecl     <- Name  (Spacing*  '='  Spacing*  (SimpleType / TemplatedType / Identifier))?  ## MOD
-    struct TemplateTypenameSubDecl : pegtl::seq<
-                                        Name,
-                                        pegtl::opt<
-                                            pegtl::seq<
-                                                Spacing0,
-                                                pegtl::one< '=' >,
-                                                Spacing0,
-                                                pegtl::sor<
-                                                    SimpleType,
-                                                    TemplatedType,
-                                                    Identifier
-                                                >
-                                            >
-                                        >
-                                     > {};
-        /**/
     }
 
 
