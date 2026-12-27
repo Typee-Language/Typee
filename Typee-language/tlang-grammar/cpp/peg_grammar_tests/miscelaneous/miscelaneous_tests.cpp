@@ -321,6 +321,16 @@ namespace miscelaneous_rules
     }
 
 
+    //=====   Comment   =======================================
+    /** /
+    struct Comment : pegtl::sor<
+                        EndOfLineComment,
+                        MultiLinesComment,
+                        TodoComment
+                    > {};
+
+    /**/
+
     //=====   Dot   ===========================================
     TEST_F(MiscelaneousFixtureTest, TestDotRule)
     {
@@ -692,11 +702,13 @@ namespace miscelaneous_rules
                 for (const char c2 : MiscelaneousFixtureTest::_ascii_chars) {
                     for (const char c3 : MiscelaneousFixtureTest::_ascii_chars) {
                         std::string test_code3{ test_code + c2 + c3 };
-                        ASSERT_FALSE(_fe_parser.parse<Spacing1>(test_code3))
-                            << std::format(
+                        ASSERT_EQ(
+                            _fe_parser.parse<Spacing1>(test_code3),
+                            test_code3[0] == '/' && test_code3[1] == '/'  // This is an EnodOfLineComment, which is a spacing
+                        ) << std::format(
                                 "tested code '{}' (0x{:02x}{:02x}{:02x}) finally is a multiple spacing char",
                                 test_code3, c1, c2, c3
-                               );
+                             );
                     }
                 }
             }
