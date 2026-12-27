@@ -669,6 +669,16 @@ namespace miscelaneous_rules
             }
         }
 
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*...*/"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/**/"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*\n\r*/"));
+        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/*...*"));
+        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/*/"));
+        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/*\n\r* /"));
+        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/ *...*/"));
+        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/b*/"));
+        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/\t*\n\r*/"));
+
         ASSERT_TRUE(_fe_parser.parse<Spacing0>(""))  // Notice: this is ALWAYS true
             << "end-of-file character finally is an optional spacing char";
     }
