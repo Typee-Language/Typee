@@ -62,7 +62,7 @@ namespace keywords_rules
     };
 
 
-    //=========================================================
+    //=====   Abstract   ======================================
     TEST_F(KeywordsFixtureTest, TestAbstractRules)
     {
         const std::vector<std::string> expected_keywords{ "abstract" };
@@ -101,7 +101,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   All   ===========================================
     TEST_F(KeywordsFixtureTest, TestAllRule)
     {
         const std::vector<std::string> expected_keywords{ "all" };
@@ -140,7 +140,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   And   ===========================================
     TEST_F(KeywordsFixtureTest, TestAndRule)
     {
         const std::vector<std::string> expected_keywords{ "and" };
@@ -178,7 +178,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Array   =========================================
     TEST_F(KeywordsFixtureTest, TestArrayRule)
     {
         const std::vector<std::string> expected_keywords{ "array" };
@@ -214,7 +214,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====  As   =============================================
     TEST_F(KeywordsFixtureTest, TestAsRule)
     {
         const std::vector<std::string> expected_keywords{ "as" };
@@ -253,7 +253,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //======   Assert   =======================================
     TEST_F(KeywordsFixtureTest, TestAssertRule)
     {
         const std::vector<std::string> expected_keywords{ "assert" };
@@ -292,7 +292,7 @@ namespace keywords_rules
     }
     
 
-    //=========================================================
+    //=====   Auto   ==========================================
     TEST_F(KeywordsFixtureTest, TestAutoRule)
     {
         const std::vector<std::string> expected_keywords{ "?", "type" };
@@ -332,7 +332,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //======   Bigint   =======================================
     TEST_F(KeywordsFixtureTest, TestBigintRule)
     {
         const std::vector<std::string> expected_keywords{ "bigint" };
@@ -372,7 +372,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Bool   ==========================================
     TEST_F(KeywordsFixtureTest, TestBoolRule)
     {
         const std::vector<std::string> expected_keywords{ "bool" };
@@ -412,7 +412,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //======   Break   ========================================
     TEST_F(KeywordsFixtureTest, TestBreakRule)
     {
         const std::vector<std::string> expected_keywords{ "break" };
@@ -449,7 +449,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   But   ===========================================
     TEST_F(KeywordsFixtureTest, TestButRule)
     {
         const std::vector<std::string> expected_keywords{ "but" };
@@ -487,7 +487,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Case   ==========================================
     TEST_F(KeywordsFixtureTest, TestCaseRule)
     {
         const std::vector<std::string> expected_keywords{ "case" };
@@ -526,7 +526,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Cast   ==========================================
     TEST_F(KeywordsFixtureTest, TestCastRule)
     {
         const std::vector<std::string> expected_keywords{ "cast" };
@@ -563,7 +563,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Char   ==========================================
     TEST_F(KeywordsFixtureTest, TestCharRule)
     {
         const std::vector<std::string> expected_keywords{ "char" };
@@ -600,7 +600,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Char16   ========================================
     TEST_F(KeywordsFixtureTest, TestChar16Rule)
     {
         const std::vector<std::string> expected_keywords{ "char16" };
@@ -637,7 +637,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Class   =========================================
     TEST_F(KeywordsFixtureTest, TestClassRule)
     {
         const std::vector<std::string> expected_keywords{ "class" };
@@ -676,7 +676,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Complex128   ====================================
     TEST_F(KeywordsFixtureTest, TestComplex128Rule)
     {
         const std::vector<std::string> expected_keywords{ "complex128" };
@@ -715,7 +715,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Complex32   =====================================
     TEST_F(KeywordsFixtureTest, TestComplex32Rule)
     {
         const std::vector<std::string> expected_keywords{ "complex32" };
@@ -754,7 +754,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Complex64   =====================================
     TEST_F(KeywordsFixtureTest, TestComplex64Rule)
     {
         const std::vector<std::string> expected_keywords{ "complex64" };
@@ -793,7 +793,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //======   Complexs   =====================================
     TEST_F(KeywordsFixtureTest, TestComplexsRule)
     {
         const std::vector<std::string> expected_keywords{ "_complex_" };
@@ -832,7 +832,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Const   =========================================
     TEST_F(KeywordsFixtureTest, TestConstRule)
     {
         const std::vector<std::string> expected_keywords{ "const" };
@@ -871,7 +871,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Containers   ====================================
     TEST_F(KeywordsFixtureTest, TestContainersRule)
     {
         const std::vector<std::string> expected_keywords{ "_container_" };
@@ -910,7 +910,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Continue   ======================================
     TEST_F(KeywordsFixtureTest, TestContinueRule)
     {
         const std::vector<std::string> expected_keywords{ "continue" };
@@ -948,7 +948,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Delete   ========================================
     TEST_F(KeywordsFixtureTest, TestDeleteRule)
     {
         const std::vector<std::string> expected_keywords{ "del" };
@@ -987,7 +987,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Ellipsis   ======================================
     TEST_F(KeywordsFixtureTest, TestEllipsisRule)
     {
         const std::vector<std::string> expected_keywords{ "..." };
@@ -1025,7 +1025,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Else   ==========================================
     TEST_F(KeywordsFixtureTest, TestElseRule)
     {
         const std::vector<std::string> expected_keywords{ "else" };
@@ -1063,7 +1063,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Elseif   ========================================
     TEST_F(KeywordsFixtureTest, TestElseifRule)
     {
         const std::vector<std::string> expected_keywords{ "elseif", "elsif", "elif" };
@@ -1101,7 +1101,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Embed   =========================================
     TEST_F(KeywordsFixtureTest, TestEmbedRule)
     {
         const std::vector<std::string> expected_keywords{ "embed" };
@@ -1140,7 +1140,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Ensure   ========================================
     TEST_F(KeywordsFixtureTest, TestEnsureRule)
     {
         const std::vector<std::string> expected_keywords{ "ensure" };
@@ -1179,7 +1179,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Enum   ==========================================
     TEST_F(KeywordsFixtureTest, TestEnumRule)
     {
         const std::vector<std::string> expected_keywords{ "enum" };
@@ -1217,7 +1217,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Except   ========================================
     TEST_F(KeywordsFixtureTest, TestExceptRule)
     {
         const std::vector<std::string> expected_keywords{ "except" };
@@ -1255,7 +1255,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Exception   =====================================
     TEST_F(KeywordsFixtureTest, TestExceptionRule)
     {
         const std::vector<std::string> expected_keywords{ "exception" };
@@ -1293,7 +1293,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Exclude   =======================================
     TEST_F(KeywordsFixtureTest, TestExcludeRule)
     {
         const std::vector<std::string> expected_keywords{ "exclude" };
@@ -1332,7 +1332,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Exit   ==========================================
     TEST_F(KeywordsFixtureTest, TestExitRule)
     {
         const std::vector<std::string> expected_keywords{ "exit" };
@@ -1370,7 +1370,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   False   =========================================
     TEST_F(KeywordsFixtureTest, TestFalseRule)
     {
         const std::vector<std::string> expected_keywords{ "false", "False" };
@@ -1408,7 +1408,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   File   ==========================================
     TEST_F(KeywordsFixtureTest, TestFileRule)
     {
         const std::vector<std::string> expected_keywords{ "file" };
@@ -1447,7 +1447,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Final   =========================================
     TEST_F(KeywordsFixtureTest, TestFinalRule)
     {
         const std::vector<std::string> expected_keywords{ "final" };
@@ -1486,7 +1486,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Finally   =======================================
     TEST_F(KeywordsFixtureTest, TestFinallyRule)
     {
         const std::vector<std::string> expected_keywords{ "finally" };
@@ -1524,7 +1524,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //======   Float128   =====================================
     TEST_F(KeywordsFixtureTest, TestFloat128Rule)
     {
         const std::vector<std::string> expected_keywords{ "float128" };
@@ -1563,7 +1563,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Float32   =======================================
     TEST_F(KeywordsFixtureTest, TestFloat32Rule)
     {
         const std::vector<std::string> expected_keywords{ "float32" };
@@ -1602,7 +1602,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Float64   =======================================
     TEST_F(KeywordsFixtureTest, TestFloat64Rule)
     {
         const std::vector<std::string> expected_keywords{ "float64" };
@@ -1641,7 +1641,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Floats   ========================================
     TEST_F(KeywordsFixtureTest, TestFloatsRule)
     {
         const std::vector<std::string> expected_keywords{ "_float_" };
@@ -1680,7 +1680,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   For   ===========================================
     TEST_F(KeywordsFixtureTest, TestForRule)
     {
         const std::vector<std::string> expected_keywords{ "for" };
@@ -1718,7 +1718,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Forever   =======================================
     TEST_F(KeywordsFixtureTest, TestForeverRule)
     {
         const std::vector<std::string> expected_keywords{ "forever" };
@@ -1756,7 +1756,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Forward   =======================================
     TEST_F(KeywordsFixtureTest, TestForwardRule)
     {
         const std::vector<std::string> expected_keywords{ "forward", "fwd" };
@@ -1795,7 +1795,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   From   ==========================================
     TEST_F(KeywordsFixtureTest, TestFromRule)
     {
         const std::vector<std::string> expected_keywords{ "from" };
@@ -1834,7 +1834,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Hidden   ========================================
     TEST_F(KeywordsFixtureTest, TestHiddenRule)
     {
         const std::vector<std::string> expected_keywords{ "hidden" };
@@ -1872,7 +1872,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   If   ============================================
     TEST_F(KeywordsFixtureTest, TestIfRule)
     {
         const std::vector<std::string> expected_keywords{ "if" };
@@ -1910,7 +1910,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Implements   ====================================
     TEST_F(KeywordsFixtureTest, TestImplementsRule)
     {
         const std::vector<std::string> expected_keywords{ "implements" };
@@ -1949,7 +1949,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Import   ========================================
     TEST_F(KeywordsFixtureTest, TestImportRule)
     {
         const std::vector<std::string> expected_keywords{ "import" };
@@ -1988,7 +1988,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   In   ============================================
     TEST_F(KeywordsFixtureTest, TestInRule)
     {
         const std::vector<std::string> expected_keywords{ "in" };
@@ -2026,7 +2026,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Int128   ========================================
     TEST_F(KeywordsFixtureTest, TestInt128Rule)
     {
         const std::vector<std::string> expected_keywords{ "int128" };
@@ -2065,7 +2065,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Int16    ========================================
     TEST_F(KeywordsFixtureTest, TestInt16Rule)
     {
         const std::vector<std::string> expected_keywords{ "int16" };
@@ -2104,7 +2104,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Int32    ========================================
     TEST_F(KeywordsFixtureTest, TestInt32Rule)
     {
         const std::vector<std::string> expected_keywords{ "int32" };
@@ -2143,7 +2143,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Int64   =========================================
     TEST_F(KeywordsFixtureTest, TestInt64Rule)
     {
         const std::vector<std::string> expected_keywords{ "int64" };
@@ -2182,7 +2182,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Int8   ==========================================
     TEST_F(KeywordsFixtureTest, TestInt8Rule)
     {
         const std::vector<std::string> expected_keywords{ "int8" };
@@ -2221,7 +2221,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Ints   ==========================================
     TEST_F(KeywordsFixtureTest, TestIntsRule)
     {
         const std::vector<std::string> expected_keywords{ "_int_" };
@@ -2260,7 +2260,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Is   ============================================
     TEST_F(KeywordsFixtureTest, TestIsRule)
     {
         const std::vector<std::string> expected_keywords{ "is" };
@@ -2299,7 +2299,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Lambda   ========================================
     TEST_F(KeywordsFixtureTest, TestLambdaRule)
     {
         const std::vector<std::string> expected_keywords{ "lambda" };
@@ -2338,7 +2338,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   List   ==========================================
     TEST_F(KeywordsFixtureTest, TestListRule)
     {
         const std::vector<std::string> expected_keywords{ "list" };
@@ -2376,7 +2376,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Local   =========================================
     TEST_F(KeywordsFixtureTest, TestLocalRule)
     {
         const std::vector<std::string> expected_keywords{ "local" };
@@ -2414,7 +2414,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Map   ===========================================
     TEST_F(KeywordsFixtureTest, TestMapRule)
     {
         const std::vector<std::string> expected_keywords{ "map" };
@@ -2452,7 +2452,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Me   ============================================
     TEST_F(KeywordsFixtureTest, TestMeRule)
     {
         const std::vector<std::string> expected_keywords{ "me" };
@@ -2490,7 +2490,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   None   ==========================================
     TEST_F(KeywordsFixtureTest, TestNoneRule)
     {
         const std::vector<std::string> expected_keywords{ "none", "None", "NONE" };
@@ -2528,7 +2528,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Nop   ===========================================
     TEST_F(KeywordsFixtureTest, TestNopRule)
     {
         const std::vector<std::string> expected_keywords{ "nop", "pass" };
@@ -2566,7 +2566,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Not   ===========================================
     TEST_F(KeywordsFixtureTest, TestNotRule)
     {
         const std::vector<std::string> expected_keywords{ "not" };
@@ -2604,7 +2604,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Numerics   ======================================
     TEST_F(KeywordsFixtureTest, TestNumericsRule)
     {
         const std::vector<std::string> expected_keywords{ "_numeric_" };
@@ -2643,7 +2643,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Operator   ======================================
     TEST_F(KeywordsFixtureTest, TestOperatorRule)
     {
         const std::vector<std::string> expected_keywords{ "operator" };
@@ -2681,7 +2681,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Or   ============================================
     TEST_F(KeywordsFixtureTest, TestOrRule)
     {
         const std::vector<std::string> expected_keywords{ "or" };
@@ -2719,7 +2719,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Otherwise   =====================================
     TEST_F(KeywordsFixtureTest, TestOtherwiseRule)
     {
         const std::vector<std::string> expected_keywords{ "otherwise" };
@@ -2757,7 +2757,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Print   =========================================
     TEST_F(KeywordsFixtureTest, TestPrintRule)
     {
         const std::vector<std::string> expected_keywords{ "print" };
@@ -2795,7 +2795,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Private   =======================================
     TEST_F(KeywordsFixtureTest, TestPrivateRule)
     {
         const std::vector<std::string> expected_keywords{ "private" };
@@ -2833,7 +2833,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Property   ======================================
     TEST_F(KeywordsFixtureTest, TestPropertyRule)
     {
         const std::vector<std::string> expected_keywords{ "property" };
@@ -2872,7 +2872,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Protevted   =====================================
     TEST_F(KeywordsFixtureTest, TestProtectedRule)
     {
         const std::vector<std::string> expected_keywords{ "protected" };
@@ -2910,7 +2910,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Public   ========================================
     TEST_F(KeywordsFixtureTest, TestPublicRule)
     {
         const std::vector<std::string> expected_keywords{ "public" };
@@ -2948,7 +2948,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Raise   =========================================
     TEST_F(KeywordsFixtureTest, TestRaiseRule)
     {
         const std::vector<std::string> expected_keywords{ "raise" };
@@ -2987,7 +2987,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Repeat   ========================================
     TEST_F(KeywordsFixtureTest, TestRepeatRule)
     {
         const std::vector<std::string> expected_keywords{ "repeat" };
@@ -3025,7 +3025,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Require   =======================================
     TEST_F(KeywordsFixtureTest, TestRequireRule)
     {
         const std::vector<std::string> expected_keywords{ "require" };
@@ -3064,7 +3064,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Return   ========================================
     TEST_F(KeywordsFixtureTest, TestReturnRule)
     {
         const std::vector<std::string> expected_keywords{ "return", "ret" };
@@ -3102,7 +3102,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Scalars   =======================================
     TEST_F(KeywordsFixtureTest, TestScalarsRule)
     {
         const std::vector<std::string> expected_keywords{ "_scalar_" };
@@ -3141,7 +3141,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Set   ===========================================
     TEST_F(KeywordsFixtureTest, TestSetRule)
     {
         const std::vector<std::string> expected_keywords{ "set" };
@@ -3179,7 +3179,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Slice   =========================================
     TEST_F(KeywordsFixtureTest, TestSliceRule)
     {
         const std::vector<std::string> expected_keywords{ "slice" };
@@ -3218,7 +3218,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Static   ========================================
     TEST_F(KeywordsFixtureTest, TestStaticRule)
     {
         const std::vector<std::string> expected_keywords{ "static" };
@@ -3257,7 +3257,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Str   ===========================================
     TEST_F(KeywordsFixtureTest, TestStrRule)
     {
         const std::vector<std::string> expected_keywords{ "str" };
@@ -3296,7 +3296,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Str16   =========================================
     TEST_F(KeywordsFixtureTest, TestStr16Rule)
     {
         const std::vector<std::string> expected_keywords{ "str16" };
@@ -3335,7 +3335,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Strs   ==========================================
     TEST_F(KeywordsFixtureTest, TestStrsRule)
     {
         const std::vector<std::string> expected_keywords{ "_str_" };
@@ -3374,7 +3374,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Switch   ========================================
     TEST_F(KeywordsFixtureTest, TestSwitchRule)
     {
         const std::vector<std::string> expected_keywords{ "switch" };
@@ -3412,7 +3412,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Todo   ==========================================
     TEST_F(KeywordsFixtureTest, TestTodoRule)
     {
         const std::vector<std::string> expected_keywords{ "todo", "TODO" };
@@ -3451,7 +3451,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   True   ==========================================
     TEST_F(KeywordsFixtureTest, TestTrueRule)
     {
         const std::vector<std::string> expected_keywords{ "true", "True" };
@@ -3489,7 +3489,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Try   ===========================================
     TEST_F(KeywordsFixtureTest, TestTryRule)
     {
         const std::vector<std::string> expected_keywords{ "try" };
@@ -3527,7 +3527,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Type   ==========================================
     TEST_F(KeywordsFixtureTest, TestTypeRule)
     {
         const std::vector<std::string> expected_keywords{ "type" };
@@ -3566,7 +3566,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Uint128   =======================================
     TEST_F(KeywordsFixtureTest, TestUint128Rule)
     {
         const std::vector<std::string> expected_keywords{ "uint128" };
@@ -3605,7 +3605,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Uint16   ========================================
     TEST_F(KeywordsFixtureTest, TestUint16Rule)
     {
         const std::vector<std::string> expected_keywords{ "uint16" };
@@ -3644,7 +3644,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //======   Uint32   =======================================
     TEST_F(KeywordsFixtureTest, TestUint32Rule)
     {
         const std::vector<std::string> expected_keywords{ "uint32" };
@@ -3683,7 +3683,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Uint64   ========================================
     TEST_F(KeywordsFixtureTest, TestUint64Rule)
     {
         const std::vector<std::string> expected_keywords{ "uint64" };
@@ -3722,7 +3722,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Uint8   =========================================
     TEST_F(KeywordsFixtureTest, TestUint8Rule)
     {
         const std::vector<std::string> expected_keywords{ "uint8" };
@@ -3761,7 +3761,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Uints   =========================================
     TEST_F(KeywordsFixtureTest, TestUintsRule)
     {
         const std::vector<std::string> expected_keywords{ "_uint_" };
@@ -3800,7 +3800,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Unnamed   =======================================
     TEST_F(KeywordsFixtureTest, TestUnnamedRule)
     {
         const std::vector<std::string> expected_keywords{ "unnamed" };
@@ -3838,7 +3838,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Until   =========================================
     TEST_F(KeywordsFixtureTest, TestUntilRule)
     {
         const std::vector<std::string> expected_keywords{ "until" };
@@ -3876,7 +3876,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Vector   ========================================
     TEST_F(KeywordsFixtureTest, TestVectorRule)
     {
         const std::vector<std::string> expected_keywords{ "vector" };
@@ -3914,7 +3914,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   Volatile   ======================================
     TEST_F(KeywordsFixtureTest, TestVolatileRule)
     {
         const std::vector<std::string> expected_keywords{ "volatile" };
@@ -3953,7 +3953,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   When   ==========================================
     TEST_F(KeywordsFixtureTest, TestWhenRule)
     {
         const std::vector<std::string> expected_keywords{ "when" };
@@ -3991,7 +3991,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   While   =========================================
     TEST_F(KeywordsFixtureTest, TestWhileRule)
     {
         const std::vector<std::string> expected_keywords{ "while" };
@@ -4029,7 +4029,7 @@ namespace keywords_rules
     }
 
 
-    //=========================================================
+    //=====   With   ==========================================
     TEST_F(KeywordsFixtureTest, TestWithRule)
     {
         const std::vector<std::string> expected_keywords{ "with" };
@@ -4065,4 +4065,5 @@ namespace keywords_rules
         ASSERT_FALSE(_fe_parser.parse<With_kw>(""))
             << "end-of-file character finally is understood as the 'with' keyword rule?!?";
     }
+
 }

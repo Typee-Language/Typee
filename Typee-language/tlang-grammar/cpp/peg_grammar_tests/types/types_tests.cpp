@@ -96,7 +96,7 @@ namespace types_rules
     };
 
 
-    //=========================================================
+    //=====   FixedDimension   ================================
     TEST_F(TypesFixtureTest, TestFixedDimensionRule)
     {
         const std::vector<std::string> exprs{ "some.ident", "10" };
@@ -307,7 +307,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //======   FixedDimensions   ==============================
     TEST_F(TypesFixtureTest, TestFixedDimensionsRule)  // notice the plural there
     {
         const std::vector<std::string> dimensions{ "[some.ident]", "[10]", "[3]" };
@@ -339,7 +339,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //======   GenericContainerType   =========================
     TEST_F(TypesFixtureTest, TestGenericContainerTypeRule)
     {
         const std::vector<std::string> expected_keywords{ "_container_" };
@@ -366,7 +366,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   GenericScalarType   =============================
     TEST_F(TypesFixtureTest, TestGenericScalarTypeRule)
     {
         const std::vector<std::string> expected_keywords{
@@ -401,7 +401,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   ScalarTypeOrIdentifier   ========================
     TEST_F(TypesFixtureTest, TestScalarTypeOrIdentifierRule)
     {
         std::vector<std::string> expected_keywords{ TypesFixtureTest::_static_types_names };
@@ -431,7 +431,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   ScalarType   ====================================
     TEST_F(TypesFixtureTest, TestScalarTypeRule)
     {
         for (const auto& kw : _static_types_names) {
@@ -456,7 +456,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   StringType   ====================================
     TEST_F(TypesFixtureTest, TestStringTypeRule)
     {
         const std::vector<std::string> expected_keywords{ "str16", "str" };
@@ -483,7 +483,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   TemplateConstValSubDecl   =======================
     TEST_F(TypesFixtureTest, TestTemplateConstValSubDeclRule)
     {
         const std::vector<std::string> exprs           { "10"    , "MAX_VAL"       };
@@ -555,7 +555,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   TemplateSubDecl   ===============================
     TEST_F(TypesFixtureTest, TestTemplateSubDeclRule)
     {
         const std::vector<std::string> exprs            { "10"           , "MAX_VAL"              };
@@ -687,7 +687,7 @@ namespace types_rules
     }
 
 
-    //=========================================================
+    //=====   TemplateTypenameSubDecl   =======================
     TEST_F(TypesFixtureTest, TestTemplateTypenameSubDeclRule)
     {
         const std::vector<std::string> exprs            { "10"           , "MAX_VAL"              };
@@ -760,7 +760,7 @@ namespace types_rules
 
 
 
-    //=========================================================
+    //=====   TypeCasting   ===================================
     TEST_F(TypesFixtureTest, TestTypeCastingRule)
     {
         std::vector<std::string> expected_typenames{ TypesFixtureTest::_static_types_names };
