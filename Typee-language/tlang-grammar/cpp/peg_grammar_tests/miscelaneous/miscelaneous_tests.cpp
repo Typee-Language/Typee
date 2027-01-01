@@ -810,23 +810,44 @@ namespace miscelaneous_rules
                     << std::format("'{}' is finally validated as a todo-block ?!?", test_code);
             }
         }
+
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{ }"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{\n}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{\r}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{\n\r}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{***}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{**\n**}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{**\n\r**}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{*\r*\n*\n*}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{*{ \n \t*} }"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{{{*}}}"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{ A { B { C } D } E }"));
+        ASSERT_TRUE(_fe_parser.parse<TodoBlock>("{a {b b} a} }"));
+
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{ "));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{  "));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{\n*"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{\r* /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{\n\r* /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{**** /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{** ** /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{**\n*** /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{**\n\r*** /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{*\r*\n*\n** /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{* { \n \t} /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{{{*}} /"));
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>("{ A { B { C } D } E * /"));
+
+        std::string todoblock_base{ "{}" };
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
+            ASSERT_TRUE(_fe_parser.parse<TodoBlock>(todoblock_base + c));
+            ASSERT_FALSE(_fe_parser.parse<TodoBlock>(std::string{ c } + todoblock_base));
+            ASSERT_EQ(_fe_parser.parse<TodoBlock>(std::format("{}*}}", c)), c == '{');
+        }
+
     }
 
-    /** /
-    struct TodoBlock :  pegtl::seq<
-                            pegtl::one< '{' >,
-                            pegtl::star<
-                                pegtl::sor<
-                                    TodoBlock,
-                                    pegtl::seq<
-                                        pegtl::not_at<pegtl::one< '{' >>,
-                                        pegtl::any
-                                    >
-                                >
-                            >,
-                            pegtl::one< '}' >
-                        > {};
-    /**/
 
     //=====   Underscore   ====================================
     TEST_F(MiscelaneousFixtureTest, TestUnderscoreRule)
