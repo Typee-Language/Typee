@@ -475,6 +475,7 @@ namespace miscelaneous_rules
         }
 
         ASSERT_FALSE(_fe_parser.parse<EndOfLineComment>("//"));
+        ASSERT_FALSE(_fe_parser.parse<EndOfLineComment>(""));
     }
 
 
@@ -581,6 +582,10 @@ namespace miscelaneous_rules
             ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>(std::string{ c } + comment_base));
             ASSERT_EQ(_fe_parser.parse<MultiLinesComment>(std::format("/{}**/", c)), c == '*');
         }
+
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>(""))
+            << "end-of-file character finally is a multi lines comment?!?";
+
     }
 
 
@@ -845,6 +850,38 @@ namespace miscelaneous_rules
             ASSERT_FALSE(_fe_parser.parse<TodoBlock>(std::string{ c } + todoblock_base));
             ASSERT_EQ(_fe_parser.parse<TodoBlock>(std::format("{}*}}", c)), c == '{');
         }
+
+        ASSERT_FALSE(_fe_parser.parse<TodoBlock>(""))
+            << "end-of-file character finally is a todo-block?!?";
+    }
+
+
+    //=====   TodoComment   ===================================
+    TEST_F(MiscelaneousFixtureTest, TestTodoCommentRule)
+    {
+        // Notice: TodoBlock texts used here are valid ones only,
+        //         faulty ones are checked in TestTodoBlockRule unit tests.
+        std::vector<std::string> valid_todo_kws{ "todo", "TODO" };
+
+        for (const std::string& todo_kw : valid_todo_kws) {
+            ASSERT_TRUE(_fe_parser.parse<TodoComment>(std::format("{}{{}}", todo_kw)));
+            ASSERT_TRUE(_fe_parser.parse<TodoComment>(std::format("{} {{}}", todo_kw)));
+            ASSERT_TRUE(_fe_parser.parse<TodoComment>(std::format("{}\n{{}}", todo_kw)));
+            ASSERT_TRUE(_fe_parser.parse<TodoComment>(std::format("{}\n{{\r}}", todo_kw)));
+
+            for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
+                ASSERT_FALSE(_fe_parser.parse<TodoComment>(std::format("{}{} {{ }}", c, todo_kw)));
+                ASSERT_EQ(
+                    _fe_parser.parse<TodoComment>(std::format("{}{} {{ }}", todo_kw, c)),
+                    _is_space(c)
+                );
+            }
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<TodoComment>("Todo{}"));  // Notice: "Todo" is not a valid keyword
+
+        ASSERT_FALSE(_fe_parser.parse<TodoComment>(""))
+            << "end-of-file character finally is a todo-comment?!?";
 
     }
 

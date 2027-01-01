@@ -136,7 +136,7 @@ namespace tlang_rules
     // OK
     struct Spacing1 : pegtl::plus<Spacing> {};
 
-
+    // OK
     struct TodoBlock :  pegtl::seq<
                             pegtl::one< '{' >,
                             pegtl::star<
@@ -151,9 +151,12 @@ namespace tlang_rules
                             pegtl::one< '}' >
                         > {};
 
-
+    // OK
     struct TodoComment : pegtl::seq<
                             Todo_kw,
+                            Spacing0,
+                            TodoBlock
+                            /** /  // Notice: finally maybe to be removed - temporarily commented, waiting for decision
                             pegtl::sor<
                                 TodoBlock,
                                 pegtl::seq<
@@ -161,6 +164,7 @@ namespace tlang_rules
                                     pegtl::any
                                 >
                             >
+                            /**/
                         > {};
 
     // OK

@@ -820,8 +820,8 @@ EndOfLineComment        <- "//"  (!EndOfLine .)*  EndOfLine     ## MOD
 
 MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
 
-TodoComment             <- Todo_kw  TodoBlock                   ## ADD
-                         / Todo_kw  (!EndOfLine .)*
+TodoComment             <- Todo_kw  Spacing0  TodoBlock         ## ADD
+                         ##/ Todo_kw  (!EndOfLine .)*           ## MOD maybe to be removed
 
 TodoBlock               <- "{"  (TodoBlock  /  !"}"  .)*  "}"   ## ADD
 
