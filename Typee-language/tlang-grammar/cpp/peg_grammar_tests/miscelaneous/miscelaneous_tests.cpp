@@ -61,6 +61,7 @@ namespace miscelaneous_rules
         ty_fe::FEParser _fe_parser{ "" };
 
         std::string _spaces{ " \n\r\t\v\f" };
+        std::string _end_of_lines{ "\n\r" };
         char _ascii_chars[MAX_CHAR_VALUE];
 
 
@@ -456,7 +457,24 @@ namespace miscelaneous_rules
         }
 
         ASSERT_FALSE(_fe_parser.parse<EndOfLine>(""))
-            << "end-of-file character finally is a dot?!?";
+            << "end-of-file character finally is an end-of-line?!?";
+    }
+
+
+    //=====   EndOfLineComment   ==============================
+    TEST_F(MiscelaneousFixtureTest, TestEndOfLineCommentRule)
+    {
+        for (const char c : _ascii_chars) {
+            const bool is_c_eol{ _end_of_lines.find(c) != std::string::npos };
+
+            ASSERT_EQ(_fe_parser.parse<EndOfLineComment>(std::string{ "//" } + c + c), is_c_eol)
+                << std::format("error on char '{}' (0x{:02x})", c, c);
+
+            ASSERT_EQ(_fe_parser.parse<EndOfLineComment>(std::string{ "//..." } + c), is_c_eol)
+                << std::format("error on char '{}' (0x{:02x})", c, c);
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<EndOfLineComment>("//"));
     }
 
 
@@ -672,12 +690,12 @@ namespace miscelaneous_rules
         ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*...*/"));
         ASSERT_TRUE(_fe_parser.parse<Spacing0>("/**/"));
         ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*\n\r*/"));
-        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/*...*"));
-        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/*/"));
-        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/*\n\r* /"));
-        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/ *...*/"));
-        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/b*/"));
-        ASSERT_FALSE(_fe_parser.parse<Spacing0>("/\t*\n\r*/"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*...*"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*/"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/*\n\r* /"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/ *...*/"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/b*/"));
+        ASSERT_TRUE(_fe_parser.parse<Spacing0>("/\t*\n\r*/"));
 
         ASSERT_TRUE(_fe_parser.parse<Spacing0>(""))  // Notice: this is ALWAYS true
             << "end-of-file character finally is an optional spacing char";
@@ -689,8 +707,15 @@ namespace miscelaneous_rules
     {
         for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
             std::string test_code{ c };
-            ASSERT_EQ(_fe_parser.parse<Spacing1>(test_code), _is_space(c))
-                << std::format("tested code '{}' finally is not an optional spacing char", test_code);
+
+            if (_is_space(c)) {
+                ASSERT_TRUE(_fe_parser.parse<Spacing1>(test_code))
+                    << std::format("tested code '{}' finally is not a spacing char", test_code);
+            }
+            else {
+                ASSERT_FALSE(_fe_parser.parse<Spacing1>(test_code))
+                    << std::format("tested code '{}' finally is a spacing char?!?", test_code);
+            }
         }
 
         for (const char c1 : MiscelaneousFixtureTest::_ascii_chars) {
@@ -714,7 +739,8 @@ namespace miscelaneous_rules
                         std::string test_code3{ test_code + c2 + c3 };
                         ASSERT_EQ(
                             _fe_parser.parse<Spacing1>(test_code3),
-                            test_code3[0] == '/' && test_code3[1] == '/'  // This is an EnodOfLineComment, which is a spacing
+                            test_code3[0] == '/' && test_code3[1] == '/' && 
+                            (test_code3[2] == '\n' || test_code3[2] == '\r') // This is an EndOfLineComment, which is a spacing
                         ) << std::format(
                                 "tested code '{}' (0x{:02x}{:02x}{:02x}) finally is a multiple spacing char",
                                 test_code3, c1, c2, c3

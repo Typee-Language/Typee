@@ -72,7 +72,8 @@ namespace tlang_rules
                                             pegtl::not_at<EndOfLine>,
                                             pegtl::any
                                         >
-                                    >
+                                    >,
+                                    EndOfLine
                                 > {};
 
 

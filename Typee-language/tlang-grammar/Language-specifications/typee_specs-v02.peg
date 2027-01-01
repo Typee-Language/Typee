@@ -816,7 +816,7 @@ Comment                 <- EndOfLineComment   Spacing*          ## MOD
                          / MultiLinesComment  Spacing*
                          / TodoComment        Spacing*          ## ADD
 
-EndOfLineComment        <- "//"  (!EndOfLine .)*
+EndOfLineComment        <- "//"  (!EndOfLine .)*  EndOfLine     ## MOD
 
 MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
 
