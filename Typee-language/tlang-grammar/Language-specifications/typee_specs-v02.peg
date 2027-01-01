@@ -823,7 +823,7 @@ MultiLinesComment       <- "/*"  (MultiLinesComment  /  !"*/" .)*  "*/"
 TodoComment             <- Todo_kw  TodoBlock                   ## ADD
                          / Todo_kw  (!EndOfLine .)*
 
-TodoBlock               <- "{"  (TodoBlock  /  !"{"  .)*  "}"   ## ADD
+TodoBlock               <- "{"  (TodoBlock  /  !"}"  .)*  "}"   ## ADD
 
 
 #####   OPERATORS   ##################################################

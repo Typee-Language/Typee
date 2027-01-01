@@ -543,6 +543,46 @@ namespace miscelaneous_rules
             << "end-of-file character finally is an identifier?!?";
     }
 
+    //=====   MultiLinesComment   =============================
+    TEST_F(MiscelaneousFixtureTest, TestMultiLinesCommentRule)
+    {
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/**/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/* */"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/*\n*/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/*\r*/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/*\n\r*/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/*****/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/*** **/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/***\n***/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/***\n\r***/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/**\r*\n*\n**/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/**/* \n \t*/*/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/*/*/**/*/*/"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/* A /* B /* C */ D */ E */"));
+
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/** /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/* * /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/*\n* /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/*\r* /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/*\n\r* /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/***** /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/*** ** /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/***\n*** /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/***\n\r*** /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/**\r*\n*\n** /"));
+        ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>("/**/* \n \t*/* /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/** /* \n \t*/* /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/*/*/**/*/* /"));
+        ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>("/* A /* B /* C */ D */ E * /"));
+
+        std::string comment_base{ "/**/" };
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
+            ASSERT_TRUE(_fe_parser.parse<MultiLinesComment>(comment_base + c));
+            ASSERT_FALSE(_fe_parser.parse<MultiLinesComment>(std::string{ c } + comment_base));
+            ASSERT_EQ(_fe_parser.parse<MultiLinesComment>(std::format("/{}**/", c)), c == '*');
+        }
+    }
+
 
     //=====   Name   ==========================================
     TEST_F(MiscelaneousFixtureTest, TestNameRule)
@@ -754,6 +794,39 @@ namespace miscelaneous_rules
             << "end-of-file character finally is a spacing char?!?";
     }
 
+
+    //=====   TodoBlock   =====================================
+    TEST_F(MiscelaneousFixtureTest, TestTodoBlockRule)
+    {
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
+            std::string test_code{ std::format("{}{{...}}}}", c) };
+
+            if (c == '{') {
+                ASSERT_TRUE(_fe_parser.parse<TodoBlock>(test_code))
+                    << std::format("'{}' should be validated as a todo-block", test_code);
+            }
+            else {
+                ASSERT_FALSE(_fe_parser.parse<TodoBlock>(test_code))
+                    << std::format("'{}' is finally validated as a todo-block ?!?", test_code);
+            }
+        }
+    }
+
+    /** /
+    struct TodoBlock :  pegtl::seq<
+                            pegtl::one< '{' >,
+                            pegtl::star<
+                                pegtl::sor<
+                                    TodoBlock,
+                                    pegtl::seq<
+                                        pegtl::not_at<pegtl::one< '{' >>,
+                                        pegtl::any
+                                    >
+                                >
+                            >,
+                            pegtl::one< '}' >
+                        > {};
+    /**/
 
     //=====   Underscore   ====================================
     TEST_F(MiscelaneousFixtureTest, TestUnderscoreRule)
