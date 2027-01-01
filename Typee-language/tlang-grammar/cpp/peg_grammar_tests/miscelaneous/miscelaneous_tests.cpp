@@ -323,14 +323,31 @@ namespace miscelaneous_rules
 
 
     //=====   Comment   =======================================
-    /** /
-    struct Comment : pegtl::sor<
-                        EndOfLineComment,
-                        MultiLinesComment,
-                        TodoComment
-                    > {};
+    TEST_F(MiscelaneousFixtureTest, TestCommentRule)
+    {
+        // Notice: we just test here correct comments. Faulty
+        //         ones are tested in their related unit tests.
+        ASSERT_TRUE(_fe_parser.parse<Comment>("// \n"));
+        ASSERT_TRUE(_fe_parser.parse<Comment>("/* \n\t*/"));
+        ASSERT_TRUE(_fe_parser.parse<Comment>("todo {\n}"));
+        ASSERT_TRUE(_fe_parser.parse<Comment>("TODO {\n}"));
 
-    /**/
+        ASSERT_TRUE(_fe_parser.parse<Comment>("TODO {\n\t//\n}"));
+        ASSERT_TRUE(_fe_parser.parse<Comment>("TODO {/* */}"));
+        ASSERT_TRUE(_fe_parser.parse<Comment>("TODO {todo{}}"));
+
+
+        for (const char c : MiscelaneousFixtureTest::_ascii_chars) {
+            ASSERT_EQ(_fe_parser.parse<Comment>(std::format("{}// \n", c)), c == '/');
+            ASSERT_EQ(_fe_parser.parse<Comment>(std::format("{}/* \n\t*/", c)), c == '/');
+            ASSERT_FALSE(_fe_parser.parse<Comment>(std::format("{}todo {{\n}}", c)));
+            ASSERT_FALSE(_fe_parser.parse<Comment>(std::format("{}TODO {{\n}}", c)));
+        }
+
+        ASSERT_FALSE(_fe_parser.parse<Comment>(""))
+            << "end-of-file character finally is a comment?!?";
+    }
+    
 
     //=====   Dot   ===========================================
     TEST_F(MiscelaneousFixtureTest, TestDotRule)

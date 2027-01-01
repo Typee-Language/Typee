@@ -40,10 +40,9 @@ namespace pegtl = TAO_PEGTL_NAMESPACE;
 namespace tlang_rules
 {
     //=======================================================================
-    // OK
     struct AlphaChar : pegtl::ranges<'a', 'z', 'A', 'Z'> {};
 
-    // OK
+    
     struct AlphaNumChar : pegtl::ranges<'a', 'z', '0', '9', 'A', 'Z'> {};
 
 
@@ -53,19 +52,19 @@ namespace tlang_rules
                         TodoComment
                     > {};
 
-    // OK
+    
     struct Dot : pegtl::one<'.'> {};
 
-    // OK
+    
     struct DottedName : pegtl::seq<
                             Name,
                             pegtl::plus<pegtl::seq<Spacing0, Dot, Name>>
                         > {};
 
-    // OK
+    
     struct EndOfLine : pegtl::cr_lf_crlf {};
 
-    // OK
+    
     struct EndOfLineComment :   pegtl::seq<
                                     TAO_PEGTL_STRING("//"),
                                     pegtl::star<
@@ -77,7 +76,7 @@ namespace tlang_rules
                                     EndOfLine
                                 > {};
 
-    // OK
+    
     struct Identifier : pegtl::seq<  // Notice: the used rule definition here is the most effective one - see grammar specs doc
                             Name,
                             pegtl::star<pegtl::seq<Spacing0, Dot, Name>>
@@ -86,7 +85,6 @@ namespace tlang_rules
 
     // Should PEGTL specification of 'identifier' accept more chars than
     // TLang PEGTL does, next definition for rule 'Name' should be used.
-    // OK
     struct Name :   pegtl::seq<
                         pegtl::not_at<ReservedWords>,
                         pegtl::sor<AlphaChar, Underscore>,
@@ -100,7 +98,7 @@ namespace tlang_rules
                     > {};
     /**/
 
-    // OK
+    
     struct MultiLinesComment :  pegtl::seq<
                                     TAO_PEGTL_STRING("/*"),
                                     pegtl::star<
@@ -115,28 +113,28 @@ namespace tlang_rules
                                     TAO_PEGTL_STRING("*/")
                                 > {};
 
-    // OK
+    
     struct NameFirstChar : pegtl::sor<AlphaChar, pegtl::one<'_'>> {};
 
-    // OK
+    
     struct NameNextChar : pegtl::sor<AlphaNumChar, pegtl::one<'_'>> {};
 
-    // OK
+    
     struct SemiColon : pegtl::one<';'> {};
 
-    // OK
+    
     struct Spacing : pegtl::sor<
                         pegtl::space,
                         Comment
                      > {};
 
-    // OK
+    
     struct Spacing0 : pegtl::star<Spacing> {};
 
-    // OK
+    
     struct Spacing1 : pegtl::plus<Spacing> {};
 
-    // OK
+    
     struct TodoBlock :  pegtl::seq<
                             pegtl::one< '{' >,
                             pegtl::star<
@@ -151,7 +149,7 @@ namespace tlang_rules
                             pegtl::one< '}' >
                         > {};
 
-    // OK
+    
     struct TodoComment : pegtl::seq<
                             Todo_kw,
                             Spacing0,
@@ -167,7 +165,7 @@ namespace tlang_rules
                             /**/
                         > {};
 
-    // OK
+    
     struct Underscore : pegtl::one<'_'> {};
 
 }
