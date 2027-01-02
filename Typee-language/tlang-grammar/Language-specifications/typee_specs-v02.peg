@@ -246,213 +246,213 @@ UnnamedFunc                 <- Unnamed  Type?  FunctionParamsDeclaration  Statem
 
 #####   KEYWORDS   ###################################################
 
-Abstract_kw         <- ABSTRACT_KW      Spacing+                        ## NEW
+Abstract_kw         <- ABSTRACT_KW      Spacing+                    ## NEW
 
-All_kw              <- ALL_KW           Spacing+                        ## NEW
+All_kw              <- ALL_KW           Spacing+                    ## NEW
 
-And_kw              <- AND_KW           Spacing*                        ## NEW
+And_kw              <- AND_KW           Spacing*                    ## NEW
 
-Array_kw            <- ARRAY_KW         Spacing*                        ## NEW
+Array_kw            <- ARRAY_KW         Spacing*                    ## NEW
 
-As_kw               <- AS_KW            Spacing+                        ## NEW
+As_kw               <- AS_KW            Spacing+                    ## NEW
 
-Assert_kw           <- ASSERT_KW        Spacing+                        ## NEW
+Assert_kw           <- ASSERT_KW        Spacing+                    ## NEW
 
-Auto_kw             <- AUTO_KW          Spacing+                        ## NEW
+Auto_kw             <- AUTO_KW          Spacing+                    ## NEW
 
-Bigint_kw           <- BIGINT_KW        Spacing+                        ## NEW
+Bigint_kw           <- BIGINT_KW        Spacing+                    ## NEW
 
-Bool_kw             <- BOOL_KW          Spacing+                        ## NEW
+Bool_kw             <- BOOL_KW          Spacing+                    ## NEW
 
-Break_kw            <- BREAK_KW         Spacing*                        ## NEW
+Break_kw            <- BREAK_KW         Spacing*                    ## NEW
 
-But_kw              <- BUT_KW           Spacing+                        ## NEW
+But_kw              <- BUT_KW           Spacing+                    ## NEW
 
-Case_kw             <- CASE_KW          Spacing+                        ## NEW
+Case_kw             <- CASE_KW          Spacing+                    ## NEW
 
-Cast_kw             <- CAST_KW          Spacing+                        ## NEW
+Cast_kw             <- CAST_KW          Spacing+                    ## NEW
 
-Char_kw             <- CHAR_KW          Spacing+                        ## NEW
+Char_kw             <- CHAR_KW          Spacing+                    ## NEW
 
-Char16_kw           <- CHAR16_KW        Spacing+                        ## NEW
+Char16_kw           <- CHAR16_KW        Spacing+                    ## NEW
 
-Class_kw            <- CLASS_KW         Spacing+                        ## NEW
+Class_kw            <- CLASS_KW         Spacing+                    ## NEW
 
-Complex128_kw       <- COMPLEX128_KW    Spacing+                        ## NEW
+Complex128_kw       <- COMPLEX128_KW    Spacing+                    ## NEW
 
-Complex32_kw        <- COMPLEX32_KW     Spacing+                        ## NEW
+Complex32_kw        <- COMPLEX32_KW     Spacing+                    ## NEW
 
-Complex64_kw        <- COMPLEX64_KW     Spacing+                        ## NEW
+Complex64_kw        <- COMPLEX64_KW     Spacing+                    ## NEW
 
-Complexs_kw         <- COMPLEXS_KW      Spacing+                        ## NEW
+Complexs_kw         <- COMPLEXS_KW      Spacing+                    ## NEW
 
-Const_kw            <- CONST_KW         Spacing+                        ## NEW
+Const_kw            <- CONST_KW         Spacing+                    ## NEW
 
-Containers_kw       <- CONTAINERS_KW    Spacing+                        ## NEW
+Containers_kw       <- CONTAINERS_KW    Spacing+                    ## NEW
 
-Continue_kw         <- CONTINUE_KW      Spacing*                        ## NEW
+Continue_kw         <- CONTINUE_KW      Spacing*                    ## NEW
 
-Delete_kw           <- DELETE_KW        Spacing+                        ## NEW
+Delete_kw           <- DELETE_KW        Spacing+                    ## NEW
 
-Ellipsis_kw         <- ELLIPSIS_KW      Spacing*                        ## NEW
+Ellipsis_kw         <- ELLIPSIS_KW      Spacing*                    ## NEW
 
-Else_kw             <- ELSE_KW          Spacing*                        ## NEW
+Else_kw             <- ELSE_KW          Spacing*                    ## NEW
 
-ElseIf_kw           <- ELSEIF_KW        Spacing*                        ## NEW
+ElseIf_kw           <- ELSEIF_KW        Spacing*                    ## NEW
 
-Embed_kw            <- EMBED_KW         Spacing+                        ## NEW
+Embed_kw            <- EMBED_KW         Spacing+                    ## NEW
 
-Ensure_kw           <- ENSURE_KW        Spacing+                        ## NEW
+Ensure_kw           <- ENSURE_KW        Spacing+                    ## NEW
 
-Enum_kw             <- ENUM_KW          Spacing*                        ## NEW
+Enum_kw             <- ENUM_KW          Spacing*                    ## NEW
 
-Except_kw           <- EXCEPT_KW        Spacing*                        ## NEW
+Except_kw           <- EXCEPT_KW        Spacing*                    ## NEW
 
-Exception_kw        <- EXCEPTION_KW     Spacing*                        ## NEW
+Exception_kw        <- EXCEPTION_KW     Spacing*                    ## NEW
 
-Exclude_kw          <- EXCLUDE_KW       Spacing+                        ## NEW
+Exclude_kw          <- EXCLUDE_KW       Spacing+                    ## NEW
    
-Exit_kw             <- EXIT_KW          Spacing*                        ## NEW
-
-False_kw            <- FALSE_KW         Spacing*                        ## NEW
-
-File_kw             <- FILE_KW          Spacing+                        ## NEW
-
-Final_kw            <- FINAL_KW         Spacing+                        ## NEW
-
-Finally_kw          <- FINALLY_KW       Spacing*                        ## NEW
-
-Float128_kw         <- FLOAT128_KW      Spacing+                        ## NEW
-
-Float32_kw          <- FLOAT32_KW       Spacing+                        ## NEW
-
-Float64_kw          <- FLOAT64_KW       Spacing+                        ## NEW
-
-Floats_kw           <- FLOATS_KW        Spacing+                        ## NEW
-
-For_kw              <- FOR_KW           Spacing*                        ## NEW
-
-Forever_kw          <- FOREVER_KW       Spacing*                        ## NEW
-
-Forward_kw          <- FORWARD_KW       Spacing+                        ## NEW   ## CHK do we keep this alternative?
-
-From_kw             <- FROM_KW          Spacing+                        ## NEW
-
-Hidden_kw           <- HIDDEN_KW         Spacing*                       ## NEW   ## NOTE hidden could be removed and local retained in final specs
-
-Ik_kw               <- IF_KW             Spacing*                       ## NEW
-
-Implements_kw       <- IMPLEMENTS_KW     Spacing+                       ## NEW
-
-Import_kw           <- IMPORT_KW         Spacing+                       ## NEW
-
-In_kw               <- IN_KW             Spacing*                       ## NEW
-
-Int128_kw           <- INT128_KW         Spacing+                       ## NEW
-
-Int16_kw            <- INT16_KW          Spacing+                       ## NEW
-
-Int32_kw            <- INT32_KW          Spacing+                       ## NEW
-
-Int64_kw            <- INT64_KW          Spacing+                       ## NEW
-
-Int8_kw             <- INT8_KW           Spacing+                       ## NEW
-
-Ints_kw             <- INTS_KW           Spacing+                       ## NEW
-
-Is_kw               <- IS_KW             Spacing+                       ## NEW
-
-Lambda_kw           <- LAMBDA_KW         Spacing+                       ## NEW
-
-List_kw             <- LIST_KW           Spacing*                       ## NEW
-
-Local_kw            <- LOCAL_KW          Spacing*                       ## NEW   ## NOTE hidden could be removed and local retained in final specs
-
-Map_kw              <- MAP_KW            Spacing*                       ## NEW
-
-Me_kw               <- ME_KW             Spacing*                       ## NEW
-
-None_kw             <- NONE_KW           Spacing*                       ## NEW   ## NOTE should we keep 'NONE'? (to conform with TRUE_KW and FALSE_KW definitions)
-
-Nop_kw              <- NOP_KW            Spacing*                       ## NEW
-
-Not_kw              <- NOT_KW            Spacing*                       ## NEW
-
-Numerics_kw         <- NUMERICS_KW       Spacing+                       ## NEW
-
-Operator_kw         <- OPERATOR_KW       Spacing*                       ## NEW
-
-Or_kw               <- OR_KW             Spacing*                       ## NEW
-
-Otherwise_kw        <- OTHERWISE_KW      Spacing*                       ## NEW
-
-Print_kw            <- PRINT_KW          Spacing*                       ## NEW
-
-Private_kw          <- PRIVATE_KW        Spacing*                       ## NEW
-
-Property_kw         <- PROPERTY_KW       Spacing+                       ## NEW
-
-Protected_kw        <- PROTECTED_KW      Spacing*                       ## NEW
-
-Public_kw           <- PUBLIC_KW         Spacing*                       ## NEW
-
-Raise_kw            <- RAISE_KW          Spacing+                       ## NEW
-
-Repeat_kw           <- REPEAT_KW         Spacing*                       ## NEW
-
-Require_kw          <- REQUIRE_KW        Spacing+                       ## NEW
-
-Return_kw           <- RETURN_KW         Spacing*                       ## NEW   ## CHK do we keep this alternative?
-
-Scalars_kw          <- SCALARS_KW        Spacing+                       ## NEW
-
-Set_kw              <- SET_KW            Spacing*                       ## NEW
-
-Slice_kw            <- SLICE_KW          Spacing+                       ## NEW
-
-Static_kw           <- STATIC_KW         Spacing+                       ## NEW
-
-Str_kw              <- STR_KW            Spacing*                       ## NEW
-
-Str16_kw            <- STR16_KW          Spacing*                       ## NEW
-
-Strs_kw             <- STRS_KW           Spacing+                       ## NEW
-
-Switch_kw           <- SWITCH_KW         Spacing*                       ## NEW
-
-Todo_kw             <- TODO_KW           Spacing*                       ## NEW   ## MODIFIED
-
-True_kw             <- TRUE_KW           Spacing*                       ## NEW
-
-Try_kw              <- TRY_KW            Spacing*                       ## NEW
-
-Type_kw             <- TYPE_KW           Spacing+                       ## NEW
-
-Uint128_kw          <- UINT128_KW        Spacing+                       ## NEW
-
-Uint16_kw           <- UINT16_KW         Spacing+                       ## NEW
-
-Uint32_kw           <- UINT32_KW         Spacing+                       ## NEW
-
-Uint64_kw           <- UINT64_KW         Spacing+                       ## NEW
-
-Uint8_kw            <- UINT8_KW          Spacing+                       ## NEW
-
-Uints_kw            <- UINTS_KW          Spacing+                       ## NEW
-
-Unnamed_kw          <- UNNAMED_KW        Spacing*                       ## NEW
-
-Until_kw            <- UNTIL_KW          Spacing*                       ## NEW
-
-Vector_kw           <- VECTOR_KW         Spacing*                       ## NEW
-
-Volatile_kw         <- VOLATILE_KW       Spacing+                       ## NEW
-
-When_kw             <- WHEN_KW           Spacing*                       ## NEW
-
-While_kw            <- WHILE_KW          Spacing*                       ## NEW
-
-With_kw             <- WITH_KW           Spacing*                       ## NEW
+Exit_kw             <- EXIT_KW          Spacing*                    ## NEW
+
+False_kw            <- FALSE_KW         Spacing*                    ## NEW
+
+File_kw             <- FILE_KW          Spacing+                    ## NEW
+
+Final_kw            <- FINAL_KW         Spacing+                    ## NEW
+
+Finally_kw          <- FINALLY_KW       Spacing*                    ## NEW
+
+Float128_kw         <- FLOAT128_KW      Spacing+                    ## NEW
+
+Float32_kw          <- FLOAT32_KW       Spacing+                    ## NEW
+
+Float64_kw          <- FLOAT64_KW       Spacing+                    ## NEW
+
+Floats_kw           <- FLOATS_KW        Spacing+                    ## NEW
+
+For_kw              <- FOR_KW           Spacing*                    ## NEW
+
+Forever_kw          <- FOREVER_KW       Spacing*                    ## NEW
+
+Forward_kw          <- FORWARD_KW       Spacing+                    ## NEW   ## CHK do we keep this alternative?
+
+From_kw             <- FROM_KW          Spacing+                    ## NEW
+
+Hidden_kw           <- HIDDEN_KW        Spacing*                    ## NEW   ## NOTE hidden could be removed and local retained in final specs
+ 
+Ik_kw               <- IF_KW            Spacing*                    ## NEW
+ 
+Implements_kw       <- IMPLEMENTS_KW    Spacing+                    ## NEW
+ 
+Import_kw           <- IMPORT_KW        Spacing+                    ## NEW
+ 
+In_kw               <- IN_KW            Spacing*                    ## NEW
+ 
+Int128_kw           <- INT128_KW        Spacing+                    ## NEW
+ 
+Int16_kw            <- INT16_KW         Spacing+                    ## NEW
+ 
+Int32_kw            <- INT32_KW         Spacing+                    ## NEW
+ 
+Int64_kw            <- INT64_KW         Spacing+                    ## NEW
+ 
+Int8_kw             <- INT8_KW          Spacing+                    ## NEW
+ 
+Ints_kw             <- INTS_KW          Spacing+                    ## NEW
+ 
+Is_kw               <- IS_KW            Spacing+                    ## NEW
+ 
+Lambda_kw           <- LAMBDA_KW        Spacing+                    ## NEW
+ 
+List_kw             <- LIST_KW          Spacing*                    ## NEW
+ 
+Local_kw            <- LOCAL_KW         Spacing*                    ## NEW   ## NOTE hidden could be removed and local retained in final specs
+ 
+Map_kw              <- MAP_KW           Spacing*                    ## NEW
+ 
+Me_kw               <- ME_KW            Spacing*                    ## NEW
+ 
+None_kw             <- NONE_KW          Spacing*                    ## NEW   ## NOTE should we keep 'NONE'? (to conform with TRUE_KW and FALSE_KW definitions)
+ 
+Nop_kw              <- NOP_KW           Spacing*                    ## NEW
+ 
+Not_kw              <- NOT_KW           Spacing*                    ## NEW
+ 
+Numerics_kw         <- NUMERICS_KW      Spacing+                    ## NEW
+ 
+Operator_kw         <- OPERATOR_KW      Spacing*                    ## NEW
+ 
+Or_kw               <- OR_KW            Spacing*                    ## NEW
+ 
+Otherwise_kw        <- OTHERWISE_KW     Spacing*                    ## NEW
+ 
+Print_kw            <- PRINT_KW         Spacing*                    ## NEW
+ 
+Private_kw          <- PRIVATE_KW       Spacing*                    ## NEW
+ 
+Property_kw         <- PROPERTY_KW      Spacing+                    ## NEW
+ 
+Protected_kw        <- PROTECTED_KW     Spacing*                    ## NEW
+ 
+Public_kw           <- PUBLIC_KW        Spacing*                    ## NEW
+ 
+Raise_kw            <- RAISE_KW         Spacing+                    ## NEW
+ 
+Repeat_kw           <- REPEAT_KW        Spacing*                    ## NEW
+ 
+Require_kw          <- REQUIRE_KW       Spacing+                    ## NEW
+ 
+Return_kw           <- RETURN_KW        Spacing*                    ## NEW   ## CHK do we keep this alternative?
+ 
+Scalars_kw          <- SCALARS_KW       Spacing+                    ## NEW
+ 
+Set_kw              <- SET_KW           Spacing*                    ## NEW
+ 
+Slice_kw            <- SLICE_KW         Spacing+                    ## NEW
+ 
+Static_kw           <- STATIC_KW        Spacing+                    ## NEW
+ 
+Str_kw              <- STR_KW           Spacing*                    ## NEW
+ 
+Str16_kw            <- STR16_KW         Spacing*                    ## NEW
+ 
+Strs_kw             <- STRS_KW          Spacing+                    ## NEW
+ 
+Switch_kw           <- SWITCH_KW        Spacing*                    ## NEW
+ 
+Todo_kw             <- TODO_KW          Spacing*                    ## NEW   ## MODIFIED
+ 
+True_kw             <- TRUE_KW          Spacing*                    ## NEW
+ 
+Try_kw              <- TRY_KW           Spacing*                    ## NEW
+ 
+Type_kw             <- TYPE_KW          Spacing+                    ## NEW
+ 
+Uint128_kw          <- UINT128_KW       Spacing+                    ## NEW
+ 
+Uint16_kw           <- UINT16_KW        Spacing+                    ## NEW
+ 
+Uint32_kw           <- UINT32_KW        Spacing+                    ## NEW
+ 
+Uint64_kw           <- UINT64_KW        Spacing+                    ## NEW
+ 
+Uint8_kw            <- UINT8_KW         Spacing+                    ## NEW
+ 
+Uints_kw            <- UINTS_KW         Spacing+                    ## NEW
+ 
+Unnamed_kw          <- UNNAMED_KW       Spacing*                    ## NEW
+ 
+Until_kw            <- UNTIL_KW         Spacing*                    ## NEW
+ 
+Vector_kw           <- VECTOR_KW        Spacing*                    ## NEW
+ 
+Volatile_kw         <- VOLATILE_KW      Spacing+                    ## NEW
+ 
+When_kw             <- WHEN_KW          Spacing*                    ## NEW
+ 
+While_kw            <- WHILE_KW         Spacing*                    ## NEW
+ 
+With_kw             <- WITH_KW          Spacing*                    ## NEW
 
 
 KeyWordEnd          <- !NameThenChar                                ## NOTE new: after full keyword detection none of these specified chars should appear

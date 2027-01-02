@@ -31,6 +31,7 @@ SOFTWARE.
 
 #include <cctype>
 #include <format>
+#include <ranges>
 #include <string>
 #include <vector>
 
@@ -48,10 +49,18 @@ namespace types_rules
     // Types Rules GTest Fixture
     class TypesFixtureTest : public testing::Test
     {
+    private:
+        static const int MAX_CHAR_VALUE{ 127 };  // We'll deal with sole ASCII characters, and not with char '\0'.
+
+
     protected:
+        char _ascii_chars[MAX_CHAR_VALUE];
+
         TypesFixtureTest()
             : testing::Test()
-        {}
+        {
+            std::ranges::copy(std::ranges::views::iota(1, MAX_CHAR_VALUE + 1), _ascii_chars);
+        }
 
         virtual ~TypesFixtureTest()
         {}
@@ -67,7 +76,7 @@ namespace types_rules
             return std::isalnum(c) || c == '_';
         }
 
-        static inline const std::vector<std::string> _static_types_names{
+        static inline const std::vector<std::string> _scalar_types_names{
              "bigint"     ,
              "bool"      ,
              "char"      ,
@@ -404,7 +413,7 @@ namespace types_rules
     //=====   ScalarTypeOrIdentifier   ========================
     TEST_F(TypesFixtureTest, TestScalarTypeOrIdentifierRule)
     {
-        std::vector<std::string> expected_keywords{ TypesFixtureTest::_static_types_names };
+        std::vector<std::string> expected_keywords{ TypesFixtureTest::_scalar_types_names };
         expected_keywords.push_back("some_ident");
         expected_keywords.push_back("_some.dotted_.ident_012");
         expected_keywords.push_back("float64_c.ident_012");
@@ -431,17 +440,17 @@ namespace types_rules
     }
 
 
-    //=====   ScalarType   ====================================
-    TEST_F(TypesFixtureTest, TestScalarTypeRule)
+    //=====   ScalarType_KWs   ================================
+    TEST_F(TypesFixtureTest, TestScalarType_KWsRule)
     {
-        for (const auto& kw : _static_types_names) {
+        for (const auto& kw : _scalar_types_names) {
             ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw));
 
             ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<ScalarType>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
-                ASSERT_TRUE(_fe_parser.parse<ScalarType>(kw + c1));
+            for (char c : _ascii_chars)
+                ASSERT_EQ(_fe_parser.parse<ScalarType>(kw + c), !std::isalnum(c) && c != '_');
 
             for (char c1 : _spaces)
                 for (char c2 : _spaces)
@@ -759,11 +768,10 @@ namespace types_rules
     }
 
 
-
     //=====   TypeCasting   ===================================
     TEST_F(TypesFixtureTest, TestTypeCastingRule)
     {
-        std::vector<std::string> expected_typenames{ TypesFixtureTest::_static_types_names };
+        std::vector<std::string> expected_typenames{ TypesFixtureTest::_scalar_types_names };
         expected_typenames.push_back("some_ident");
         expected_typenames.push_back("_some.dotted_.ident012");
 

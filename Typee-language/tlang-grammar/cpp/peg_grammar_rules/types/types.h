@@ -132,7 +132,7 @@ namespace tlang_rules
 
     struct NotConstType : pegtl::sor<TemplatedType, SimpleType, None_kw> {};
 
-    // OK
+    
     struct ScalarType : pegtl::sor<
                             pegtl::seq<
                                 ScalarType_KWs,
@@ -142,7 +142,7 @@ namespace tlang_rules
                             StringType
                         > {};
 
-    // OK
+    
     struct ScalarType_KWs : pegtl::sor<
                                 TAO_PEGTL_KEYWORD("bigint"),
                                 TAO_PEGTL_KEYWORD("bool"),
