@@ -97,7 +97,10 @@ namespace types_rules
              "uint16"    ,
              "uint32"    ,
              "uint64"    ,
-             "uint128"   ,
+             "uint128"
+        };
+
+        static inline const std::vector<std::string> _string_types_names{
              "str"       ,
              "str16"
         };
@@ -465,19 +468,17 @@ namespace types_rules
     }
 
 
-    //=====   StringType   ====================================
-    TEST_F(TypesFixtureTest, TestStringTypeRule)
+    //=====   StringType_KWs   ================================
+    TEST_F(TypesFixtureTest, TestStringType_KWsRule)
     {
-        const std::vector<std::string> expected_keywords{ "str16", "str" };
-
-        for (const auto& kw : expected_keywords) {
+        for (const auto& kw : _string_types_names) {
             ASSERT_TRUE(_fe_parser.parse<StringType>(kw));
 
             ASSERT_FALSE(_fe_parser.parse<StringType>(std::string(" ") + kw));
             ASSERT_FALSE(_fe_parser.parse<StringType>(std::string("z") + kw));
 
-            for (char c1 : _spaces)
-                ASSERT_TRUE(_fe_parser.parse<StringType>(kw + c1));
+            for (char c : _ascii_chars)
+                ASSERT_EQ(_fe_parser.parse<StringType>(kw + c), !std::isalnum(c) && c != '_');
 
             for (char c1 : _spaces)
                 for (char c2 : _spaces)

@@ -142,7 +142,7 @@ namespace tlang_rules
                             StringType
                         > {};
 
-    
+    // OK
     struct ScalarType_KWs : pegtl::sor<
                                 TAO_PEGTL_KEYWORD("bigint"),
                                 TAO_PEGTL_KEYWORD("bool"),
@@ -196,7 +196,7 @@ namespace tlang_rules
                             >
                         > {};
 
-    // OK
+    
     struct StringType : pegtl::seq<
                             StringType_KWs,
                             pegtl::not_at<NameNextChar>,
